@@ -214,6 +214,7 @@ export function FloatingInput({
           htmlFor={id}
           className={`pointer-events-none absolute ${labelLeft} top-0 -translate-y-1/2 bg-white px-1 text-[12px] font-medium transition-all duration-150
             peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-[14px] peer-placeholder-shown:font-normal
+            peer-autofill:top-0 peer-autofill:-translate-y-1/2 peer-autofill:text-[12px] peer-autofill:font-semibold
             peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[12px] peer-focus:font-semibold
             ${error ? "text-[#D32F2F]" : "text-[#737A73] peer-focus:text-[#244C3B]"}`}
         >

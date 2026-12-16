@@ -47,6 +47,14 @@ h4 {
   font-variant-numeric: tabular-nums;
 }
 
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #292d29 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 /* Refined thin scrollbar for scrollable lists, modals, and sidebars */
 * {
   scrollbar-width: thin;

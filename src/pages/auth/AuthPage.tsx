@@ -203,7 +203,8 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
 
     const renderGoogleButton = () => {
       const gsi = window.google?.accounts?.id;
-      if (!gsi || !googleBtnRef.current) return;
+      const el = googleBtnRef.current;
+      if (!gsi || !el) return;
       if (!window.__hbGsiInitialized) {
         gsi.initialize({
           client_id: googleClientId,
@@ -211,35 +212,65 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
         });
         window.__hbGsiInitialized = true;
       }
-      googleBtnRef.current.innerHTML = "";
-      gsi.renderButton(googleBtnRef.current, {
+      const available = el.parentElement?.clientWidth || window.innerWidth - 48;
+      const btnWidth = Math.min(360, Math.max(220, Math.floor(available)));
+      el.innerHTML = "";
+      gsi.renderButton(el, {
         theme: "outline",
         size: "large",
         shape: "rectangular",
         text: "continue_with",
-        width: 360,
+        width: btnWidth,
       });
+    };
+
+    let cleanupResize: (() => void) | undefined;
+    const setupResize = () => {
+      const target = googleBtnRef.current?.parentElement;
+      if (!target || typeof ResizeObserver === "undefined") return;
+      let lastW = Math.floor(target.clientWidth);
+      const ro = new ResizeObserver((entries) => {
+        const nextW = Math.floor(entries[0]?.contentRect.width || 0);
+        if (nextW > 0 && Math.abs(nextW - lastW) >= 8) {
+          lastW = nextW;
+          renderGoogleButton();
+        }
+      });
+      ro.observe(target);
+      cleanupResize = () => ro.disconnect();
     };
 
     if (window.google?.accounts?.id) {
       renderGoogleButton();
-      return;
+      setupResize();
+      return () => cleanupResize?.();
     }
 
     const existingScript = document.querySelector<HTMLScriptElement>(
       'script[src="https://accounts.google.com/gsi/client"]'
     );
     if (existingScript) {
-      existingScript.addEventListener("load", renderGoogleButton);
-      return () => existingScript.removeEventListener("load", renderGoogleButton);
+      const onLoad = () => {
+        renderGoogleButton();
+        setupResize();
+      };
+      existingScript.addEventListener("load", onLoad);
+      return () => {
+        existingScript.removeEventListener("load", onLoad);
+        cleanupResize?.();
+      };
     }
 
     const script = document.createElement("script");
     script.src = "https://accounts.google.com/gsi/client";
     script.async = true;
     script.defer = true;
-    script.onload = renderGoogleButton;
+    script.onload = () => {
+      renderGoogleButton();
+      setupResize();
+    };
     document.head.appendChild(script);
+    return () => cleanupResize?.();
   }, [googleClientId, googleSignIn, navigate, mode]);
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
