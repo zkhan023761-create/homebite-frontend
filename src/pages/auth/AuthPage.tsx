@@ -182,7 +182,9 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
     }
   }, [user, navigate]);
 
-  const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined;
+  const googleClientId =
+    (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) ||
+    "495837408698-sbbhm1csun9hqvg7ip0qdit77qpfvsg6.apps.googleusercontent.com";
 
   useEffect(() => {
     if (!googleClientId || !googleBtnRef.current) return;
