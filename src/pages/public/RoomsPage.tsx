@@ -289,7 +289,7 @@ export function RoomsPage() {
               </button>
             </div>
             <div className="flex-1 space-y-5 overflow-y-auto">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
                   ["ac", "AC"],
                   ["attachedBathroom", "Attached bathroom"],

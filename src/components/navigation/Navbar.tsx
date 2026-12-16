@@ -75,16 +75,16 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
           : "bg-[#162F24]/65 backdrop-blur-xl border border-white/15 shadow-[0_12px_32px_rgba(0,0,0,0.22)]"
       }`}
     >
-      <div className="mx-auto flex h-16 items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-16 items-center justify-between px-3 sm:px-6">
         {/* Brand */}
-        <Link to="/" className="group flex items-center gap-3 shrink-0">
+        <Link to="/" className="group flex items-center gap-2.5 sm:gap-3 shrink-0">
           <motion.span
             whileHover={{ scale: 1.06, rotate: -3 }}
             whileTap={{ scale: 0.96 }}
             transition={{ type: "spring", stiffness: 400, damping: 22 }}
-            className="grid h-12 w-12 place-items-center rounded-xl bg-white shadow-sm"
+            className="grid h-10 w-10 sm:h-12 sm:w-12 place-items-center rounded-xl bg-white shadow-sm"
           >
-            <img src="/images/logo.png" alt="HomeBite" className="h-10 w-10 object-contain" />
+            <img src="/images/logo.png" alt="HomeBite" className="h-8 w-8 sm:h-10 sm:w-10 object-contain" />
           </motion.span>
           <span className="font-['Manrope'] text-xl font-bold tracking-tight text-white">
             Home<span className="text-[#D9A86C]">Bite</span>
@@ -277,7 +277,7 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-white/10 bg-[#1B3A2D] px-4 pb-5 pt-3 lg:hidden"
+            className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-t border-white/10 bg-[#1B3A2D] px-4 pb-5 pt-3 lg:hidden"
           >
             <div className="flex flex-col gap-1">
               {[

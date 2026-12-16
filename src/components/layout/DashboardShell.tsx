@@ -385,7 +385,7 @@ export function DashboardShell({
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F8F7F2] text-[#292D29]">
+    <div className="flex min-h-screen overflow-x-hidden bg-[#F8F7F2] text-[#292D29]">
       {/* Desktop Fixed Sidebar */}
       <aside className="hidden lg:block lg:w-64 lg:shrink-0">
         <div className="fixed inset-y-0 left-0 z-30 w-64 border-r border-[#1B3A2D]">

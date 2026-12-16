@@ -723,7 +723,7 @@ export function CookWorkspace({
             onChange={(e) => setAreaServedText(e.target.value)}
             required
           />
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <FloatingSelect
               label="Food type"
               value={vegType}
@@ -863,7 +863,7 @@ export function CookWorkspace({
             onChange={(e) => setManualPrice(e.target.value)}
             required
           />
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <FloatingInput
               label="Cut-off hours before meal"
               type="number"

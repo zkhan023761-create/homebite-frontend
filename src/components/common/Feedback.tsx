@@ -123,7 +123,7 @@ export function Modal({
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -139,10 +139,10 @@ export function Modal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className={`relative z-10 flex max-h-[88vh] w-full ${maxWidth} flex-col overflow-hidden rounded-2xl border border-[#E8EAE5] bg-white shadow-2xl`}
+            className={`relative z-10 flex max-h-[90dvh] w-full ${maxWidth} flex-col overflow-hidden rounded-2xl border border-[#E8EAE5] bg-white shadow-2xl`}
           >
-            <div className="flex shrink-0 items-center justify-between border-b border-[#E8EAE5] px-6 py-4">
-              <h3 className="text-lg font-semibold text-[#292D29]">{title}</h3>
+            <div className="flex shrink-0 items-center justify-between border-b border-[#E8EAE5] px-4 py-3.5 sm:px-6 sm:py-4">
+              <h3 className="text-base sm:text-lg font-semibold text-[#292D29]">{title}</h3>
               <button
                 type="button"
                 onClick={onClose}
@@ -152,7 +152,7 @@ export function Modal({
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
+            <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">{children}</div>
           </motion.div>
         </div>
       )}

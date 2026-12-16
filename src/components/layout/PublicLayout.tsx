@@ -25,7 +25,7 @@ export function PublicLayout({
 }) {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-screen flex-col bg-[#F8F7F2] text-[#292D29]">
+      <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F8F7F2] text-[#292D29]">
         <ScrollProgress />
         <Navbar transparentOverHero={transparentNav} />
         <main className={transparentNav ? "flex-1" : "flex-1 pt-24"}>{children}</main>

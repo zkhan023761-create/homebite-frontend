@@ -199,7 +199,7 @@ export function MatchPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="rounded-xl border border-[#E8EAE5] bg-[#F8F7F2]/60 px-3 py-2">
                   <span className="block text-[11px] font-medium text-[#737A73]">
                     Meals / day
@@ -241,12 +241,12 @@ export function MatchPage() {
                 Room &amp; Cook Filters
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <FloatingInput compact label="City" value={city} onChange={(e) => setCity(e.target.value)} required />
                 <FloatingInput compact label="Area or neighbourhood" value={area} onChange={(e) => setArea(e.target.value)} />
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <FloatingSelect compact label="Room type" value={roomPreference} onChange={(e) => setRoomPreference(e.target.value)}>
                   <option value="">Any</option>
                   <option value="single">Single</option>
