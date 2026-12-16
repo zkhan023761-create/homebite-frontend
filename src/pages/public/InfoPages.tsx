@@ -4,7 +4,7 @@ import { PublicLayout } from "@/components/layout/PublicLayout";
 export function TermsPage() {
   return (
     <PublicLayout>
-      <section className="bg-gradient-to-br from-[#1B3A2D] via-[#244C3B] to-[#2D5E49] px-4 py-12 text-white sm:px-6 lg:px-8">
+      <section className="bg-linear-to-br from-[#1B3A2D] via-[#244C3B] to-[#2D5E49] px-4 py-12 text-white sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <span className="text-xs font-bold uppercase tracking-wider text-[#D9A86C]">
             Legal · HomeBite
@@ -99,7 +99,7 @@ export function TermsPage() {
 export function PrivacyPage() {
   return (
     <PublicLayout>
-      <section className="bg-gradient-to-br from-[#1B3A2D] via-[#244C3B] to-[#2D5E49] px-4 py-12 text-white sm:px-6 lg:px-8">
+      <section className="bg-linear-to-br from-[#1B3A2D] via-[#244C3B] to-[#2D5E49] px-4 py-12 text-white sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <span className="text-xs font-bold uppercase tracking-wider text-[#D9A86C]">
             Privacy · HomeBite
@@ -169,7 +169,7 @@ export function PrivacyPage() {
 export function SupportPage() {
   return (
     <PublicLayout>
-      <section className="bg-gradient-to-br from-[#1B3A2D] via-[#244C3B] to-[#2D5E49] px-4 py-12 text-white sm:px-6 lg:px-8">
+      <section className="bg-linear-to-br from-[#1B3A2D] via-[#244C3B] to-[#2D5E49] px-4 py-12 text-white sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <span className="text-xs font-bold uppercase tracking-wider text-[#D9A86C]">
             Help &amp; Support
