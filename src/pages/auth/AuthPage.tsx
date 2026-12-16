@@ -348,9 +348,50 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F8F7F2] text-[#292D29]">
-      {/* Left Brand Panel (Keylight Split Screen) */}
-      <aside className="relative lg:w-[44%] xl:w-[42%] bg-[#132920] text-white flex flex-col justify-between px-6 py-5 sm:px-8 sm:py-6 lg:px-10 lg:pt-6 lg:pb-8 overflow-hidden shrink-0">
+    <div className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F8F7F2] text-[#292D29] overflow-x-hidden">
+      {/* Compact Mobile Header (keeps form above the fold on mobile) */}
+      <header className="relative lg:hidden bg-[#132920] text-white px-4 py-4 overflow-hidden shrink-0">
+        <img
+          src="/images/auth-brand.jpg"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover opacity-40"
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(16,36,28,0.92) 0%, rgba(36,76,59,0.85) 100%)",
+          }}
+        />
+        <div className="relative z-10 flex items-center justify-between gap-3">
+          <Link to="/" className="inline-flex items-center gap-2.5">
+            <span className="w-9 h-9 rounded-lg bg-white flex items-center justify-center shadow-sm shrink-0">
+              <img
+                src="/images/logo.png"
+                alt="HomeBite"
+                className="w-7 h-7 object-contain"
+              />
+            </span>
+            <div>
+              <span className="text-lg font-bold tracking-tight text-white block leading-none">
+                Home<span className="text-[#D9A86C]">Bite</span>
+              </span>
+              <span className="text-[11px] text-white/75 block mt-0.5">
+                Rooms without brokers. Meals from home.
+              </span>
+            </div>
+          </Link>
+          <Link
+            to="/"
+            className="text-xs font-medium text-white/85 hover:text-white px-2.5 py-1.5 rounded-lg border border-white/20 bg-white/10 shrink-0"
+          >
+            Home
+          </Link>
+        </div>
+      </header>
+
+      {/* Left Brand Panel (Desktop Keylight Split Screen) */}
+      <aside className="hidden lg:flex relative lg:w-[44%] xl:w-[42%] bg-[#132920] text-white flex-col justify-between lg:px-10 lg:pt-6 lg:pb-8 overflow-hidden shrink-0">
         <img
           src="/images/auth-brand.jpg"
           alt="Warm home kitchen interior at dusk"
@@ -465,7 +506,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
       </aside>
 
       {/* Right Form Panel */}
-      <main className="flex-1 flex flex-col justify-center items-center px-5 py-6 sm:px-10 lg:py-4 bg-white">
+      <main className="flex-1 flex flex-col justify-start lg:justify-center items-center px-4 py-6 sm:px-10 lg:py-4 bg-white">
         <div className="w-full max-w-110">
           {/* Header + Mode Switcher */}
           <div className="mb-4">
