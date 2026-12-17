@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Languages, Minus, Plus, Star, X } from "lucide-react";
 import { apiGet, apiPost } from "@/api/client";
@@ -16,6 +16,7 @@ import { formatRupees } from "@/utils/cost";
 import type { CookProfile, PaginatedResponse } from "@/types";
 
 export function CooksPage() {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { user } = useAuth();
   const [area, setArea] = useState(searchParams.get("area") || "");
@@ -162,27 +163,6 @@ export function CooksPage() {
       document.removeEventListener("visibilitychange", refreshDetail);
     };
   }, [selectedCook, menuLang, translateDetailMenus]);
-
-  async function openCook(c: CookProfile) {
-    setSelectedCook(c);
-    setCookDetail(null);
-    setSelectedPlanId("");
-    setMenuPage(1);
-    setTranslatedMenus({});
-    setCart({});
-    setDeliveryPhone(user?.phone || "");
-    setDeliveryAddress(user?.city ? `${user.city}` : "");
-    try {
-      const detail = await apiGet<CookProfile>(`/cooks/${c.id || c._id}`);
-      setCookDetail(detail);
-      if (detail.mealPlans?.[0]) setSelectedPlanId(detail.mealPlans[0].id);
-      if (menuLang !== "en") {
-        void translateDetailMenus(detail, menuLang, true);
-      }
-    } catch (err: unknown) {
-      setToast((err as Error).message);
-    }
-  }
 
   async function handleTranslateMenu(lang: "en" | "hi" | "ur") {
     setMenuLang(lang);
@@ -365,7 +345,7 @@ export function CooksPage() {
                     viewport={{ once: true, amount: 0.1 }}
                     transition={{ duration: 0.35, delay: Math.min((idx % 6) * 0.05, 0.25), ease: [0.16, 1, 0.3, 1] }}
                     whileHover={{ y: -5 }}
-                    onClick={() => openCook(c)}
+                    onClick={() => navigate(`/cooks/${c.id || c._id}`)}
                     className="group flex flex-col overflow-hidden rounded-[20px] border border-[#EAE3D5] bg-white text-left transition-colors duration-300 hover:border-[#1B263B] hover:shadow-xl cursor-pointer"
                   >
                     <div className="relative aspect-16/10 w-full overflow-hidden bg-[#131C2E]">
@@ -401,7 +381,7 @@ export function CooksPage() {
                       <div className="mt-auto flex items-center justify-between pt-3">
                         <StatusBadge status="approved" label="Registration checked" />
                         <span className="inline-flex h-8 items-center rounded-full bg-[#FEF3C7] px-3.5 text-xs font-semibold text-[#1B263B] transition group-hover:bg-[#1B263B] group-hover:text-white">
-                          View Menu →
+                          View Kitchen &amp; Order →
                         </span>
                       </div>
                     </div>

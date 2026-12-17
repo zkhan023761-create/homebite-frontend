@@ -10,6 +10,9 @@ import {
   Sparkles,
   Trash2,
   X,
+  Languages,
+  Camera,
+  Clock,
 } from "lucide-react";
 import { apiGet, apiPatch, apiPost, apiUpload } from "@/api/client";
 import type {
@@ -64,6 +67,93 @@ interface CookSkipOverview {
   tomorrow: DaySkipSummary;
 }
 
+const COOK_I18N: Record<"en" | "hi" | "ur", Record<string, string>> = {
+  en: {
+    completedOrders: "Completed Orders",
+    totalEarnings: "Total Earnings",
+    kitchenStatus: "Kitchen Status",
+    setupKitchen: "Set up your Home Kitchen",
+    editProfile: "Edit Kitchen Profile",
+    createProfile: "Create Kitchen Profile",
+    voiceHint: "Speak your daily menu in Hindi, Marathi, or English — we create a draft for you to confirm.",
+    voiceTitle: "Voice-to-Food Menu (Hindi · Marathi · English)",
+    recordVoice: "Record Voice Menu",
+    stopProcess: "Stop & Process",
+    uploadAudio: "Upload Audio",
+    addManually: "Add Manually",
+    breakfast: "Breakfast",
+    lunch: "Lunch",
+    dinner: "Dinner",
+    myMenuItems: "My Menu Items",
+    mealRequests: "Meal Requests & Orders",
+    noRequests: "No meal requests yet",
+    noRequestsDesc: "When tenants order a tiffin or subscribe to a monthly plan, orders appear here.",
+    showDetails: "Show Details",
+    accept: "Accept",
+    reject: "Reject",
+    markPreparing: "Mark Preparing",
+    markCompleted: "Mark Completed",
+    available: "Available",
+    unavailable: "Unavailable",
+  },
+  hi: {
+    completedOrders: "पूर्ण ऑर्डर",
+    totalEarnings: "कुल कमाई",
+    kitchenStatus: "किचन स्थिति",
+    setupKitchen: "अपना होम किचन सेट करें",
+    editProfile: "किचन प्रोफ़ाइल संपादित करें",
+    createProfile: "किचन प्रोफ़ाइल बनाएं",
+    voiceHint: "अपना दैनिक मेनू हिंदी, मराठी या अंग्रेजी में बोलें — हम आपके लिए ड्राफ्ट तैयार करेंगे।",
+    voiceTitle: "वॉइस-टू-फ़ूड मेनू (हिंदी · मराठी · अंग्रेजी)",
+    recordVoice: "वॉइस मेनू रिकॉर्ड करें",
+    stopProcess: "रोकें और प्रोसेस करें",
+    uploadAudio: "ऑडियो अपलोड करें",
+    addManually: "मैन्युअल जोड़ें",
+    breakfast: "नाश्ता",
+    lunch: "दोपहर का खाना",
+    dinner: "रात का खाना",
+    myMenuItems: "मेरे मेनू आइटम",
+    mealRequests: "भोजन अनुरोध और ऑर्डर",
+    noRequests: "अभी कोई भोजन अनुरोध नहीं है",
+    noRequestsDesc: "जब किरायेदार टिफिन ऑर्डर करते हैं या मासिक प्लान लेते हैं, तो ऑर्डर यहाँ दिखते हैं।",
+    showDetails: "विवरण देखें",
+    accept: "स्वीकार करें",
+    reject: "अस्वीकार करें",
+    markPreparing: "तैयार हो रहा है",
+    markCompleted: "पूर्ण चिह्नित करें",
+    available: "उपलब्ध",
+    unavailable: "अनुपलब्ध",
+  },
+  ur: {
+    completedOrders: "مکمل آرڈرز",
+    totalEarnings: "کل آمدنی",
+    kitchenStatus: "کچن کی حیثیت",
+    setupKitchen: "اپنا ہوم کچن سیٹ کریں",
+    editProfile: "کچن پروفائل میں ترمیم کریں",
+    createProfile: "کچن پروفائل بنائیں",
+    voiceHint: "اپنا روزانہ کا مینو ہندی، مراٹھی یا انگریزی میں بولیں — ہم آپ کے لیے ڈرافٹ بنائیں گے۔",
+    voiceTitle: "وائس ٹو فوڈ مینو (ہندی · مراٹھی · انگریزی)",
+    recordVoice: "وائس مینو ریکارڈ کریں",
+    stopProcess: "روکیں اور پروسیس کریں",
+    uploadAudio: "آڈیو اپ لوڈ کریں",
+    addManually: "دستی شامل کریں",
+    breakfast: "ناشتہ",
+    lunch: "دوپہر کا کھانا",
+    dinner: "رات کا کھانا",
+    myMenuItems: "میرے مینو آئٹمز",
+    mealRequests: "کھانے کی درخواستیں اور آرڈرز",
+    noRequests: "ابھی تک کوئی کھانے کی درخواست نہیں",
+    noRequestsDesc: "جب کرایہ دار ٹفن آرڈر کرتے ہیں یا ماہانہ پلان لیتے ہیں تو آرڈر یہاں نظر آتے ہیں۔",
+    showDetails: "تفصیلات دیکھیں",
+    accept: "قبول کریں",
+    reject: "مسترد کریں",
+    markPreparing: "تیاری جاری ہے",
+    markCompleted: "مکمل نشان زد کریں",
+    available: "دستیاب",
+    unavailable: "دستیاب نہیں",
+  },
+};
+
 export function CookWorkspace({
   section = "overview",
 }: {
@@ -86,7 +176,18 @@ export function CookWorkspace({
   const [areaServedText, setAreaServedText] = useState("Kothrud, Karve Nagar");
   const [vegType, setVegType] = useState<"veg" | "nonveg" | "jain" | "both">("veg");
   const [deliveryOrPickup, setDeliveryOrPickup] = useState<"delivery" | "pickup" | "both">("both");
+  const [photos, setPhotos] = useState<string[]>([]);
+  const [photoUploading, setPhotoUploading] = useState(false);
+  const [breakfastTiming, setBreakfastTiming] = useState("Cook 7:00 AM · Serve 8:30 AM");
+  const [lunchTiming, setLunchTiming] = useState("Cook 11:00 AM · Serve 1:00 PM");
+  const [dinnerTiming, setDinnerTiming] = useState("Cook 6:30 PM · Serve 8:30 PM");
   const [profileSaving, setProfileSaving] = useState(false);
+
+  // Full-page language translation state
+  const [lang, setLang] = useState<"en" | "hi" | "ur">("en");
+  const [translatedDishes, setTranslatedDishes] = useState<Record<string, string[]>>({});
+  const [translating, setTranslating] = useState(false);
+  const [ordersError, setOrdersError] = useState<string | null>(null);
 
   // Voice recording & draft state
   const [recording, setRecording] = useState(false);
@@ -134,15 +235,20 @@ export function CookWorkspace({
       setError(null);
     }
     try {
+      let reqErr: string | null = null;
       const [meRes, menuRes, ordRes, earnRes, skipRes] = await Promise.all([
         apiGet<{ profile?: CookProfile } | CookProfile>("/cooks/me").catch(() => null),
         apiGet<{ items?: MenuItem[] } | MenuItem[]>("/menu/mine").catch(() => []),
         apiGet<PaginatedResponse<MealRequest>>(`/meal-requests?page=${orderPage}&limit=6`).catch(
-          () => null
+          (err) => {
+            reqErr = err instanceof Error ? err.message : "Could not load meal requests.";
+            return null;
+          }
         ),
         apiGet<EarningsData>("/cook/earnings").catch(() => null),
         apiGet<CookSkipOverview>("/skips/cook/today").catch(() => null),
       ]);
+      setOrdersError(reqErr);
       setCookSkips(skipRes);
 
       const prof =
@@ -154,6 +260,14 @@ export function CookWorkspace({
         setAreaServedText((prof.areaServed || []).join(", "));
         setVegType(prof.vegType || "veg");
         setDeliveryOrPickup(prof.deliveryOrPickup || "both");
+        setPhotos(Array.isArray(prof.photos) ? prof.photos : []);
+        const slots = Array.isArray(prof.timeSlots) ? prof.timeSlots : [];
+        const bSlot = slots.find((s) => s.toLowerCase().startsWith("breakfast:"));
+        const lSlot = slots.find((s) => s.toLowerCase().startsWith("lunch:"));
+        const dSlot = slots.find((s) => s.toLowerCase().startsWith("dinner:"));
+        if (bSlot) setBreakfastTiming(bSlot.replace(/^breakfast:\s*/i, ""));
+        if (lSlot) setLunchTiming(lSlot.replace(/^lunch:\s*/i, ""));
+        if (dSlot) setDinnerTiming(dSlot.replace(/^dinner:\s*/i, ""));
       }
 
       setMenuItems(Array.isArray(menuRes) ? menuRes : menuRes.items || []);
@@ -191,10 +305,79 @@ export function CookWorkspace({
     };
   }, [loadData]);
 
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (!files.length) return;
+    if (photos.length + files.length > 10) {
+      setToast({ type: "error", text: "You can upload up to 10 food & kitchen photos." });
+      return;
+    }
+    setPhotoUploading(true);
+    try {
+      const uploaded: string[] = [];
+      for (const file of files) {
+        if (!file.type.startsWith("image/")) {
+          throw new Error("Only image files (JPG, PNG, WebP) are allowed.");
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          throw new Error("Each photo must be under 5 MB.");
+        }
+        const fd = new FormData();
+        fd.append("file", file);
+        const res = await apiUpload<{ url?: string; secure_url?: string }>("/upload", fd);
+        const url = res.url || res.secure_url;
+        if (url) uploaded.push(url);
+      }
+      if (uploaded.length) {
+        setPhotos((prev) => [...prev, ...uploaded].slice(0, 10));
+        setToast({ type: "success", text: `${uploaded.length} photo(s) uploaded. Save profile to publish.` });
+      }
+    } catch (err) {
+      setToast({
+        type: "error",
+        text: err instanceof Error ? err.message : "Could not upload photo.",
+      });
+    } finally {
+      setPhotoUploading(false);
+    }
+  };
+
+  const handleTranslateWorkspace = async (target: "en" | "hi" | "ur") => {
+    setLang(target);
+    if (target === "en" || menuItems.length === 0) return;
+    setTranslating(true);
+    try {
+      const entries = await Promise.all(
+        menuItems.map(async (item) => {
+          const itemId = item.id || item._id || "";
+          try {
+            const res = await apiPost<{ items?: string[] }>("/menu/translate", {
+              items: item.items,
+              target,
+            });
+            return [itemId, res.items || item.items] as const;
+          } catch {
+            return [itemId, item.items] as const;
+          }
+        })
+      );
+      setTranslatedDishes(Object.fromEntries(entries));
+    } finally {
+      setTranslating(false);
+    }
+  };
+
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     setProfileSaving(true);
     try {
+      const timeSlots = [
+        breakfastTiming.trim() ? `Breakfast: ${breakfastTiming.trim()}`.slice(0, 60) : "",
+        lunchTiming.trim() ? `Lunch: ${lunchTiming.trim()}`.slice(0, 60) : "",
+        dinnerTiming.trim() ? `Dinner: ${dinnerTiming.trim()}`.slice(0, 60) : "",
+      ].filter(Boolean);
+
       await apiPost("/cooks/profile", {
         kitchenName: kitchenName.trim(),
         cuisine: cuisineText
@@ -207,6 +390,8 @@ export function CookWorkspace({
           .filter(Boolean),
         vegType,
         deliveryOrPickup,
+        photos,
+        timeSlots,
       });
       setToast({ type: "success", text: "Cook profile saved." });
       setProfileModal(false);
@@ -495,26 +680,58 @@ export function CookWorkspace({
   }
 
   const orderItems = orders?.items || [];
+  const t = COOK_I18N[lang];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" dir={lang === "ur" ? "rtl" : "ltr"}>
+      {/* Page-wide Language Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#EAE3D5] bg-white px-4 py-2.5">
+        <div className="flex items-center gap-2 text-xs font-medium text-[#647084]">
+          <Languages className="h-4 w-4 text-[#1B263B]" />
+          <span>Translate Cook Panel &amp; Menu:</span>
+          {translating && <span className="text-[11px] font-semibold text-[#9A6212]">Translating…</span>}
+        </div>
+        <div className="inline-flex rounded-xl border border-[#EAE3D5] bg-[#FFFDF8] p-0.5">
+          {(
+            [
+              { code: "en", label: "English" },
+              { code: "hi", label: "हिन्दी" },
+              { code: "ur", label: "اردو" },
+            ] as const
+          ).map((opt) => (
+            <button
+              key={opt.code}
+              type="button"
+              onClick={() => void handleTranslateWorkspace(opt.code)}
+              className={`rounded-lg px-3 py-1 text-xs font-bold transition cursor-pointer ${
+                lang === opt.code
+                  ? "bg-[#1B263B] text-white"
+                  : "text-[#647084] hover:text-[#1B263B]"
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* Earnings & Summary */}
       {section === "overview" && (
         <>
           <ProviderPayoutBanner />
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <StatTile
-              label="Completed Orders"
+              label={t.completedOrders}
               value={earnings?.completedOrders ?? 0}
               icon={<CheckCircle2 className="w-5 h-5" />}
             />
             <StatTile
-              label="Total Earnings"
+              label={t.totalEarnings}
               value={formatRupees(earnings?.totalEarnings ?? 0)}
               icon={<IndianRupee className="w-5 h-5" />}
             />
             <StatTile
-              label="Kitchen Status"
+              label={t.kitchenStatus}
               value={cookProfile ? cookProfile.status || "Pending" : "Setup needed"}
               icon={<ChefHat className="w-5 h-5" />}
             />
@@ -593,10 +810,10 @@ export function CookWorkspace({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-[#1B263B]">
-              {cookProfile ? cookProfile.kitchenName : "Set up your Home Kitchen"}
+              {cookProfile ? cookProfile.kitchenName : t.setupKitchen}
             </h2>
             <p className="text-xs text-[#647084]">
-              Speak your daily menu in Hindi, Marathi, or English — we create a draft for you to confirm.
+              {t.voiceHint}
             </p>
           </div>
           <Button
@@ -604,7 +821,7 @@ export function CookWorkspace({
             size="sm"
             onClick={() => setProfileModal(true)}
           >
-            {cookProfile ? "Edit Kitchen Profile" : "Create Kitchen Profile"}
+            {cookProfile ? t.editProfile : t.createProfile}
           </Button>
         </div>
 
@@ -612,7 +829,7 @@ export function CookWorkspace({
           <div className="space-y-1 text-center sm:text-left">
             <p className="text-sm font-bold text-[#1B263B] inline-flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 text-[#F59E0B]" />
-              Voice-to-Food Menu (Hindi · Marathi · English)
+              {t.voiceTitle}
             </p>
             <p className="text-xs text-[#647084]">
               Try saying: “Aaj lunch mein dal, chawal, roti aur sabzi hai. 100 rupaye.”
@@ -628,12 +845,12 @@ export function CookWorkspace({
               onClick={toggleRecording}
             >
               {recording ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-              {recording ? "Stop & Process" : "Record Voice Menu"}
+              {recording ? t.stopProcess : t.recordVoice}
             </Button>
 
             <label className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white border border-[#EAE3D5] hover:border-[#1B263B] text-xs font-semibold text-[#1B263B] cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
-              Upload Audio
+              {t.uploadAudio}
               <input
                 type="file"
                 accept="audio/*"
@@ -649,7 +866,7 @@ export function CookWorkspace({
               onClick={() => setMenuModal(true)}
             >
               <Plus className="w-4 h-4" />
-              Add Manually
+              {t.addManually}
             </Button>
           </div>
         </div>
@@ -745,7 +962,9 @@ export function CookWorkspace({
                           <div className="flex min-w-36 flex-1 items-center gap-2.5">
                             <span className="h-2 w-2 rounded-full bg-[#F59E0B] shrink-0" />
                             <span className="text-sm font-semibold text-[#1B263B] truncate">
-                              {dish}
+                              {lang !== "en"
+                                ? translatedDishes[item.id || item._id || ""]?.[dishIdx] || dish
+                                : dish}
                             </span>
                           </div>
 
@@ -850,7 +1069,7 @@ export function CookWorkspace({
       <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <h2 className="text-lg font-bold text-[#1B263B]">Meal Requests &amp; Orders</h2>
+            <h2 className="text-lg font-bold text-[#1B263B]">{t.mealRequests}</h2>
             <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-bold text-[#15803D]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#15803D] animate-pulse" />
               Live
@@ -862,10 +1081,12 @@ export function CookWorkspace({
             </span>
           )}
         </div>
-        {orderItems.length === 0 ? (
+        {ordersError ? (
+          <ErrorState message={ordersError} onRetry={() => void loadData()} />
+        ) : orderItems.length === 0 ? (
           <EmptyState
-            title="No meal requests yet"
-            description="When tenants order a tiffin or subscribe to a monthly plan, orders appear here."
+            title={t.noRequests}
+            description={t.noRequestsDesc}
           />
         ) : (
           <div className="space-y-3">
@@ -1018,6 +1239,73 @@ export function CookWorkspace({
               <option value="pickup">Pickup only</option>
             </FloatingSelect>
           </div>
+
+          {/* Meal Cooking & Serving Timings */}
+          <div className="rounded-xl border border-[#EAE3D5] bg-[#FFFDF8] p-3.5 space-y-3">
+            <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1B263B]">
+              <Clock className="h-3.5 w-3.5 text-[#F59E0B]" />
+              Meal Cooking &amp; Delivery Timings
+            </p>
+            <FloatingInput
+              label="Breakfast timing (e.g. Cook 7:00 AM · Serve 8:30 AM)"
+              value={breakfastTiming}
+              onChange={(e) => setBreakfastTiming(e.target.value.slice(0, 48))}
+            />
+            <FloatingInput
+              label="Lunch timing (e.g. Cook 11:00 AM · Serve 1:00 PM)"
+              value={lunchTiming}
+              onChange={(e) => setLunchTiming(e.target.value.slice(0, 52))}
+            />
+            <FloatingInput
+              label="Dinner timing (e.g. Cook 6:30 PM · Serve 8:30 PM)"
+              value={dinnerTiming}
+              onChange={(e) => setDinnerTiming(e.target.value.slice(0, 51))}
+            />
+          </div>
+
+          {/* Food & Kitchen Photos */}
+          <div className="rounded-xl border border-[#EAE3D5] bg-[#FFFDF8] p-3.5 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1B263B]">
+                <Camera className="h-3.5 w-3.5 text-[#F59E0B]" />
+                Food &amp; Kitchen Photos ({photos.length}/10)
+              </p>
+              <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAE3D5] bg-white px-3 py-1.5 text-xs font-semibold text-[#1B263B] hover:border-[#1B263B] cursor-pointer">
+                <Upload className="h-3.5 w-3.5" />
+                {photoUploading ? "Uploading…" : "Add Photos"}
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  disabled={photoUploading}
+                  className="hidden"
+                  onChange={handlePhotoUpload}
+                />
+              </label>
+            </div>
+            {photos.length > 0 ? (
+              <div className="grid grid-cols-4 gap-2">
+                {photos.map((url, idx) => (
+                  <div key={`${url}-${idx}`} className="relative group aspect-square overflow-hidden rounded-lg border border-[#EAE3D5] bg-white">
+                    <img src={url} alt={`Food ${idx + 1}`} className="h-full w-full object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => setPhotos((prev) => prev.filter((_, i) => i !== idx))}
+                      aria-label="Remove photo"
+                      className="absolute right-1 top-1 rounded-full bg-[#1B263B]/80 p-1 text-white opacity-90 hover:bg-[#D32F2F] cursor-pointer"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-[11px] text-[#647084]">
+                Upload real photos of your homemade dishes and kitchen so tenants can see what you cook.
+              </p>
+            )}
+          </div>
+
           <div className="flex justify-end gap-2">
             <Button type="button" variant="secondary" onClick={() => setProfileModal(false)}>
               Cancel

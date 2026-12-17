@@ -9,6 +9,7 @@ const HomePage = lazy(() => import("@/pages/public/HomePage").then((m) => ({ def
 const RoomsPage = lazy(() => import("@/pages/public/RoomsPage").then((m) => ({ default: m.RoomsPage })));
 const PGDetailPage = lazy(() => import("@/pages/public/PGDetailPage").then((m) => ({ default: m.PGDetailPage })));
 const CooksPage = lazy(() => import("@/pages/public/CooksPage").then((m) => ({ default: m.CooksPage })));
+const CookDetailPage = lazy(() => import("@/pages/public/CookDetailPage").then((m) => ({ default: m.CookDetailPage })));
 const CalculatorPage = lazy(() => import("@/pages/public/CalculatorPage").then((m) => ({ default: m.CalculatorPage })));
 const MatchPage = lazy(() => import("@/pages/public/MatchPage").then((m) => ({ default: m.MatchPage })));
 const FaqPage = lazy(() => import("@/pages/public/FaqPage").then((m) => ({ default: m.FaqPage })));
@@ -58,6 +59,7 @@ function AnimatedRoutes() {
             <Route path="/search" element={<RoomsPage />} />
             <Route path="/pg/:id" element={<PGDetailPage />} />
             <Route path="/cooks" element={<CooksPage />} />
+            <Route path="/cooks/:id" element={<CookDetailPage />} />
             <Route path="/calculator" element={<CalculatorPage />} />
             <Route path="/match" element={<MatchPage />} />
             <Route path="/about" element={<AboutPage />} />
