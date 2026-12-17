@@ -38,12 +38,18 @@ export function CooksPage() {
   const [menuLang, setMenuLang] = useState<"en" | "hi" | "ur">("en");
   const [translatedMenus, setTranslatedMenus] = useState<Record<string, string[]>>({});
   const [translating, setTranslating] = useState(false);
+  const [menuTab, setMenuTab] = useState<"all" | "breakfast" | "lunch" | "dinner">("all");
+  const [menuPage, setMenuPage] = useState(1);
+
+  const MENU_PAGE_SIZE = 5;
 
   useScrollLock(Boolean(selectedCook));
 
-  const fetchCooks = useCallback(async () => {
-    setLoading(true);
-    setError("");
+  const fetchCooks = useCallback(async (opts?: { silent?: boolean }) => {
+    if (!opts?.silent) {
+      setLoading(true);
+      setError("");
+    }
     const params = new URLSearchParams();
     if (area.trim()) params.set("area", area.trim());
     if (vegType) params.set("vegType", vegType);
@@ -58,9 +64,13 @@ export function CooksPage() {
       setTotal(res.pagination?.total ?? res.items?.length ?? 0);
       setTotalPages(res.pagination?.totalPages ?? 1);
     } catch (err: unknown) {
-      setError((err as Error).message || "Failed to load cooks.");
+      if (!opts?.silent) {
+        setError((err as Error).message || "Failed to load cooks.");
+      }
     } finally {
-      setLoading(false);
+      if (!opts?.silent) {
+        setLoading(false);
+      }
     }
   }, [area, page, price, rating, vegType]);
 
@@ -71,16 +81,98 @@ export function CooksPage() {
     return () => clearTimeout(t);
   }, [fetchCooks]);
 
+  const translateDetailMenus = useCallback(
+    async (detail: CookProfile, lang: "en" | "hi" | "ur", showSpinner = true) => {
+      if (lang === "en" || !detail.menuItems?.length) {
+        setTranslatedMenus({});
+        return;
+      }
+      if (showSpinner) setTranslating(true);
+      try {
+        const next: Record<string, string[]> = {};
+        await Promise.all(
+          detail.menuItems.map(async (m) => {
+            const res = await apiPost<{ items: string[] }>("/menu/translate", {
+              items: m.items || [],
+              targetLang: lang,
+            });
+            next[m.id] = res.items || m.items || [];
+          }),
+        );
+        setTranslatedMenus(next);
+      } catch {
+        if (showSpinner) setToast("Could not translate menu right now.");
+      } finally {
+        if (showSpinner) setTranslating(false);
+      }
+    },
+    [],
+  );
+
+  // Real-time background sync for cooks list (every 15s + on tab focus)
+  useEffect(() => {
+    const onFocusOrVisible = () => {
+      if (document.visibilityState === "visible") {
+        void fetchCooks({ silent: true });
+      }
+    };
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void fetchCooks({ silent: true });
+      }
+    }, 15000);
+    window.addEventListener("focus", onFocusOrVisible);
+    document.addEventListener("visibilitychange", onFocusOrVisible);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("focus", onFocusOrVisible);
+      document.removeEventListener("visibilitychange", onFocusOrVisible);
+    };
+  }, [fetchCooks]);
+
+  // Real-time background sync for open cook menu (every 5s + on tab focus)
+  useEffect(() => {
+    if (!selectedCook) return;
+    const cookId = selectedCook.id || selectedCook._id;
+    if (!cookId) return;
+
+    const refreshDetail = async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const detail = await apiGet<CookProfile>(`/cooks/${cookId}`);
+        setCookDetail(detail);
+        if (menuLang !== "en") {
+          void translateDetailMenus(detail, menuLang, false);
+        }
+      } catch {
+        // silent background poll
+      }
+    };
+
+    const interval = window.setInterval(refreshDetail, 5000);
+    window.addEventListener("focus", refreshDetail);
+    document.addEventListener("visibilitychange", refreshDetail);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("focus", refreshDetail);
+      document.removeEventListener("visibilitychange", refreshDetail);
+    };
+  }, [selectedCook, menuLang, translateDetailMenus]);
+
   async function openCook(c: CookProfile) {
     setSelectedCook(c);
     setCookDetail(null);
     setSelectedPlanId("");
-    setMenuLang("en");
+    setMenuTab("all");
+    setMenuPage(1);
     setTranslatedMenus({});
     try {
       const detail = await apiGet<CookProfile>(`/cooks/${c.id || c._id}`);
       setCookDetail(detail);
       if (detail.mealPlans?.[0]) setSelectedPlanId(detail.mealPlans[0].id);
+      if (menuLang !== "en") {
+        void translateDetailMenus(detail, menuLang, true);
+      }
     } catch (err: unknown) {
       setToast((err as Error).message);
     }
@@ -88,28 +180,8 @@ export function CooksPage() {
 
   async function handleTranslateMenu(lang: "en" | "hi" | "ur") {
     setMenuLang(lang);
-    if (lang === "en" || !cookDetail?.menuItems?.length) {
-      setTranslatedMenus({});
-      return;
-    }
-    setTranslating(true);
-    try {
-      const next: Record<string, string[]> = {};
-      await Promise.all(
-        cookDetail.menuItems.map(async (m) => {
-          const res = await apiPost<{ items: string[] }>("/menu/translate", {
-            items: m.items || [],
-            targetLang: lang,
-          });
-          next[m.id] = res.items || m.items || [];
-        })
-      );
-      setTranslatedMenus(next);
-    } catch {
-      setToast("Could not translate menu right now.");
-    } finally {
-      setTranslating(false);
-    }
+    if (!cookDetail) return;
+    await translateDetailMenus(cookDetail, lang, true);
   }
 
   async function sendMealRequest() {
@@ -155,7 +227,7 @@ export function CooksPage() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 grid grid-cols-1 gap-3 rounded-2xl border border-[#EAE3D5] bg-white p-4 shadow-(--shadow-soft) sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-6 grid grid-cols-1 gap-3 rounded-2xl border border-[#EAE3D5] bg-white p-4 shadow-(--shadow-soft) sm:grid-cols-2 lg:grid-cols-5">
           <FloatingInput compact label="Area" value={area} onChange={(e) => { setArea(e.target.value); setPage(1); }} />
           <FloatingSelect compact label="Food type" value={vegType} onChange={(e) => { setVegType(e.target.value); setPage(1); }}>
             <option value="">All</option>
@@ -170,9 +242,19 @@ export function CooksPage() {
             <option value="4">4+ stars</option>
             <option value="4.5">4.5+ stars</option>
           </FloatingSelect>
+          <FloatingSelect
+            compact
+            label="Translate menu"
+            value={menuLang}
+            onChange={(e) => void handleTranslateMenu(e.target.value as "en" | "hi" | "ur")}
+          >
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="ur">اردو (Urdu)</option>
+          </FloatingSelect>
         </div>
 
-        {error && <ErrorState message={error} onRetry={fetchCooks} />}
+        {error && <ErrorState message={error} onRetry={() => void fetchCooks()} />}
 
         {loading ? (
           <div className="space-y-6">
@@ -274,8 +356,14 @@ export function CooksPage() {
                 </div>
 
                 <div>
-                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-sm font-bold text-[#1B263B]">Today&apos;s menu</h3>
+                  <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-sm font-bold text-[#1B263B]">Today&apos;s menu</h3>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-bold text-[#15803D]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#15803D] animate-pulse" />
+                        Live
+                      </span>
+                    </div>
                     <div className="inline-flex items-center gap-1 rounded-lg border border-[#EAE3D5] bg-[#FFFDF8] p-0.5 text-[11px]">
                       <Languages className="ml-1.5 h-3.5 w-3.5 text-[#1B263B]" />
                       {(
@@ -301,37 +389,98 @@ export function CooksPage() {
                       ))}
                     </div>
                   </div>
-                  {cookDetail.menuItems?.length ? (
-                    <div className="space-y-2">
-                      {cookDetail.menuItems.map((m) => (
-                        <div key={m.id} className="flex items-center justify-between rounded-xl border border-[#EAE3D5] p-3 text-sm">
-                          <div>
-                            <strong className="capitalize">{m.mealType}</strong>
-                            <div className="mt-1 text-xs text-[#647084]" dir={menuLang === "ur" ? "rtl" : "ltr"}>
-                              {translating ? (
-                                "Translating..."
-                              ) : (
-                                <ul className="space-y-0.5">
-                                  {(menuLang !== "en" && translatedMenus[m.id]
-                                    ? translatedMenus[m.id]
-                                    : m.items || []
-                                  ).map((dish, dIdx) => (
-                                    <li key={`${m.id}-d-${dIdx}`} className="flex items-center gap-1.5">
-                                      <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B] shrink-0" />
-                                      <span>{dish}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              )}
+
+                  {/* Meal Type Tabs (All / Breakfast / Lunch / Dinner) */}
+                  <div className="mb-3 inline-flex rounded-xl border border-[#EAE3D5] bg-[#FFFDF8] p-1">
+                    {(["all", "breakfast", "lunch", "dinner"] as const).map((tabKey) => {
+                      const count = (cookDetail.menuItems || []).filter((m) =>
+                        tabKey === "all" ? true : m.mealType === tabKey,
+                      ).length;
+                      const active = menuTab === tabKey;
+                      return (
+                        <button
+                          key={tabKey}
+                          type="button"
+                          onClick={() => {
+                            setMenuTab(tabKey);
+                            setMenuPage(1);
+                          }}
+                          className={`rounded-lg px-2.5 py-1 text-[11px] font-bold capitalize transition cursor-pointer ${
+                            active
+                              ? "bg-[#1B263B] text-white"
+                              : "text-[#647084] hover:text-[#1B263B]"
+                          }`}
+                        >
+                          {tabKey} ({count})
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {(() => {
+                    const filteredMenu = (cookDetail.menuItems || []).filter((m) =>
+                      menuTab === "all" ? true : m.mealType === menuTab,
+                    );
+                    const menuTotalPages = Math.max(1, Math.ceil(filteredMenu.length / MENU_PAGE_SIZE));
+                    const safePage = Math.min(menuPage, menuTotalPages);
+                    const pageSlice = filteredMenu.slice(
+                      (safePage - 1) * MENU_PAGE_SIZE,
+                      safePage * MENU_PAGE_SIZE,
+                    );
+
+                    if (filteredMenu.length === 0) {
+                      return <p className="text-sm text-[#647084]">No menu items posted for {menuTab}.</p>;
+                    }
+
+                    return (
+                      <div className="space-y-3">
+                        <div className="space-y-2">
+                          {pageSlice.map((m) => (
+                            <div
+                              key={m.id}
+                              className="flex items-center justify-between gap-3 rounded-xl border border-[#EAE3D5] bg-[#FFFDF8]/60 px-3.5 py-2.5 text-sm"
+                            >
+                              <div className="min-w-0 flex-1">
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-[#647084]">
+                                  {m.mealType}
+                                </span>
+                                <div className="mt-1 text-xs text-[#1B263B]" dir={menuLang === "ur" ? "rtl" : "ltr"}>
+                                  {translating ? (
+                                    "Translating..."
+                                  ) : (
+                                    <ul className="space-y-0.5">
+                                      {(menuLang !== "en" && translatedMenus[m.id]
+                                        ? translatedMenus[m.id]
+                                        : m.items || []
+                                      ).map((dish, dIdx) => (
+                                        <li key={`${m.id}-d-${dIdx}`} className="flex items-center gap-1.5 font-semibold">
+                                          <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B] shrink-0" />
+                                          <span>{dish}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  )}
+                                </div>
+                              </div>
+                              <strong className="shrink-0 rounded-lg border border-[#EAE3D5] bg-white px-2.5 py-1 text-xs font-bold text-[#1B263B] tabular-nums">
+                                {formatRupees(m.price)}
+                              </strong>
                             </div>
-                          </div>
-                          <strong className="tabular-nums">{formatRupees(m.price)}</strong>
+                          ))}
                         </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-sm text-[#647084]">No menu items posted today.</p>
-                  )}
+
+                        {menuTotalPages > 1 && (
+                          <Pagination
+                            page={safePage}
+                            totalPages={menuTotalPages}
+                            total={filteredMenu.length}
+                            itemLabel="dishes"
+                            onPageChange={setMenuPage}
+                          />
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {cookDetail.mealPlans && cookDetail.mealPlans.length > 0 && (
