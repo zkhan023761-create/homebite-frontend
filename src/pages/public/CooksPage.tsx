@@ -163,7 +163,6 @@ export function CooksPage() {
     setSelectedCook(c);
     setCookDetail(null);
     setSelectedPlanId("");
-    setMenuTab("all");
     setMenuPage(1);
     setTranslatedMenus({});
     try {
@@ -254,6 +253,42 @@ export function CooksPage() {
           </FloatingSelect>
         </div>
 
+        {/* Meal Slot Filter Buttons (All / Breakfast / Lunch / Dinner) */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex flex-wrap rounded-2xl border border-[#EAE3D5] bg-white p-1.5 shadow-2xs">
+            {(
+              [
+                { key: "all", label: "All Meals" },
+                { key: "breakfast", label: "Breakfast" },
+                { key: "lunch", label: "Lunch" },
+                { key: "dinner", label: "Dinner" },
+              ] as const
+            ).map((slot) => {
+              const active = menuTab === slot.key;
+              return (
+                <button
+                  key={slot.key}
+                  type="button"
+                  onClick={() => {
+                    setMenuTab(slot.key);
+                    setMenuPage(1);
+                  }}
+                  className={`rounded-xl px-4 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    active
+                      ? "bg-[#1B263B] text-white shadow-xs"
+                      : "text-[#647084] hover:text-[#1B263B]"
+                  }`}
+                >
+                  {slot.label}
+                </button>
+              );
+            })}
+          </div>
+          <span className="text-xs font-medium text-[#647084]">
+            Showing {cooks.length} of {total} verified kitchens
+          </span>
+        </div>
+
         {error && <ErrorState message={error} onRetry={() => void fetchCooks()} />}
 
         {loading ? (
@@ -337,26 +372,38 @@ export function CooksPage() {
       {/* Cook Drawer */}
       {selectedCook && (
         <div className="fixed inset-0 z-50 flex justify-end">
-          <div className="fixed inset-0 bg-[#1B263B]/45" onClick={() => setSelectedCook(null)} />
-          <div className="relative z-10 flex h-full w-full max-w-md flex-col bg-white p-6 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between border-b border-[#EAE3D5] pb-3">
-              <h2 className="text-lg font-bold text-[#1B263B]">{selectedCook.kitchenName}</h2>
-              <button type="button" onClick={() => setSelectedCook(null)} aria-label="Close" className="rounded-lg p-1.5 hover:bg-[#FFFDF8]">
+          <div className="fixed inset-0 bg-[#1B263B]/50 backdrop-blur-xs" onClick={() => setSelectedCook(null)} />
+          <div className="relative z-10 flex h-full w-full max-w-md flex-col bg-white shadow-2xl overscroll-contain">
+            {/* Drawer Header */}
+            <div className="flex shrink-0 items-start justify-between gap-3 bg-[#1B263B] px-5 py-4 text-white">
+              <div className="min-w-0">
+                <h2 className="truncate text-lg font-bold text-white">{selectedCook.kitchenName}</h2>
+                {cookDetail && (
+                  <p className="mt-0.5 truncate text-xs text-white/75">
+                    {cookDetail.areaServed?.join(", ")} · {cookDetail.deliveryRadius} km ·{" "}
+                    {cookDetail.timeSlots?.join(", ") || "Flexible"}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedCook(null)}
+                aria-label="Close"
+                className="rounded-lg p-1.5 text-white/80 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+              >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            {!cookDetail ? (
-              <Skeleton height={200} />
-            ) : (
-              <div className="flex flex-1 flex-col gap-5 overflow-y-auto">
-                <div className="text-xs text-[#647084]">
-                  Areas: {cookDetail.areaServed?.join(", ")} · Radius {cookDetail.deliveryRadius} km
-                  <br />
-                  Slots: {cookDetail.timeSlots?.join(", ") || "Flexible"}
-                </div>
 
-                <div>
-                  <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            {!cookDetail ? (
+              <div className="flex-1 p-5">
+                <Skeleton height={220} />
+              </div>
+            ) : (
+              <>
+                {/* Scrollable Menu Area */}
+                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <h3 className="text-sm font-bold text-[#1B263B]">Today&apos;s menu</h3>
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-bold text-[#15803D]">
@@ -391,7 +438,7 @@ export function CooksPage() {
                   </div>
 
                   {/* Meal Type Tabs (All / Breakfast / Lunch / Dinner) */}
-                  <div className="mb-3 inline-flex rounded-xl border border-[#EAE3D5] bg-[#FFFDF8] p-1">
+                  <div className="flex flex-wrap rounded-xl border border-[#EAE3D5] bg-[#FFFDF8] p-1 gap-1">
                     {(["all", "breakfast", "lunch", "dinner"] as const).map((tabKey) => {
                       const count = (cookDetail.menuItems || []).filter((m) =>
                         tabKey === "all" ? true : m.mealType === tabKey,
@@ -405,9 +452,9 @@ export function CooksPage() {
                             setMenuTab(tabKey);
                             setMenuPage(1);
                           }}
-                          className={`rounded-lg px-2.5 py-1 text-[11px] font-bold capitalize transition cursor-pointer ${
+                          className={`flex-1 rounded-lg px-2 py-1.5 text-[11px] font-bold capitalize transition cursor-pointer ${
                             active
-                              ? "bg-[#1B263B] text-white"
+                              ? "bg-[#1B263B] text-white shadow-2xs"
                               : "text-[#647084] hover:text-[#1B263B]"
                           }`}
                         >
@@ -429,44 +476,50 @@ export function CooksPage() {
                     );
 
                     if (filteredMenu.length === 0) {
-                      return <p className="text-sm text-[#647084]">No menu items posted for {menuTab}.</p>;
+                      return (
+                        <div className="rounded-xl border border-dashed border-[#EAE3D5] bg-[#FFFDF8] p-5 text-center text-sm text-[#647084]">
+                          No menu items posted for {menuTab}.
+                        </div>
+                      );
                     }
 
                     return (
                       <div className="space-y-3">
-                        <div className="space-y-2">
-                          {pageSlice.map((m) => (
-                            <div
-                              key={m.id}
-                              className="flex items-center justify-between gap-3 rounded-xl border border-[#EAE3D5] bg-[#FFFDF8]/60 px-3.5 py-2.5 text-sm"
-                            >
-                              <div className="min-w-0 flex-1">
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-[#647084]">
-                                  {m.mealType}
-                                </span>
-                                <div className="mt-1 text-xs text-[#1B263B]" dir={menuLang === "ur" ? "rtl" : "ltr"}>
-                                  {translating ? (
-                                    "Translating..."
-                                  ) : (
-                                    <ul className="space-y-0.5">
-                                      {(menuLang !== "en" && translatedMenus[m.id]
-                                        ? translatedMenus[m.id]
-                                        : m.items || []
-                                      ).map((dish, dIdx) => (
-                                        <li key={`${m.id}-d-${dIdx}`} className="flex items-center gap-1.5 font-semibold">
-                                          <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B] shrink-0" />
-                                          <span>{dish}</span>
-                                        </li>
-                                      ))}
-                                    </ul>
-                                  )}
+                        <div className="overflow-hidden rounded-2xl border border-[#EAE3D5] bg-white">
+                          <ul className="divide-y divide-[#EAE3D5]/75">
+                            {pageSlice.map((m) => (
+                              <li
+                                key={m.id}
+                                className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-[#FFFDF8]/70 transition-colors"
+                              >
+                                <div className="min-w-0 flex-1">
+                                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#647084]">
+                                    {m.mealType}
+                                  </span>
+                                  <div className="mt-0.5 text-xs text-[#1B263B]" dir={menuLang === "ur" ? "rtl" : "ltr"}>
+                                    {translating ? (
+                                      "Translating..."
+                                    ) : (
+                                      <ul className="space-y-0.5">
+                                        {(menuLang !== "en" && translatedMenus[m.id]
+                                          ? translatedMenus[m.id]
+                                          : m.items || []
+                                        ).map((dish, dIdx) => (
+                                          <li key={`${m.id}-d-${dIdx}`} className="flex items-center gap-1.5 font-semibold">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B] shrink-0" />
+                                            <span className="truncate">{dish}</span>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    )}
+                                  </div>
                                 </div>
-                              </div>
-                              <strong className="shrink-0 rounded-lg border border-[#EAE3D5] bg-white px-2.5 py-1 text-xs font-bold text-[#1B263B] tabular-nums">
-                                {formatRupees(m.price)}
-                              </strong>
-                            </div>
-                          ))}
+                                <strong className="shrink-0 rounded-lg border border-[#EAE3D5] bg-[#FFFDF8] px-2.5 py-1 text-xs font-bold text-[#1B263B] tabular-nums">
+                                  {formatRupees(m.price)}
+                                </strong>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
 
                         {menuTotalPages > 1 && (
@@ -483,17 +536,18 @@ export function CooksPage() {
                   })()}
                 </div>
 
-                {cookDetail.mealPlans && cookDetail.mealPlans.length > 0 && (
-                  <FloatingSelect label="Choose a meal plan" value={selectedPlanId} onChange={(e) => setSelectedPlanId(e.target.value)}>
-                    {cookDetail.mealPlans.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.type} ({p.mealsPerDay} meals/day) — {formatRupees(p.price)}
-                      </option>
-                    ))}
-                  </FloatingSelect>
-                )}
+                {/* Sticky Bottom Action Footer (Always Visible) */}
+                <div className="shrink-0 border-t border-[#EAE3D5] bg-[#FFFDF8] px-5 py-4 space-y-3">
+                  {cookDetail.mealPlans && cookDetail.mealPlans.length > 0 && (
+                    <FloatingSelect label="Choose a meal plan" value={selectedPlanId} onChange={(e) => setSelectedPlanId(e.target.value)}>
+                      {cookDetail.mealPlans.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.type} ({p.mealsPerDay} meals/day) — {formatRupees(p.price)}
+                        </option>
+                      ))}
+                    </FloatingSelect>
+                  )}
 
-                <div className="mt-auto pt-2">
                   {!user ? (
                     <Link to="/login?next=/cooks" className="block">
                       <Button fullWidth>Sign in to request this plan</Button>
@@ -509,7 +563,7 @@ export function CooksPage() {
                     </Button>
                   )}
                 </div>
-              </div>
+              </>
             )}
           </div>
         </div>
