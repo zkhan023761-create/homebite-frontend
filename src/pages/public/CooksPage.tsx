@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Languages, Star, X } from "lucide-react";
+import { Languages, Minus, Plus, Star, X } from "lucide-react";
 import { apiGet, apiPost } from "@/api/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useScrollLock } from "@/hooks/useScrollLock";
@@ -40,8 +40,12 @@ export function CooksPage() {
   const [translating, setTranslating] = useState(false);
   const [menuTab, setMenuTab] = useState<"all" | "breakfast" | "lunch" | "dinner">("all");
   const [menuPage, setMenuPage] = useState(1);
+  const [cart, setCart] = useState<Record<string, number>>({});
+  const [deliveryPhone, setDeliveryPhone] = useState("");
+  const [deliveryAddress, setDeliveryAddress] = useState("");
 
   const MENU_PAGE_SIZE = 5;
+  const isTenant = user?.role === "tenant";
 
   useScrollLock(Boolean(selectedCook));
 
@@ -165,6 +169,9 @@ export function CooksPage() {
     setSelectedPlanId("");
     setMenuPage(1);
     setTranslatedMenus({});
+    setCart({});
+    setDeliveryPhone(user?.phone || "");
+    setDeliveryAddress(user?.city ? `${user.city}` : "");
     try {
       const detail = await apiGet<CookProfile>(`/cooks/${c.id || c._id}`);
       setCookDetail(detail);
@@ -183,15 +190,54 @@ export function CooksPage() {
     await translateDetailMenus(cookDetail, lang, true);
   }
 
+  const cartEntries = Object.entries(cart).filter(([, qty]) => qty > 0);
+  const selectedFoodTotal = (cookDetail?.menuItems || []).reduce((sum, m) => {
+    const qty = cart[m.id] || 0;
+    return sum + m.price * qty;
+  }, 0);
+
   async function sendMealRequest() {
-    if (!cookDetail) return;
+    if (!cookDetail || !isTenant) return;
+    const cleanPhone = deliveryPhone.replace(/\D/g, "");
+    if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+      setToast("Please enter a valid 10-digit Indian mobile number.");
+      return;
+    }
+    if (deliveryAddress.trim().length < 5) {
+      setToast("Please enter your full delivery address (at least 5 characters).");
+      return;
+    }
+    if (cartEntries.length === 0 && !selectedPlanId && !cookDetail.menuItems?.[0]) {
+      setToast("Please add at least one dish or choose a meal plan.");
+      return;
+    }
+
     setRequesting(true);
     try {
-      const body: Record<string, string> = { cook: cookDetail.id };
-      if (selectedPlanId) body.mealPlan = selectedPlanId;
-      else if (cookDetail.menuItems?.[0]) body.menuItem = cookDetail.menuItems[0].id;
-      await apiPost("/meal-requests", body);
-      setToast("Meal request sent! The cook will respond soon.");
+      const contactLine = `Phone: ${cleanPhone} | Address: ${deliveryAddress.trim()}`;
+      if (cartEntries.length > 0) {
+        await Promise.all(
+          cartEntries.map(([menuId, qty]) => {
+            const item = cookDetail.menuItems?.find((m) => m.id === menuId);
+            const dishLabel = item?.items?.join(", ") || "Home Meal";
+            return apiPost("/meal-requests", {
+              cook: cookDetail.id,
+              menuItem: menuId,
+              notes: `Order: ${dishLabel} x${qty} (${formatRupees((item?.price || 0) * qty)}) | ${contactLine}`,
+            });
+          }),
+        );
+      } else {
+        const body: Record<string, string> = {
+          cook: cookDetail.id,
+          notes: contactLine,
+        };
+        if (selectedPlanId) body.mealPlan = selectedPlanId;
+        else if (cookDetail.menuItems?.[0]) body.menuItem = cookDetail.menuItems[0].id;
+        await apiPost("/meal-requests", body);
+      }
+      setToast("Meal order sent with your phone & address! The cook will respond soon.");
+      setCart({});
       setSelectedCook(null);
     } catch (err: unknown) {
       setToast((err as Error).message);
@@ -514,9 +560,62 @@ export function CooksPage() {
                                     )}
                                   </div>
                                 </div>
-                                <strong className="shrink-0 rounded-lg border border-[#EAE3D5] bg-[#FFFDF8] px-2.5 py-1 text-xs font-bold text-[#1B263B] tabular-nums">
-                                  {formatRupees(m.price)}
-                                </strong>
+                                <div className="flex items-center gap-2 shrink-0">
+                                  <strong className="rounded-lg border border-[#EAE3D5] bg-[#FFFDF8] px-2.5 py-1 text-xs font-bold text-[#1B263B] tabular-nums">
+                                    {formatRupees(m.price)}
+                                  </strong>
+                                  {isTenant && (
+                                    (cart[m.id] || 0) > 0 ? (
+                                      <div className="inline-flex items-center rounded-lg border border-[#1B263B] bg-[#1B263B] text-white">
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            setCart((prev) => {
+                                              const next = (prev[m.id] || 0) - 1;
+                                              if (next <= 0) {
+                                                const copy = { ...prev };
+                                                delete copy[m.id];
+                                                return copy;
+                                              }
+                                              return { ...prev, [m.id]: next };
+                                            })
+                                          }
+                                          aria-label="Decrease quantity"
+                                          className="p-1.5 hover:bg-white/15 rounded-l-lg cursor-pointer"
+                                        >
+                                          <Minus className="h-3 w-3" />
+                                        </button>
+                                        <span className="px-2 text-xs font-bold tabular-nums">
+                                          {cart[m.id]}
+                                        </span>
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            setCart((prev) => ({
+                                              ...prev,
+                                              [m.id]: (prev[m.id] || 0) + 1,
+                                            }))
+                                          }
+                                          aria-label="Increase quantity"
+                                          className="p-1.5 hover:bg-white/15 rounded-r-lg cursor-pointer"
+                                        >
+                                          <Plus className="h-3 w-3" />
+                                        </button>
+                                      </div>
+                                    ) : (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setCart((prev) => ({ ...prev, [m.id]: 1 }))
+                                        }
+                                        className="inline-flex items-center gap-1 rounded-lg bg-[#F59E0B] px-2.5 py-1 text-xs font-bold text-[#1B263B] hover:bg-[#FBBF24] transition-colors cursor-pointer"
+                                      >
+                                        <Plus className="h-3.5 w-3.5" />
+                                        Add
+                                      </button>
+                                    )
+                                  )}
+                                </div>
                               </li>
                             ))}
                           </ul>
@@ -537,30 +636,76 @@ export function CooksPage() {
                 </div>
 
                 {/* Sticky Bottom Action Footer (Always Visible) */}
-                <div className="shrink-0 border-t border-[#EAE3D5] bg-[#FFFDF8] px-5 py-4 space-y-3">
-                  {cookDetail.mealPlans && cookDetail.mealPlans.length > 0 && (
-                    <FloatingSelect label="Choose a meal plan" value={selectedPlanId} onChange={(e) => setSelectedPlanId(e.target.value)}>
-                      {cookDetail.mealPlans.map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.type} ({p.mealsPerDay} meals/day) — {formatRupees(p.price)}
-                        </option>
-                      ))}
-                    </FloatingSelect>
-                  )}
+                <div className="shrink-0 border-t border-[#EAE3D5] bg-[#FFFDF8] px-5 py-3.5 space-y-2.5">
+                  {isTenant ? (
+                    <>
+                      {cartEntries.length > 0 ? (
+                        <div className="flex items-center justify-between rounded-xl bg-[#FEF3C7] px-3 py-2 text-xs font-bold text-[#1B263B]">
+                          <span>
+                            {cartEntries.reduce((s, [, q]) => s + q, 0)} dish(es) added
+                          </span>
+                          <span className="tabular-nums">
+                            {formatRupees(selectedFoodTotal)} + ₹5 fee
+                          </span>
+                        </div>
+                      ) : (
+                        cookDetail.mealPlans &&
+                        cookDetail.mealPlans.length > 0 && (
+                          <FloatingSelect
+                            compact
+                            label="Or choose a meal plan"
+                            value={selectedPlanId}
+                            onChange={(e) => setSelectedPlanId(e.target.value)}
+                          >
+                            {cookDetail.mealPlans.map((p) => (
+                              <option key={p.id} value={p.id}>
+                                {p.type} ({p.mealsPerDay} meals/day) — {formatRupees(p.price)}
+                              </option>
+                            ))}
+                          </FloatingSelect>
+                        )
+                      )}
 
-                  {!user ? (
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        <FloatingInput
+                          compact
+                          label="Phone number"
+                          value={deliveryPhone}
+                          onChange={(e) => setDeliveryPhone(e.target.value)}
+                          required
+                        />
+                        <FloatingInput
+                          compact
+                          label="Delivery address"
+                          value={deliveryAddress}
+                          onChange={(e) => setDeliveryAddress(e.target.value)}
+                          required
+                        />
+                      </div>
+
+                      <Button
+                        fullWidth
+                        loading={requesting}
+                        disabled={
+                          cartEntries.length === 0 &&
+                          !cookDetail.mealPlans?.length &&
+                          !cookDetail.menuItems?.length
+                        }
+                        onClick={sendMealRequest}
+                      >
+                        {cartEntries.length > 0
+                          ? `Order Added Food (${formatRupees(selectedFoodTotal)})`
+                          : "Request this plan"}
+                      </Button>
+                    </>
+                  ) : !user ? (
                     <Link to="/login?next=/cooks" className="block">
-                      <Button fullWidth>Sign in to request this plan</Button>
+                      <Button fullWidth>Sign in as Tenant to add food</Button>
                     </Link>
                   ) : (
-                    <Button
-                      fullWidth
-                      loading={requesting}
-                      disabled={!cookDetail.mealPlans?.length && !cookDetail.menuItems?.length}
-                      onClick={sendMealRequest}
-                    >
-                      Request this plan
-                    </Button>
+                    <p className="rounded-xl border border-[#EAE3D5] bg-white px-3 py-2.5 text-center text-xs font-medium text-[#647084]">
+                      Food ordering is available for Tenant accounts.
+                    </p>
                   )}
                 </div>
               </>
