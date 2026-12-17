@@ -10,6 +10,7 @@ const RoomsPage = lazy(() => import("@/pages/public/RoomsPage").then((m) => ({ d
 const PGDetailPage = lazy(() => import("@/pages/public/PGDetailPage").then((m) => ({ default: m.PGDetailPage })));
 const CooksPage = lazy(() => import("@/pages/public/CooksPage").then((m) => ({ default: m.CooksPage })));
 const CookDetailPage = lazy(() => import("@/pages/public/CookDetailPage").then((m) => ({ default: m.CookDetailPage })));
+const MobileAuthCallbackPage = lazy(() => import("@/pages/public/MobileAuthCallbackPage").then((m) => ({ default: m.MobileAuthCallbackPage })));
 const CalculatorPage = lazy(() => import("@/pages/public/CalculatorPage").then((m) => ({ default: m.CalculatorPage })));
 const MatchPage = lazy(() => import("@/pages/public/MatchPage").then((m) => ({ default: m.MatchPage })));
 const FaqPage = lazy(() => import("@/pages/public/FaqPage").then((m) => ({ default: m.FaqPage })));
@@ -70,6 +71,7 @@ function AnimatedRoutes() {
 
             <Route path="/login" element={<AuthPage initialMode="login" />} />
             <Route path="/register" element={<AuthPage initialMode="register" />} />
+            <Route path="/mobile-auth-callback" element={<MobileAuthCallbackPage />} />
             <Route path="/auth" element={<Navigate to="/login" replace />} />
 
             <Route path="/profile" element={<ProfilePage initialTab="workspace" />} />
