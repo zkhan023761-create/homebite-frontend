@@ -133,7 +133,7 @@ export function CooksPage() {
     <PublicLayout>
       <Toast message={toast} onDone={() => setToast("")} />
 
-      <section className="relative flex min-h-[300px] sm:min-h-[360px] items-end overflow-hidden bg-[#131C2E] px-4 py-14 sm:py-20 text-white sm:px-6 lg:px-8">
+      <section className="relative flex min-h-75 sm:min-h-90 items-end overflow-hidden bg-[#131C2E] px-4 py-14 sm:py-20 text-white sm:px-6 lg:px-8">
         <img
           src="/images/meals-today.jpg"
           alt=""
@@ -143,7 +143,7 @@ export function CooksPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#141D2E]/78 via-[#131C2E]/45 to-transparent"
+          className="absolute inset-0 bg-linear-to-r from-[#141D2E]/78 via-[#131C2E]/45 to-transparent"
         />
         <div className="relative z-10 mx-auto w-full max-w-7xl">
           <span className="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">Dabba &amp; Home Kitchens</span>
@@ -155,7 +155,7 @@ export function CooksPage() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 grid grid-cols-1 gap-3 rounded-2xl border border-[#EAE3D5] bg-white p-4 shadow-[var(--shadow-soft)] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-6 grid grid-cols-1 gap-3 rounded-2xl border border-[#EAE3D5] bg-white p-4 shadow-(--shadow-soft) sm:grid-cols-2 lg:grid-cols-4">
           <FloatingInput compact label="Area" value={area} onChange={(e) => { setArea(e.target.value); setPage(1); }} />
           <FloatingSelect compact label="Food type" value={vegType} onChange={(e) => { setVegType(e.target.value); setPage(1); }}>
             <option value="">All</option>
@@ -205,7 +205,7 @@ export function CooksPage() {
                     onClick={() => openCook(c)}
                     className="group flex flex-col overflow-hidden rounded-[20px] border border-[#EAE3D5] bg-white text-left transition-colors duration-300 hover:border-[#1B263B] hover:shadow-xl cursor-pointer"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#131C2E]">
+                    <div className="relative aspect-16/10 w-full overflow-hidden bg-[#131C2E]">
                       <img
                         src={c.photos?.[0] || "/images/meals-today.jpg"}
                         alt={c.kitchenName}
