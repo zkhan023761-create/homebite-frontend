@@ -307,13 +307,22 @@ export function CooksPage() {
                         <div key={m.id} className="flex items-center justify-between rounded-xl border border-[#EAE3D5] p-3 text-sm">
                           <div>
                             <strong className="capitalize">{m.mealType}</strong>
-                            <div className="text-xs text-[#647084]" dir={menuLang === "ur" ? "rtl" : "ltr"}>
-                              {translating
-                                ? "Translating..."
-                                : (menuLang !== "en" && translatedMenus[m.id]
+                            <div className="mt-1 text-xs text-[#647084]" dir={menuLang === "ur" ? "rtl" : "ltr"}>
+                              {translating ? (
+                                "Translating..."
+                              ) : (
+                                <ul className="space-y-0.5">
+                                  {(menuLang !== "en" && translatedMenus[m.id]
                                     ? translatedMenus[m.id]
-                                    : m.items
-                                  )?.join(", ")}
+                                    : m.items || []
+                                  ).map((dish, dIdx) => (
+                                    <li key={`${m.id}-d-${dIdx}`} className="flex items-center gap-1.5">
+                                      <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B] shrink-0" />
+                                      <span>{dish}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
                             </div>
                           </div>
                           <strong className="tabular-nums">{formatRupees(m.price)}</strong>

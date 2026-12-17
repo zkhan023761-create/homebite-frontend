@@ -8,6 +8,8 @@ import {
   CheckCircle2,
   ChefHat,
   Sparkles,
+  Trash2,
+  X,
 } from "lucide-react";
 import { apiGet, apiPatch, apiPost, apiUpload } from "@/api/client";
 import type {
@@ -94,7 +96,8 @@ export function CookWorkspace({
 
   const [draftModal, setDraftModal] = useState(false);
   const [draftMealType, setDraftMealType] = useState<"breakfast" | "lunch" | "dinner">("lunch");
-  const [draftItemsText, setDraftItemsText] = useState("");
+  const [draftItems, setDraftItems] = useState<string[]>([]);
+  const [newDraftDish, setNewDraftDish] = useState("");
   const [draftPrice, setDraftPrice] = useState("100");
   const [draftTranscript, setDraftTranscript] = useState("");
   const [draftSaving, setDraftSaving] = useState(false);
@@ -205,7 +208,8 @@ export function CookWorkspace({
 
       const d = res.draft || res;
       setDraftMealType(d.mealType || "lunch");
-      setDraftItemsText((d.items || []).join(", "));
+      setDraftItems((d.items || []).map((s) => String(s).trim()).filter(Boolean));
+      setNewDraftDish("");
       setDraftPrice(String(d.price || 100));
       setDraftTranscript(res.transcript || "");
       setDraftModal(true);
@@ -261,14 +265,16 @@ export function CookWorkspace({
 
   const handleConfirmDraft = async (e: React.FormEvent) => {
     e.preventDefault();
+    const cleanedItems = draftItems.map((s) => s.trim()).filter(Boolean);
+    if (cleanedItems.length === 0) {
+      setToast({ type: "error", text: "Please keep or add at least one dish before publishing." });
+      return;
+    }
     setDraftSaving(true);
     try {
       await apiPost("/menu/voice/confirm", {
         mealType: draftMealType,
-        items: draftItemsText
-          .split(",")
-          .map((s) => s.trim())
-          .filter(Boolean),
+        items: cleanedItems,
         price: Number(draftPrice),
       });
       setToast({ type: "success", text: "Voice menu published!" });
@@ -281,6 +287,22 @@ export function CookWorkspace({
       });
     } finally {
       setDraftSaving(false);
+    }
+  };
+
+  const handleRemovePublishedDish = async (item: MenuItem, dishIdx: number) => {
+    const id = item.id || item._id || "";
+    const nextItems = item.items.filter((_, idx) => idx !== dishIdx);
+    if (nextItems.length === 0) {
+      setToast({ type: "error", text: "At least one dish must remain. You can pause the menu instead." });
+      return;
+    }
+    try {
+      await apiPatch(`/menu/${id}`, { items: nextItems });
+      setToast({ type: "success", text: "Dish removed from menu." });
+      loadData();
+    } catch (err) {
+      setToast({ type: "error", text: err instanceof Error ? err.message : "Could not remove dish." });
     }
   };
 
@@ -579,9 +601,28 @@ export function CookWorkspace({
                           </span>
                         )}
                       </div>
-                      <p className="text-sm font-medium text-[#1B263B] mt-0.5">
-                        {item.items.join(", ")}
-                      </p>
+                      <ul className="mt-1.5 space-y-1">
+                        {item.items.map((dish, dishIdx) => (
+                          <li
+                            key={`${id}-dish-${dishIdx}`}
+                            className="flex items-center gap-2 text-sm font-medium text-[#1B263B]"
+                          >
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B] shrink-0" />
+                            <span className="flex-1">{dish}</span>
+                            {item.items.length > 1 && (
+                              <button
+                                type="button"
+                                onClick={() => handleRemovePublishedDish(item, dishIdx)}
+                                title={`Remove ${dish}`}
+                                aria-label={`Remove ${dish}`}
+                                className="rounded-md p-1 text-[#647084] hover:bg-[#FEF2F2] hover:text-[#D32F2F] transition-colors cursor-pointer"
+                              >
+                                <X className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
                       <p className="text-xs text-[#647084] mt-0.5">
                         {formatRupees(item.price)}
                       </p>
@@ -785,12 +826,81 @@ export function CookWorkspace({
             <option value="lunch">Lunch</option>
             <option value="dinner">Dinner</option>
           </FloatingSelect>
-          <FloatingInput
-            label="Items (comma separated)"
-            value={draftItemsText}
-            onChange={(e) => setDraftItemsText(e.target.value)}
-            required
-          />
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#647084]">
+                Dishes ({draftItems.length})
+              </span>
+            </div>
+
+            {draftItems.length === 0 ? (
+              <p className="rounded-xl border border-dashed border-[#EAE3D5] bg-[#FFFDF8] p-3 text-xs text-[#647084]">
+                No dishes in draft yet. Add a dish below.
+              </p>
+            ) : (
+              <ul className="max-h-56 space-y-2 overflow-y-auto pr-1">
+                {draftItems.map((dish, idx) => (
+                  <li
+                    key={`draft-dish-${idx}`}
+                    className="flex items-center gap-2 rounded-xl border border-[#EAE3D5] bg-[#FFFDF8] px-3 py-2"
+                  >
+                    <span className="h-2 w-2 rounded-full bg-[#F59E0B] shrink-0" />
+                    <input
+                      type="text"
+                      value={dish}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setDraftItems((prev) => prev.map((d, i) => (i === idx ? val : d)));
+                      }}
+                      aria-label={`Dish ${idx + 1}`}
+                      className="min-w-0 flex-1 bg-transparent text-sm font-medium text-[#1B263B] focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setDraftItems((prev) => prev.filter((_, i) => i !== idx))
+                      }
+                      aria-label={`Remove ${dish || "dish"}`}
+                      title="Remove dish"
+                      className="rounded-lg p-1.5 text-[#647084] hover:bg-[#FEF2F2] hover:text-[#D32F2F] transition-colors cursor-pointer"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={newDraftDish}
+                onChange={(e) => setNewDraftDish(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && newDraftDish.trim()) {
+                    e.preventDefault();
+                    setDraftItems((prev) => [...prev, newDraftDish.trim()]);
+                    setNewDraftDish("");
+                  }
+                }}
+                placeholder="Add another dish (e.g. 2 Tandoori Roti)"
+                className="h-10 flex-1 rounded-xl border border-[#DDD4C3] bg-white px-3 text-sm text-[#1B263B] placeholder:text-[#647084]/70 focus:border-[#1B263B] focus:outline-none"
+              />
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  if (!newDraftDish.trim()) return;
+                  setDraftItems((prev) => [...prev, newDraftDish.trim()]);
+                  setNewDraftDish("");
+                }}
+              >
+                <Plus className="h-4 w-4" />
+                Add
+              </Button>
+            </div>
+          </div>
           <FloatingInput
             label="Price (Rs)"
             type="number"
