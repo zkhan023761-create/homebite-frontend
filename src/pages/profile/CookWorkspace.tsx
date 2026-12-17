@@ -96,11 +96,15 @@ export function CookWorkspace({
 
   const [draftModal, setDraftModal] = useState(false);
   const [draftMealType, setDraftMealType] = useState<"breakfast" | "lunch" | "dinner">("lunch");
-  const [draftItems, setDraftItems] = useState<string[]>([]);
+  const [draftDishes, setDraftDishes] = useState<
+    { name: string; price: string; available: boolean }[]
+  >([]);
   const [newDraftDish, setNewDraftDish] = useState("");
-  const [draftPrice, setDraftPrice] = useState("100");
+  const [newDraftPrice, setNewDraftPrice] = useState("100");
   const [draftTranscript, setDraftTranscript] = useState("");
   const [draftSaving, setDraftSaving] = useState(false);
+  const [editingPriceId, setEditingPriceId] = useState<string | null>(null);
+  const [editingPriceValue, setEditingPriceValue] = useState("");
 
   // Manual menu modal
   const [menuModal, setMenuModal] = useState(false);
@@ -207,10 +211,16 @@ export function CookWorkspace({
       }>("/menu/voice", fd);
 
       const d = res.draft || res;
+      const defaultPrice = String(d.price || 100);
       setDraftMealType(d.mealType || "lunch");
-      setDraftItems((d.items || []).map((s) => String(s).trim()).filter(Boolean));
+      setDraftDishes(
+        (d.items || [])
+          .map((s) => String(s).trim())
+          .filter(Boolean)
+          .map((name) => ({ name, price: defaultPrice, available: true })),
+      );
       setNewDraftDish("");
-      setDraftPrice(String(d.price || 100));
+      setNewDraftPrice(defaultPrice);
       setDraftTranscript(res.transcript || "");
       setDraftModal(true);
     } catch (err) {
@@ -265,19 +275,30 @@ export function CookWorkspace({
 
   const handleConfirmDraft = async (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanedItems = draftItems.map((s) => s.trim()).filter(Boolean);
-    if (cleanedItems.length === 0) {
+    const validDishes = draftDishes
+      .map((d) => ({ ...d, name: d.name.trim(), priceNum: Number(d.price) }))
+      .filter((d) => d.name.length > 0);
+    if (validDishes.length === 0) {
       setToast({ type: "error", text: "Please keep or add at least one dish before publishing." });
+      return;
+    }
+    if (validDishes.some((d) => !Number.isFinite(d.priceNum) || d.priceNum <= 0)) {
+      setToast({ type: "error", text: "Please enter a valid custom price (> ₹0) for every dish." });
       return;
     }
     setDraftSaving(true);
     try {
-      await apiPost("/menu/voice/confirm", {
-        mealType: draftMealType,
-        items: cleanedItems,
-        price: Number(draftPrice),
-      });
-      setToast({ type: "success", text: "Voice menu published!" });
+      await Promise.all(
+        validDishes.map((d) =>
+          apiPost("/menu/voice/confirm", {
+            mealType: draftMealType,
+            items: [d.name],
+            price: d.priceNum,
+            available: d.available,
+          }),
+        ),
+      );
+      setToast({ type: "success", text: `${validDishes.length} dish(es) published to ${draftMealType}!` });
       setDraftModal(false);
       loadData();
     } catch (err) {
@@ -287,6 +308,23 @@ export function CookWorkspace({
       });
     } finally {
       setDraftSaving(false);
+    }
+  };
+
+  const handleSaveDishPrice = async (item: MenuItem) => {
+    const id = item.id || item._id || "";
+    const nextPrice = Number(editingPriceValue);
+    if (!Number.isFinite(nextPrice) || nextPrice <= 0) {
+      setToast({ type: "error", text: "Enter a valid price greater than ₹0." });
+      return;
+    }
+    try {
+      await apiPatch(`/menu/${id}`, { price: nextPrice });
+      setEditingPriceId(null);
+      setToast({ type: "success", text: "Dish price updated." });
+      loadData();
+    } catch (err) {
+      setToast({ type: "error", text: err instanceof Error ? err.message : "Could not update price." });
     }
   };
 
@@ -582,17 +620,18 @@ export function CookWorkspace({
               description="Record a quick voice note or add a meal manually."
             />
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="space-y-3">
               {menuItems.map((item) => {
                 const id = item.id || item._id || "";
+                const isEditingPrice = editingPriceId === id;
                 return (
                   <div
                     key={id}
-                    className="rounded-xl border border-[#EAE3D5] p-3.5 flex items-center justify-between gap-3"
+                    className="rounded-xl border border-[#EAE3D5] bg-[#FFFDF8]/60 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#1B263B]">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#647084]">
                           {item.mealType}
                         </span>
                         {item.createdBy === "voice" && (
@@ -605,9 +644,9 @@ export function CookWorkspace({
                         {item.items.map((dish, dishIdx) => (
                           <li
                             key={`${id}-dish-${dishIdx}`}
-                            className="flex items-center gap-2 text-sm font-medium text-[#1B263B]"
+                            className="flex items-center gap-2 text-sm font-semibold text-[#1B263B]"
                           >
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B] shrink-0" />
+                            <span className="h-2 w-2 rounded-full bg-[#F59E0B] shrink-0" />
                             <span className="flex-1">{dish}</span>
                             {item.items.length > 1 && (
                               <button
@@ -623,17 +662,71 @@ export function CookWorkspace({
                           </li>
                         ))}
                       </ul>
-                      <p className="text-xs text-[#647084] mt-0.5">
-                        {formatRupees(item.price)}
-                      </p>
                     </div>
-                    <Button
-                      variant={item.available ? "secondary" : "ghost"}
-                      size="sm"
-                      onClick={() => handleToggleMenuAvailability(item)}
-                    >
-                      {item.available ? "Available" : "Paused"}
-                    </Button>
+
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      {isEditingPrice ? (
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs font-semibold text-[#647084]">₹</span>
+                          <input
+                            type="number"
+                            min={1}
+                            value={editingPriceValue}
+                            onChange={(e) => setEditingPriceValue(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault();
+                                handleSaveDishPrice(item);
+                              }
+                            }}
+                            className="h-8 w-20 rounded-lg border border-[#1B263B] bg-white px-2 text-xs font-semibold text-[#1B263B] focus:outline-none"
+                          />
+                          <Button size="sm" variant="primary" onClick={() => handleSaveDishPrice(item)}>
+                            Save
+                          </Button>
+                          <Button size="sm" variant="ghost" onClick={() => setEditingPriceId(null)}>
+                            Cancel
+                          </Button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingPriceId(id);
+                            setEditingPriceValue(String(item.price || ""));
+                          }}
+                          title="Edit custom price"
+                          className="h-8 rounded-lg border border-[#EAE3D5] bg-white px-3 text-xs font-bold text-[#1B263B] hover:border-[#1B263B] transition-colors cursor-pointer"
+                        >
+                          {formatRupees(item.price)} · Edit price
+                        </button>
+                      )}
+
+                      <div className="inline-flex rounded-lg border border-[#EAE3D5] bg-white p-0.5">
+                        <button
+                          type="button"
+                          onClick={() => !item.available && handleToggleMenuAvailability(item)}
+                          className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                            item.available
+                              ? "bg-[#15803D] text-white"
+                              : "text-[#647084] hover:text-[#1B263B]"
+                          }`}
+                        >
+                          Available
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => item.available && handleToggleMenuAvailability(item)}
+                          className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                            !item.available
+                              ? "bg-[#D32F2F] text-white"
+                              : "text-[#647084] hover:text-[#1B263B]"
+                          }`}
+                        >
+                          Unavailable
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 );
               })}
@@ -829,38 +922,87 @@ export function CookWorkspace({
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#647084]">
-                Dishes ({draftItems.length})
+                Dishes ({draftDishes.length}) · Set custom price &amp; availability per dish
               </span>
             </div>
 
-            {draftItems.length === 0 ? (
+            {draftDishes.length === 0 ? (
               <p className="rounded-xl border border-dashed border-[#EAE3D5] bg-[#FFFDF8] p-3 text-xs text-[#647084]">
                 No dishes in draft yet. Add a dish below.
               </p>
             ) : (
-              <ul className="max-h-56 space-y-2 overflow-y-auto pr-1">
-                {draftItems.map((dish, idx) => (
+              <ul className="max-h-64 space-y-2 overflow-y-auto pr-1">
+                {draftDishes.map((dish, idx) => (
                   <li
                     key={`draft-dish-${idx}`}
-                    className="flex items-center gap-2 rounded-xl border border-[#EAE3D5] bg-[#FFFDF8] px-3 py-2"
+                    className="flex flex-wrap sm:flex-nowrap items-center gap-2 rounded-xl border border-[#EAE3D5] bg-[#FFFDF8] px-3 py-2"
                   >
                     <span className="h-2 w-2 rounded-full bg-[#F59E0B] shrink-0" />
                     <input
                       type="text"
-                      value={dish}
+                      value={dish.name}
                       onChange={(e) => {
                         const val = e.target.value;
-                        setDraftItems((prev) => prev.map((d, i) => (i === idx ? val : d)));
+                        setDraftDishes((prev) =>
+                          prev.map((d, i) => (i === idx ? { ...d, name: val } : d)),
+                        );
                       }}
                       aria-label={`Dish ${idx + 1}`}
-                      className="min-w-0 flex-1 bg-transparent text-sm font-medium text-[#1B263B] focus:outline-none"
+                      className="min-w-28 flex-1 bg-transparent text-sm font-semibold text-[#1B263B] focus:outline-none"
                     />
+
+                    <div className="flex items-center rounded-lg border border-[#DDD4C3] bg-white px-2 h-8">
+                      <span className="text-xs font-semibold text-[#647084] mr-1">₹</span>
+                      <input
+                        type="number"
+                        min={1}
+                        value={dish.price}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setDraftDishes((prev) =>
+                            prev.map((d, i) => (i === idx ? { ...d, price: val } : d)),
+                          );
+                        }}
+                        aria-label={`Price for ${dish.name || `dish ${idx + 1}`}`}
+                        className="w-14 bg-transparent text-xs font-bold text-[#1B263B] focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="inline-flex rounded-lg border border-[#EAE3D5] bg-white p-0.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setDraftDishes((prev) =>
+                            prev.map((d, i) => (i === idx ? { ...d, available: true } : d)),
+                          )
+                        }
+                        className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                          dish.available ? "bg-[#15803D] text-white" : "text-[#647084]"
+                        }`}
+                      >
+                        Available
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setDraftDishes((prev) =>
+                            prev.map((d, i) => (i === idx ? { ...d, available: false } : d)),
+                          )
+                        }
+                        className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                          !dish.available ? "bg-[#D32F2F] text-white" : "text-[#647084]"
+                        }`}
+                      >
+                        Unavailable
+                      </button>
+                    </div>
+
                     <button
                       type="button"
                       onClick={() =>
-                        setDraftItems((prev) => prev.filter((_, i) => i !== idx))
+                        setDraftDishes((prev) => prev.filter((_, i) => i !== idx))
                       }
-                      aria-label={`Remove ${dish || "dish"}`}
+                      aria-label={`Remove ${dish.name || "dish"}`}
                       title="Remove dish"
                       className="rounded-lg p-1.5 text-[#647084] hover:bg-[#FEF2F2] hover:text-[#D32F2F] transition-colors cursor-pointer"
                     >
@@ -871,7 +1013,7 @@ export function CookWorkspace({
               </ul>
             )}
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
               <input
                 type="text"
                 value={newDraftDish}
@@ -879,20 +1021,37 @@ export function CookWorkspace({
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && newDraftDish.trim()) {
                     e.preventDefault();
-                    setDraftItems((prev) => [...prev, newDraftDish.trim()]);
+                    setDraftDishes((prev) => [
+                      ...prev,
+                      { name: newDraftDish.trim(), price: newDraftPrice || "100", available: true },
+                    ]);
                     setNewDraftDish("");
                   }
                 }}
-                placeholder="Add another dish (e.g. 2 Tandoori Roti)"
-                className="h-10 flex-1 rounded-xl border border-[#DDD4C3] bg-white px-3 text-sm text-[#1B263B] placeholder:text-[#647084]/70 focus:border-[#1B263B] focus:outline-none"
+                placeholder="Add dish (e.g. 2 Roti)"
+                className="h-10 min-w-36 flex-1 rounded-xl border border-[#DDD4C3] bg-white px-3 text-sm text-[#1B263B] placeholder:text-[#647084]/70 focus:border-[#1B263B] focus:outline-none"
               />
+              <div className="flex items-center rounded-xl border border-[#DDD4C3] bg-white px-2.5 h-10">
+                <span className="text-xs font-semibold text-[#647084] mr-1">₹</span>
+                <input
+                  type="number"
+                  min={1}
+                  value={newDraftPrice}
+                  onChange={(e) => setNewDraftPrice(e.target.value)}
+                  aria-label="New dish price"
+                  className="w-16 bg-transparent text-sm font-semibold text-[#1B263B] focus:outline-none"
+                />
+              </div>
               <Button
                 type="button"
                 variant="secondary"
                 size="sm"
                 onClick={() => {
                   if (!newDraftDish.trim()) return;
-                  setDraftItems((prev) => [...prev, newDraftDish.trim()]);
+                  setDraftDishes((prev) => [
+                    ...prev,
+                    { name: newDraftDish.trim(), price: newDraftPrice || "100", available: true },
+                  ]);
                   setNewDraftDish("");
                 }}
               >
@@ -901,13 +1060,6 @@ export function CookWorkspace({
               </Button>
             </div>
           </div>
-          <FloatingInput
-            label="Price (Rs)"
-            type="number"
-            value={draftPrice}
-            onChange={(e) => setDraftPrice(e.target.value)}
-            required
-          />
           <div className="flex justify-end gap-2">
             <Button type="button" variant="secondary" onClick={() => setDraftModal(false)}>
               Discard
