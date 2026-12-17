@@ -84,7 +84,7 @@ export async function payWithRazorpay(params: {
       description: order.transaction.description,
       order_id: order.orderId,
       prefill: params.prefill,
-      theme: { color: "#244C3B" },
+      theme: { color: "#1B263B" },
       handler: async (response: {
         razorpay_order_id: string;
         razorpay_payment_id: string;

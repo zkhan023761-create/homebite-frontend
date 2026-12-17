@@ -204,13 +204,13 @@ export function ProfilePage({ initialTab = "workspace" }: { initialTab?: Profile
               size="sm"
               onClick={() => setReviewOpen(true)}
             >
-              <Star className="w-3.5 h-3.5 text-[#D9A86C]" />
+              <Star className="w-3.5 h-3.5 text-[#F59E0B]" />
               Add Review
             </Button>
           )}
           {user.role === "tenant" && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#D9A86C]/25 px-3 py-1 text-xs font-bold text-[#292D29]">
-              <Crown className="w-3.5 h-3.5 text-[#244C3B]" />
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#F59E0B]/25 px-3 py-1 text-xs font-bold text-[#1B263B]">
+              <Crown className="w-3.5 h-3.5 text-[#1B263B]" />
               {user.subscriptionTier === "premium" ? "Premium (₹299)" : "Free Plan"}
             </span>
           )}
@@ -238,12 +238,12 @@ export function ProfilePage({ initialTab = "workspace" }: { initialTab?: Profile
                   section={tab === "orders" ? "orders" : tab === "payments" ? "payments" : "overview"}
                 />
               ) : user.role === "admin" ? (
-                <div className="bg-white rounded-2xl border border-[#E8EAE5] p-8 text-center space-y-3">
-                  <ShieldCheck className="w-10 h-10 text-[#244C3B] mx-auto" />
-                  <h2 className="text-lg font-bold text-[#292D29]">
+                <div className="bg-white rounded-2xl border border-[#EAE3D5] p-8 text-center space-y-3">
+                  <ShieldCheck className="w-10 h-10 text-[#1B263B] mx-auto" />
+                  <h2 className="text-lg font-bold text-[#1B263B]">
                     Admin Moderation Console
                   </h2>
-                  <p className="text-sm text-[#737A73] max-w-md mx-auto">
+                  <p className="text-sm text-[#647084] max-w-md mx-auto">
                     Review pending PG listings, property documents, cook profiles,
                     user reports, and platform metrics.
                   </p>
@@ -258,16 +258,16 @@ export function ProfilePage({ initialTab = "workspace" }: { initialTab?: Profile
               ) : (
                 <div className="space-y-6">
                   {/* Tenant Subscription Plans (Free vs ₹299 Premium) */}
-                  <section className="rounded-2xl border border-[#E8EAE5] bg-white p-5 sm:p-6">
+                  <section className="rounded-2xl border border-[#EAE3D5] bg-white p-5 sm:p-6">
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-2">
-                          <Crown className="h-5 w-5 text-[#D9A86C]" />
-                          <h2 className="text-lg font-bold text-[#292D29]">
+                          <Crown className="h-5 w-5 text-[#F59E0B]" />
+                          <h2 className="text-lg font-bold text-[#1B263B]">
                             Tenant Membership Plan
                           </h2>
                         </div>
-                        <p className="mt-0.5 text-xs text-[#737A73]">
+                        <p className="mt-0.5 text-xs text-[#647084]">
                           Free plan covers Budget &amp; Standard rooms. Upgrade to Premium (₹299/mo) to book Premium PG listings.
                         </p>
                       </div>
@@ -278,15 +278,15 @@ export function ProfilePage({ initialTab = "workspace" }: { initialTab?: Profile
                       <div
                         className={`rounded-2xl border p-4 transition ${
                           user.subscriptionTier !== "premium"
-                            ? "border-[#244C3B] bg-[#F8F7F2]"
-                            : "border-[#E8EAE5] bg-white"
+                            ? "border-[#1B263B] bg-[#FFFDF8]"
+                            : "border-[#EAE3D5] bg-white"
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <strong className="text-base font-bold text-[#292D29]">Free Plan</strong>
-                          <span className="text-lg font-bold text-[#244C3B]">₹0</span>
+                          <strong className="text-base font-bold text-[#1B263B]">Free Plan</strong>
+                          <span className="text-lg font-bold text-[#1B263B]">₹0</span>
                         </div>
-                        <ul className="mt-2.5 space-y-1.5 text-xs text-[#737A73]">
+                        <ul className="mt-2.5 space-y-1.5 text-xs text-[#647084]">
                           <li className="flex items-center gap-1.5">
                             <CheckCircle2 className="h-3.5 w-3.5 text-[#287A4B]" />
                             Book Budget &amp; Standard PG rooms
@@ -302,7 +302,7 @@ export function ProfilePage({ initialTab = "workspace" }: { initialTab?: Profile
                         </ul>
                         <div className="mt-4">
                           {user.subscriptionTier !== "premium" ? (
-                            <span className="inline-block rounded-lg bg-[#244C3B]/10 px-3 py-1.5 text-xs font-semibold text-[#244C3B]">
+                            <span className="inline-block rounded-lg bg-[#1B263B]/10 px-3 py-1.5 text-xs font-semibold text-[#1B263B]">
                               Current Plan
                             </span>
                           ) : (
@@ -323,18 +323,18 @@ export function ProfilePage({ initialTab = "workspace" }: { initialTab?: Profile
                       <div
                         className={`rounded-2xl border p-4 transition ${
                           user.subscriptionTier === "premium"
-                            ? "border-[#D9A86C] bg-[#FDF8F0]"
-                            : "border-[#E8EAE5] bg-white"
+                            ? "border-[#F59E0B] bg-[#FDF8F0]"
+                            : "border-[#EAE3D5] bg-white"
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="inline-flex items-center gap-1.5 text-base font-bold text-[#292D29]">
-                            <Crown className="h-4 w-4 text-[#D9A86C]" />
+                          <span className="inline-flex items-center gap-1.5 text-base font-bold text-[#1B263B]">
+                            <Crown className="h-4 w-4 text-[#F59E0B]" />
                             Premium Plan
                           </span>
-                          <span className="text-lg font-bold text-[#244C3B]">₹299/mo</span>
+                          <span className="text-lg font-bold text-[#1B263B]">₹299/mo</span>
                         </div>
-                        <ul className="mt-2.5 space-y-1.5 text-xs text-[#737A73]">
+                        <ul className="mt-2.5 space-y-1.5 text-xs text-[#647084]">
                           <li className="flex items-center gap-1.5">
                             <CheckCircle2 className="h-3.5 w-3.5 text-[#287A4B]" />
                             Everything in Free Plan
@@ -374,8 +374,8 @@ export function ProfilePage({ initialTab = "workspace" }: { initialTab?: Profile
                 </div>
               )
             ) : (
-              <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 max-w-2xl">
-                <h2 className="text-lg font-bold text-[#292D29] mb-4">
+              <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 max-w-2xl">
+                <h2 className="text-lg font-bold text-[#1B263B] mb-4">
                   Account Details &amp; Preferences
                 </h2>
                 <form onSubmit={handleSaveProfile} className="space-y-4">
@@ -423,7 +423,7 @@ export function ProfilePage({ initialTab = "workspace" }: { initialTab?: Profile
         title="Share your HomeBite experience"
       >
         <form onSubmit={handleSubmitPlatformReview} className="space-y-4">
-          <p className="text-xs text-[#737A73]">
+          <p className="text-xs text-[#647084]">
             Your review appears in the moving community section on the Home &amp; Sign-in pages.
           </p>
           <div className="flex items-center gap-2">
@@ -434,14 +434,14 @@ export function ProfilePage({ initialTab = "workspace" }: { initialTab?: Profile
                 onClick={() => setReviewRating(n)}
                 className={`p-2 rounded-lg border cursor-pointer ${
                   n <= reviewRating
-                    ? "bg-[#D9A86C]/20 border-[#D9A86C] text-[#292D29]"
-                    : "border-[#E8EAE5] text-[#737A73]"
+                    ? "bg-[#F59E0B]/20 border-[#F59E0B] text-[#1B263B]"
+                    : "border-[#EAE3D5] text-[#647084]"
                 }`}
               >
                 <Star className="w-4 h-4 fill-current" />
               </button>
             ))}
-            <span className="text-sm font-semibold text-[#292D29] ml-2">
+            <span className="text-sm font-semibold text-[#1B263B] ml-2">
               {reviewRating} / 5
             </span>
           </div>

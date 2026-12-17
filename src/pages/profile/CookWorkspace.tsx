@@ -408,35 +408,35 @@ export function CookWorkspace({
 
           {/* Today & Tomorrow Skipped Meals Summary */}
           {cookSkips && (
-        <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+        <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold text-[#292D29]">
+              <h2 className="text-lg font-bold text-[#1B263B]">
                 Today&apos;s Kitchen Prep &amp; Skipped Meals
               </h2>
-              <p className="text-xs text-[#737A73]">
+              <p className="text-xs text-[#647084]">
                 Live counts from accepted meal subscriptions ({cookSkips.today.date}).
               </p>
             </div>
-            <span className="rounded-full bg-[#F8F7F2] border border-[#E8EAE5] px-3 py-1 text-xs font-semibold text-[#244C3B]">
+            <span className="rounded-full bg-[#FFFDF8] border border-[#EAE3D5] px-3 py-1 text-xs font-semibold text-[#1B263B]">
               Tomorrow ({cookSkips.tomorrow.date}): {cookSkips.tomorrow.totalSkipped} skipped
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="rounded-xl border border-[#E8EAE5] bg-[#F8F7F2]/60 p-3.5">
-              <span className="text-xs text-[#737A73]">Today&apos;s Scheduled Meals</span>
-              <p className="mt-0.5 text-xl font-bold text-[#292D29] tabular-nums">
+            <div className="rounded-xl border border-[#EAE3D5] bg-[#FFFDF8]/60 p-3.5">
+              <span className="text-xs text-[#647084]">Today&apos;s Scheduled Meals</span>
+              <p className="mt-0.5 text-xl font-bold text-[#1B263B] tabular-nums">
                 {cookSkips.today.totalScheduled}
               </p>
             </div>
-            <div className="rounded-xl border border-[#E8EAE5] bg-[#FDF4E4]/60 p-3.5">
+            <div className="rounded-xl border border-[#EAE3D5] bg-[#FDF4E4]/60 p-3.5">
               <span className="text-xs text-[#9A6212]">Total Skipped Today</span>
               <p className="mt-0.5 text-xl font-bold text-[#9A6212] tabular-nums">
                 {cookSkips.today.totalSkipped}
               </p>
             </div>
-            <div className="rounded-xl border border-[#E8EAE5] bg-[#E6F4EC]/60 p-3.5">
+            <div className="rounded-xl border border-[#EAE3D5] bg-[#E6F4EC]/60 p-3.5">
               <span className="text-xs text-[#287A4B]">Remaining to Prepare</span>
               <p className="mt-0.5 text-xl font-bold text-[#287A4B] tabular-nums">
                 {cookSkips.today.remainingToPrepare}
@@ -451,20 +451,20 @@ export function CookWorkspace({
               return (
                 <div
                   key={mt}
-                  className="rounded-xl border border-[#E8EAE5] p-3 flex items-center justify-between"
+                  className="rounded-xl border border-[#EAE3D5] p-3 flex items-center justify-between"
                 >
                   <div>
-                    <span className="font-bold uppercase tracking-wider text-[#244C3B]">
+                    <span className="font-bold uppercase tracking-wider text-[#1B263B]">
                       {mt}
                     </span>
-                    <p className="mt-0.5 text-[#737A73]">
+                    <p className="mt-0.5 text-[#647084]">
                       Scheduled {row.scheduled} · Skipped {row.skipped}
                     </p>
-                    <p className="text-[11px] text-[#737A73]">
+                    <p className="text-[11px] text-[#647084]">
                       Tomorrow skipped: {tom.skipped}
                     </p>
                   </div>
-                  <span className="rounded-lg bg-[#244C3B] px-2.5 py-1 text-xs font-bold text-white tabular-nums">
+                  <span className="rounded-lg bg-[#1B263B] px-2.5 py-1 text-xs font-bold text-white tabular-nums">
                     Prep {row.remaining}
                   </span>
                 </div>
@@ -475,13 +475,13 @@ export function CookWorkspace({
       )}
 
       {/* Simple Cook Kitchen Card + Voice-to-Food */}
-      <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-5">
+      <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-[#292D29]">
+            <h2 className="text-lg font-bold text-[#1B263B]">
               {cookProfile ? cookProfile.kitchenName : "Set up your Home Kitchen"}
             </h2>
-            <p className="text-xs text-[#737A73]">
+            <p className="text-xs text-[#647084]">
               Speak your daily menu in Hindi, Marathi, or English — we create a draft for you to confirm.
             </p>
           </div>
@@ -494,13 +494,13 @@ export function CookWorkspace({
           </Button>
         </div>
 
-        <div className="rounded-2xl bg-[#F8F7F2] border border-[#E8EAE5] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="rounded-2xl bg-[#FFFDF8] border border-[#EAE3D5] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1 text-center sm:text-left">
-            <p className="text-sm font-bold text-[#292D29] inline-flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-[#D9A86C]" />
+            <p className="text-sm font-bold text-[#1B263B] inline-flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-[#F59E0B]" />
               Voice-to-Food Menu (Hindi · Marathi · English)
             </p>
-            <p className="text-xs text-[#737A73]">
+            <p className="text-xs text-[#647084]">
               Try saying: “Aaj lunch mein dal, chawal, roti aur sabzi hai. 100 rupaye.”
             </p>
           </div>
@@ -517,7 +517,7 @@ export function CookWorkspace({
               {recording ? "Stop & Process" : "Record Voice Menu"}
             </Button>
 
-            <label className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white border border-[#E8EAE5] hover:border-[#244C3B] text-xs font-semibold text-[#292D29] cursor-pointer">
+            <label className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white border border-[#EAE3D5] hover:border-[#1B263B] text-xs font-semibold text-[#1B263B] cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
               Upload Audio
               <input
@@ -543,7 +543,7 @@ export function CookWorkspace({
         {/* Today's Menu Items */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-[#292D29]">My Menu Items</h3>
+            <h3 className="text-sm font-bold text-[#1B263B]">My Menu Items</h3>
             <Button
               variant="ghost"
               size="sm"
@@ -566,23 +566,23 @@ export function CookWorkspace({
                 return (
                   <div
                     key={id}
-                    className="rounded-xl border border-[#E8EAE5] p-3.5 flex items-center justify-between gap-3"
+                    className="rounded-xl border border-[#EAE3D5] p-3.5 flex items-center justify-between gap-3"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#244C3B]">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#1B263B]">
                           {item.mealType}
                         </span>
                         {item.createdBy === "voice" && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#D9A86C]/25 text-[#292D29]">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F59E0B]/25 text-[#1B263B]">
                             Voice Drafted
                           </span>
                         )}
                       </div>
-                      <p className="text-sm font-medium text-[#292D29] mt-0.5">
+                      <p className="text-sm font-medium text-[#1B263B] mt-0.5">
                         {item.items.join(", ")}
                       </p>
-                      <p className="text-xs text-[#737A73] mt-0.5">
+                      <p className="text-xs text-[#647084] mt-0.5">
                         {formatRupees(item.price)}
                       </p>
                     </div>
@@ -605,8 +605,8 @@ export function CookWorkspace({
 
       {/* Incoming Meal Orders */}
       {section === "orders" && (
-      <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
-        <h2 className="text-lg font-bold text-[#292D29]">Meal Requests &amp; Orders</h2>
+      <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
+        <h2 className="text-lg font-bold text-[#1B263B]">Meal Requests &amp; Orders</h2>
         {orderItems.length === 0 ? (
           <EmptyState
             title="No meal requests yet"
@@ -617,16 +617,16 @@ export function CookWorkspace({
             {orderItems.map((ord) => (
               <div
                 key={ord.id}
-                className="rounded-xl border border-[#E8EAE5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="rounded-xl border border-[#EAE3D5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-[#292D29]">
+                    <span className="font-semibold text-[#1B263B]">
                       {ord.tenant?.name || "Tenant"}
                     </span>
                     <StatusBadge status={ord.status} />
                   </div>
-                  <p className="text-xs text-[#737A73]">
+                  <p className="text-xs text-[#647084]">
                     {ord.mealPlan
                       ? `${ord.mealPlan.type} plan · ${ord.mealPlan.mealsPerDay} meals/day · ${formatRupees(ord.mealPlan.price)}`
                       : ord.menuItem
@@ -769,8 +769,8 @@ export function CookWorkspace({
       >
         <form onSubmit={handleConfirmDraft} className="space-y-4">
           {draftTranscript && (
-            <div className="rounded-xl bg-[#F8F7F2] border border-[#E8EAE5] p-3 text-xs text-[#737A73]">
-              <span className="font-semibold text-[#292D29]">Heard: </span>“
+            <div className="rounded-xl bg-[#FFFDF8] border border-[#EAE3D5] p-3 text-xs text-[#647084]">
+              <span className="font-semibold text-[#1B263B]">Heard: </span>“
               {draftTranscript}”
             </div>
           )}

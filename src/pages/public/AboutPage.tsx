@@ -24,7 +24,7 @@ const PILLARS = [
 export function AboutPage() {
   return (
     <PublicLayout>
-      <section className="relative flex min-h-[300px] sm:min-h-[360px] items-end overflow-hidden bg-[#1B3A2D] px-4 py-14 sm:py-20 text-white sm:px-6 lg:px-8">
+      <section className="relative flex min-h-[300px] sm:min-h-[360px] items-end overflow-hidden bg-[#131C2E] px-4 py-14 sm:py-20 text-white sm:px-6 lg:px-8">
         <img
           src="/images/rooms-campus.jpg"
           alt=""
@@ -34,12 +34,12 @@ export function AboutPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#162F24]/78 via-[#1B3A2D]/45 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#141D2E]/78 via-[#131C2E]/45 to-transparent"
         />
         <div className="relative z-10 mx-auto w-full max-w-7xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#D9A86C]">About HomeBite</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">About HomeBite</span>
           <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Rooms without brokers. Meals from home.</h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#F8F7F2]/80 sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-[#FFFDF8]/80 sm:text-base">
             Built for students and working professionals moving to a new city.
           </p>
         </div>
@@ -49,29 +49,29 @@ export function AboutPage() {
         <div className="grid gap-6 md:grid-cols-3">
           {PILLARS.map((item, idx) => (
             <Reveal key={item.num} delay={idx * 70}>
-              <article className="h-full rounded-2xl border border-[#E8EAE5] bg-white p-6 shadow-[var(--shadow-soft)]">
-                <span className="text-xs font-bold text-[#244C3B]">{item.num}</span>
-                <h2 className="mt-2 text-lg font-bold text-[#292D29]">{item.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#737A73]">{item.body}</p>
+              <article className="h-full rounded-2xl border border-[#EAE3D5] bg-white p-6 shadow-[var(--shadow-soft)]">
+                <span className="text-xs font-bold text-[#1B263B]">{item.num}</span>
+                <h2 className="mt-2 text-lg font-bold text-[#1B263B]">{item.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#647084]">{item.body}</p>
               </article>
             </Reveal>
           ))}
         </div>
 
         <Reveal delay={100}>
-          <section className="mt-10 grid items-center gap-8 rounded-3xl border border-[#E8EAE5] bg-white p-6 shadow-[var(--shadow-soft)] lg:grid-cols-[1.1fr_0.9fr] lg:p-10">
+          <section className="mt-10 grid items-center gap-8 rounded-3xl border border-[#EAE3D5] bg-white p-6 shadow-[var(--shadow-soft)] lg:grid-cols-[1.1fr_0.9fr] lg:p-10">
             <div>
-              <span className="inline-block rounded-full bg-[#EAF1ED] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#244C3B]">
+              <span className="inline-block rounded-full bg-[#FEF3C7] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1B263B]">
                 Transparency &amp; Safety
               </span>
-              <h2 className="mt-3 text-2xl font-bold text-[#292D29] sm:text-3xl">
+              <h2 className="mt-3 text-2xl font-bold text-[#1B263B] sm:text-3xl">
                 5+ room photos and full home documents on every listing
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#737A73]">
+              <p className="mt-3 text-sm leading-relaxed text-[#647084]">
                 Before a PG or flat goes live on HomeBite, owners must upload at least five real photos covering the home and rooms,
                 along with full property documents and reference details (owner ID proof, ownership deed or rental authorisation, and utility proof) for admin review.
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-[#737A73]">
+              <p className="mt-3 text-sm leading-relaxed text-[#647084]">
                 Phone numbers and email addresses stay private on the server until a property owner explicitly accepts your enquiry.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">

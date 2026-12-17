@@ -123,11 +123,11 @@ export function AdminProviderDetailsPanel() {
   };
 
   return (
-    <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+    <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-[#292D29]">Provider UPI &amp; Mobile Verification</h2>
-          <p className="text-xs text-[#737A73]">
+          <h2 className="text-lg font-bold text-[#1B263B]">Provider UPI &amp; Mobile Verification</h2>
+          <p className="text-xs text-[#647084]">
             Verify Cook and Homeowner UPI IDs before they can request payouts.
           </p>
         </div>
@@ -169,21 +169,21 @@ export function AdminProviderDetailsPanel() {
           {data.items.map((row) => (
             <div
               key={row.id}
-              className="rounded-xl border border-[#E8EAE5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="rounded-xl border border-[#EAE3D5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold text-[#292D29]">{row.name}</span>
+                  <span className="font-semibold text-[#1B263B]">{row.name}</span>
                   <StatusBadge status={row.role} />
                   <StatusBadge
                     status={row.paymentDetails?.status || "details_missing"}
                     label={(row.paymentDetails?.status || "details_missing").replace(/_/g, " ")}
                   />
                 </div>
-                <p className="text-xs text-[#737A73]">
+                <p className="text-xs text-[#647084]">
                   <Smartphone className="w-3.5 h-3.5 inline mr-1" />
-                  UPI: <strong className="text-[#292D29]">{row.paymentDetails?.upiId || "—"}</strong> · Mobile:{" "}
-                  <strong className="text-[#292D29]">{row.paymentDetails?.registeredMobile || "—"}</strong>
+                  UPI: <strong className="text-[#1B263B]">{row.paymentDetails?.upiId || "—"}</strong> · Mobile:{" "}
+                  <strong className="text-[#1B263B]">{row.paymentDetails?.registeredMobile || "—"}</strong>
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -233,7 +233,7 @@ export function AdminProviderDetailsPanel() {
         title={`Confirm ${actionTarget?.decision === "verified" ? "Verification" : "Rejection"}`}
       >
         <div className="space-y-4">
-          <p className="text-sm text-[#292D29]">
+          <p className="text-sm text-[#1B263B]">
             Set <strong>{actionTarget?.row.name}</strong>&apos;s payout details to{" "}
             <strong>{actionTarget?.decision}</strong>?
           </p>
@@ -325,11 +325,11 @@ export function AdminPayoutRequestsPanel() {
   };
 
   return (
-    <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+    <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-[#292D29]">Provider Payout Requests</h2>
-          <p className="text-xs text-[#737A73]">
+          <h2 className="text-lg font-bold text-[#1B263B]">Provider Payout Requests</h2>
+          <p className="text-xs text-[#647084]">
             Step 1: Approve eligible requests. Step 2: Transfer via UPI/bank and record the UTR reference.
           </p>
         </div>
@@ -360,18 +360,18 @@ export function AdminPayoutRequestsPanel() {
           {data.items.map((p) => (
             <div
               key={p.id}
-              className="rounded-xl border border-[#E8EAE5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="rounded-xl border border-[#EAE3D5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-bold text-[#292D29] tabular-nums">{formatRupees(p.amount)}</span>
-                  <span className="text-sm font-semibold text-[#292D29]">
+                  <span className="font-bold text-[#1B263B] tabular-nums">{formatRupees(p.amount)}</span>
+                  <span className="text-sm font-semibold text-[#1B263B]">
                     {p.provider?.name || "Provider"}
                   </span>
                   <StatusBadge status={p.providerRole} />
                   <StatusBadge status={p.status} label={p.status.replace(/_/g, " ")} />
                 </div>
-                <p className="text-xs text-[#737A73]">
+                <p className="text-xs text-[#647084]">
                   UPI: {p.upiId} · Mobile: {p.registeredMobile}
                   {p.payoutReference ? ` · UTR: ${p.payoutReference}` : ""}
                 </p>
@@ -446,7 +446,7 @@ export function AdminPayoutRequestsPanel() {
         title={`Confirm Payout Action (${modalState?.action})`}
       >
         <div className="space-y-4">
-          <p className="text-sm text-[#292D29]">
+          <p className="text-sm text-[#1B263B]">
             {modalState?.action === "paid"
               ? `Confirm ${formatRupees(modalState.row.amount)} was transferred to ${modalState.row.upiId}.`
               : `Confirm action "${modalState?.action}" for ${formatRupees(modalState?.row.amount || 0)}.`}
@@ -528,11 +528,11 @@ export function AdminEnquiriesPanel() {
   }, [load]);
 
   return (
-    <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+    <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-[#292D29]">Tenant Booking Requests &amp; Enquiries</h2>
-          <p className="text-xs text-[#737A73]">
+          <h2 className="text-lg font-bold text-[#1B263B]">Tenant Booking Requests &amp; Enquiries</h2>
+          <p className="text-xs text-[#647084]">
             View who listed each home, who requested to book, and full contact &amp; property details.
           </p>
         </div>
@@ -577,64 +577,64 @@ export function AdminEnquiriesPanel() {
             return (
               <div
                 key={enq.id}
-                className="rounded-xl border border-[#E8EAE5] p-4 space-y-3"
+                className="rounded-xl border border-[#EAE3D5] p-4 space-y-3"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8EAE5] pb-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE3D5] pb-2.5">
                   <div className="space-y-0.5">
                     <div className="flex flex-wrap items-center gap-2">
                       {listingId ? (
                         <a
                           href={`/pg/${listingId}`}
-                          className="font-bold text-[#244C3B] hover:underline"
+                          className="font-bold text-[#1B263B] hover:underline"
                         >
                           {enq.listing?.title || "PG Listing"}
                         </a>
                       ) : (
-                        <span className="font-bold text-[#292D29]">
+                        <span className="font-bold text-[#1B263B]">
                           {enq.listing?.title || "PG Listing"}
                         </span>
                       )}
                       <StatusBadge status={enq.status} />
                       {enq.listing?.category && (
-                        <span className="rounded-full bg-[#F8F7F2] border border-[#E8EAE5] px-2 py-0.5 text-[11px] font-medium capitalize text-[#292D29]">
+                        <span className="rounded-full bg-[#FFFDF8] border border-[#EAE3D5] px-2 py-0.5 text-[11px] font-medium capitalize text-[#1B263B]">
                           {enq.listing.category} · {enq.listing.roomType || "PG"}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[#737A73]">
+                    <p className="text-xs text-[#647084]">
                       {enq.listing?.area}, {enq.listing?.city}
                       {enq.listing?.address ? ` · ${enq.listing.address}` : ""}
                       {enq.listing?.rent ? ` · ${formatRupees(enq.listing.rent)}/mo` : ""}
                       {enq.listing?.deposit ? ` (Deposit ${formatRupees(enq.listing.deposit)})` : ""}
                     </p>
                   </div>
-                  <span className="text-xs text-[#737A73]">
+                  <span className="text-xs text-[#647084]">
                     {new Date(enq.createdAt).toLocaleString("en-IN")}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                  <div className="rounded-lg bg-[#F8F7F2] border border-[#E8EAE5] p-3 space-y-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#244C3B]">
+                  <div className="rounded-lg bg-[#FFFDF8] border border-[#EAE3D5] p-3 space-y-1">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#1B263B]">
                       Listed By (Home Owner)
                     </span>
-                    <p className="font-semibold text-[#292D29] text-sm">
+                    <p className="font-semibold text-[#1B263B] text-sm">
                       {enq.owner?.name || "Owner"}
                     </p>
-                    <p className="text-[#737A73]">
+                    <p className="text-[#647084]">
                       {enq.owner?.email || "—"} · {enq.owner?.phone || "No phone"}
                       {enq.owner?.city ? ` · ${enq.owner.city}` : ""}
                     </p>
                   </div>
 
-                  <div className="rounded-lg bg-[#F8F7F2] border border-[#E8EAE5] p-3 space-y-1">
+                  <div className="rounded-lg bg-[#FFFDF8] border border-[#EAE3D5] p-3 space-y-1">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#9A6212]">
                       Requested By (Tenant)
                     </span>
-                    <p className="font-semibold text-[#292D29] text-sm">
+                    <p className="font-semibold text-[#1B263B] text-sm">
                       {enq.tenant?.name || "Tenant"}
                     </p>
-                    <p className="text-[#737A73]">
+                    <p className="text-[#647084]">
                       {enq.tenant?.email || "—"} · {enq.tenant?.phone || "No phone"}
                       {enq.tenant?.city ? ` · ${enq.tenant.city}` : ""}
                     </p>
@@ -642,8 +642,8 @@ export function AdminEnquiriesPanel() {
                 </div>
 
                 {enq.message && (
-                  <p className="text-xs text-[#292D29] bg-[#FFFFFF] border border-[#E8EAE5] rounded-lg px-3 py-2">
-                    <strong className="text-[#737A73]">Message:</strong> “{enq.message}”
+                  <p className="text-xs text-[#1B263B] bg-[#FFFFFF] border border-[#EAE3D5] rounded-lg px-3 py-2">
+                    <strong className="text-[#647084]">Message:</strong> “{enq.message}”
                   </p>
                 )}
               </div>
@@ -693,10 +693,10 @@ export function AdminLogsPanel() {
 
   return (
     <div className="space-y-6">
-      <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+      <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-bold text-[#292D29] inline-flex items-center gap-2">
-            <Mail className="w-5 h-5 text-[#244C3B]" />
+          <h2 className="text-lg font-bold text-[#1B263B] inline-flex items-center gap-2">
+            <Mail className="w-5 h-5 text-[#1B263B]" />
             Email Notification Logs
           </h2>
           <FloatingSelect
@@ -722,11 +722,11 @@ export function AdminLogsPanel() {
             {emails.items.map((e) => (
               <div
                 key={e.id}
-                className="rounded-xl border border-[#E8EAE5] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="rounded-xl border border-[#EAE3D5] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
               >
                 <div>
-                  <span className="font-semibold text-[#292D29]">{e.subject}</span>
-                  <p className="text-[#737A73]">
+                  <span className="font-semibold text-[#1B263B]">{e.subject}</span>
+                  <p className="text-[#647084]">
                     To: {e.to} · Template: {e.template} · Attempts: {e.attempts}
                     {e.error ? ` · ${e.error}` : ""}
                   </p>
@@ -749,9 +749,9 @@ export function AdminLogsPanel() {
         )}
       </section>
 
-      <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
-        <h2 className="text-lg font-bold text-[#292D29] inline-flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-[#244C3B]" />
+      <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
+        <h2 className="text-lg font-bold text-[#1B263B] inline-flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-[#1B263B]" />
           Admin Audit Logs
         </h2>
         {!audits?.items?.length ? (
@@ -761,18 +761,18 @@ export function AdminLogsPanel() {
             {audits.items.map((a) => (
               <div
                 key={a.id}
-                className="rounded-xl border border-[#E8EAE5] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="rounded-xl border border-[#EAE3D5] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
               >
                 <div>
-                  <span className="font-semibold text-[#292D29] capitalize">
+                  <span className="font-semibold text-[#1B263B] capitalize">
                     {a.action.replace(/_/g, " ")} ({a.targetType})
                   </span>
-                  <p className="text-[#737A73]">
+                  <p className="text-[#647084]">
                     By: {a.admin?.name || "Admin"} · Decision: {a.decision}
                     {a.reason ? ` · ${a.reason}` : ""}
                   </p>
                 </div>
-                <span className="text-[#737A73]">
+                <span className="text-[#647084]">
                   {new Date(a.createdAt).toLocaleString("en-IN")}
                 </span>
               </div>

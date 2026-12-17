@@ -37,7 +37,7 @@ const TONE_CLASSES: Record<Tone, string> = {
   warn: "bg-[#FDF4E4] text-[#9A6212]",
   danger: "bg-[#FDECEC] text-[#D32F2F]",
   info: "bg-[#E8F2FC] text-[#1976D2]",
-  neutral: "bg-[#F2F3EF] text-[#5C635C] border border-[#E8EAE5]",
+  neutral: "bg-[#F2F3EF] text-[#5C635C] border border-[#EAE3D5]",
 };
 
 export function StatusBadge({ status, label, tone }: { status?: string; label?: string; tone?: Tone }) {
@@ -56,7 +56,7 @@ export function StatusBadge({ status, label, tone }: { status?: string; label?: 
 
 export function SimTag({ label = "Simulated" }: { label?: string }) {
   return (
-    <span className="inline-flex items-center rounded-md border border-dashed border-[#737A73]/40 bg-[#F0F1ED] px-2 py-0.5 text-[11px] font-medium text-[#737A73]">
+    <span className="inline-flex items-center rounded-md border border-dashed border-[#647084]/40 bg-[#F0F1ED] px-2 py-0.5 text-[11px] font-medium text-[#647084]">
       {label}
     </span>
   );
@@ -67,7 +67,7 @@ export function Avatar({ name = "HB", size = 36 }: { name?: string; size?: numbe
   const initials = ((parts[0]?.[0] || "") + (parts[1]?.[0] || parts[0]?.[1] || "")).toUpperCase() || "HB";
   return (
     <span
-      className="inline-grid place-items-center rounded-full bg-gradient-to-br from-[#244C3B] to-[#1B3A2D] font-semibold text-white shrink-0"
+      className="inline-grid place-items-center rounded-full bg-gradient-to-br from-[#1B263B] to-[#131C2E] font-semibold text-white shrink-0"
       style={{ width: size, height: size, fontSize: Math.max(11, Math.round(size * 0.36)) }}
     >
       {initials}

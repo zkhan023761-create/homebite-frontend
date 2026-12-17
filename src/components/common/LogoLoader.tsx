@@ -13,7 +13,7 @@ export function LogoLoader({
       aria-live="polite"
       className={
         fullScreen
-          ? "min-h-screen flex flex-col items-center justify-center bg-[#F8F7F2] px-4"
+          ? "min-h-screen flex flex-col items-center justify-center bg-[#FFFDF8] px-4"
           : "flex flex-col items-center justify-center py-14 px-4"
       }
     >
@@ -23,14 +23,14 @@ export function LogoLoader({
           aria-hidden="true"
           animate={{ rotate: 360 }}
           transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
-          className="absolute inset-0 rounded-full border-[3px] border-[#E8EAE5] border-t-[#244C3B] border-r-[#D9A86C]"
+          className="absolute inset-0 rounded-full border-[3px] border-[#EAE3D5] border-t-[#1B263B] border-r-[#F59E0B]"
         />
 
         {/* Breathing logo badge */}
         <motion.span
           animate={{ scale: [0.95, 1.04, 0.95] }}
           transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-          className="grid h-14 w-14 place-items-center rounded-2xl bg-white shadow-sm border border-[#E8EAE5]"
+          className="grid h-14 w-14 place-items-center rounded-2xl bg-white shadow-sm border border-[#EAE3D5]"
         >
           <img
             src="/images/logo.png"
@@ -43,7 +43,7 @@ export function LogoLoader({
       <motion.p
         animate={{ opacity: [0.55, 1, 0.55] }}
         transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-        className="mt-3 text-xs font-semibold tracking-wider uppercase text-[#244C3B]"
+        className="mt-3 text-xs font-semibold tracking-wider uppercase text-[#1B263B]"
       >
         {label}
       </motion.p>

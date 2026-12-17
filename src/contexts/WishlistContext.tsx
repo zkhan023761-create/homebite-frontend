@@ -112,7 +112,7 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
               return (
                 <div
                   key={id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[#E8EAE5] bg-[#F8F7F2]/60 p-3"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[#EAE3D5] bg-[#FFFDF8]/60 p-3"
                 >
                   <Link
                     to={`/pg/${id}`}
@@ -125,14 +125,14 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
                       className="h-14 w-16 shrink-0 rounded-lg object-cover"
                     />
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-[#292D29] hover:text-[#244C3B]">
+                      <p className="truncate text-sm font-semibold text-[#1B263B] hover:text-[#1B263B]">
                         {pg.title}
                       </p>
-                      <p className="flex items-center gap-1 truncate text-xs text-[#737A73]">
+                      <p className="flex items-center gap-1 truncate text-xs text-[#647084]">
                         <MapPin className="h-3 w-3 shrink-0" />
                         {pg.area}, {pg.city}
                       </p>
-                      <p className="text-xs font-bold text-[#244C3B]">
+                      <p className="text-xs font-bold text-[#1B263B]">
                         {formatRupees(pg.rent)}/mo
                       </p>
                     </div>
@@ -141,7 +141,7 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
                     type="button"
                     onClick={() => removeItem(id)}
                     aria-label="Remove from wishlist"
-                    className="rounded-lg p-2 text-[#737A73] transition-colors hover:bg-[#FDECEC] hover:text-[#D32F2F] cursor-pointer"
+                    className="rounded-lg p-2 text-[#647084] transition-colors hover:bg-[#FDECEC] hover:text-[#D32F2F] cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

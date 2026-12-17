@@ -97,7 +97,7 @@ export function RoomsPage() {
 
   return (
     <PublicLayout>
-      <section className="relative flex min-h-[300px] sm:min-h-[360px] items-end overflow-hidden bg-[#1B3A2D] px-4 py-14 sm:py-20 text-white sm:px-6 lg:px-8">
+      <section className="relative flex min-h-[300px] sm:min-h-[360px] items-end overflow-hidden bg-[#131C2E] px-4 py-14 sm:py-20 text-white sm:px-6 lg:px-8">
         <img
           src="/images/rooms-premium.jpg"
           alt=""
@@ -107,12 +107,12 @@ export function RoomsPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-linear-to-r from-[#162F24]/78 via-[#1B3A2D]/45 to-transparent"
+          className="absolute inset-0 bg-linear-to-r from-[#141D2E]/78 via-[#131C2E]/45 to-transparent"
         />
         <div className="relative z-10 mx-auto w-full max-w-7xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#D9A86C]">Direct from owners · Zero brokerage</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">Direct from owners · Zero brokerage</span>
           <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Explore verified PG rooms &amp; flats</h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#F8F7F2]/80 sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-[#FFFDF8]/80 sm:text-base">
             Filter by budget, area, room type, and facilities.
           </p>
         </div>
@@ -120,7 +120,7 @@ export function RoomsPage() {
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Filter Bar */}
-        <div className="mb-6 rounded-2xl border border-[#E8EAE5] bg-white p-4 shadow-(--shadow-soft)">
+        <div className="mb-6 rounded-2xl border border-[#EAE3D5] bg-white p-4 shadow-(--shadow-soft)">
           <div className="mb-3 flex flex-wrap gap-1.5">
             {[
               { id: "all", label: "All" },
@@ -137,8 +137,8 @@ export function RoomsPage() {
                 }}
                 className={`h-8 rounded-full px-3.5 text-xs font-semibold transition ${
                   category === tab.id
-                    ? "bg-[#244C3B] text-white"
-                    : "border border-[#E8EAE5] bg-[#F8F7F2] text-[#292D29] hover:border-[#244C3B]"
+                    ? "bg-[#1B263B] text-white"
+                    : "border border-[#EAE3D5] bg-[#FFFDF8] text-[#1B263B] hover:border-[#1B263B]"
                 }`}
               >
                 {tab.label}
@@ -201,7 +201,7 @@ export function RoomsPage() {
         </div>
 
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-sm font-semibold text-[#292D29] tabular-nums">{total} rooms available</span>
+          <span className="text-sm font-semibold text-[#1B263B] tabular-nums">{total} rooms available</span>
           <div className="w-48">
             <FloatingSelect compact label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)}>
               <option value="newest">Newest first</option>
@@ -212,13 +212,13 @@ export function RoomsPage() {
         </div>
 
         {area.trim() && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E8EAE5] bg-white px-4 py-3 text-sm">
-            <span className="text-[#292D29]">
-              Showing all rooms matching <strong className="text-[#244C3B]">“{area.trim()}”</strong> (area, city, or title).
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#EAE3D5] bg-white px-4 py-3 text-sm">
+            <span className="text-[#1B263B]">
+              Showing all rooms matching <strong className="text-[#1B263B]">“{area.trim()}”</strong> (area, city, or title).
             </span>
             <Link
               to={`/cooks?area=${encodeURIComponent(area.trim())}`}
-              className="font-semibold text-[#244C3B] hover:underline"
+              className="font-semibold text-[#1B263B] hover:underline"
             >
               Also see home cooks in {area.trim()} →
             </Link>
@@ -232,7 +232,7 @@ export function RoomsPage() {
             <LogoLoader label="Finding verified rooms…" />
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="rounded-[20px] border border-[#E8EAE5] bg-white p-4">
+                <div key={i} className="rounded-[20px] border border-[#EAE3D5] bg-white p-4">
                   <Skeleton height={180} />
                   <Skeleton height={20} className="mt-4 w-2/3" />
                   <Skeleton height={16} className="mt-2 w-1/2" />
@@ -272,7 +272,7 @@ export function RoomsPage() {
               }}
             />
 
-            <p className="mt-4 text-xs text-[#737A73]">{COST_DISCLAIMER}</p>
+            <p className="mt-4 text-xs text-[#647084]">{COST_DISCLAIMER}</p>
           </>
         )}
       </div>
@@ -280,11 +280,11 @@ export function RoomsPage() {
       {/* More Filters Drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">
-          <div className="fixed inset-0 bg-[#292D29]/45" onClick={() => setDrawerOpen(false)} />
+          <div className="fixed inset-0 bg-[#1B263B]/45" onClick={() => setDrawerOpen(false)} />
           <div className="relative z-10 flex h-full w-full max-w-md flex-col bg-white p-6 shadow-2xl">
-            <div className="mb-5 flex items-center justify-between border-b border-[#E8EAE5] pb-3">
-              <h2 className="text-lg font-bold text-[#292D29]">More filters</h2>
-              <button type="button" onClick={() => setDrawerOpen(false)} aria-label="Close" className="rounded-lg p-1.5 hover:bg-[#F8F7F2]">
+            <div className="mb-5 flex items-center justify-between border-b border-[#EAE3D5] pb-3">
+              <h2 className="text-lg font-bold text-[#1B263B]">More filters</h2>
+              <button type="button" onClick={() => setDrawerOpen(false)} aria-label="Close" className="rounded-lg p-1.5 hover:bg-[#FFFDF8]">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -300,12 +300,12 @@ export function RoomsPage() {
                   ["security", "Security"],
                   ["vegFood", "Veg food nearby"],
                 ].map(([key, label]) => (
-                  <label key={key} className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#E8EAE5] p-2.5 text-sm">
+                  <label key={key} className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#EAE3D5] p-2.5 text-sm">
                     <input
                       type="checkbox"
                       checked={Boolean(facilities[key])}
                       onChange={(e) => setFacilities((prev) => ({ ...prev, [key]: e.target.checked }))}
-                      className="accent-[#244C3B]"
+                      className="accent-[#1B263B]"
                     />
                     <span>{label}</span>
                   </label>

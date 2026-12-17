@@ -327,7 +327,7 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
       <div className="space-y-6">
 
         {/* Tabs */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-[#E8EAE5] pb-3">
+        <div className="flex flex-wrap items-center gap-2 border-b border-[#EAE3D5] pb-3">
           {[
             {
               key: "dashboard" as const,
@@ -387,14 +387,14 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
                 className={`relative px-4 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
                   active
                     ? "text-white"
-                    : "bg-white text-[#292D29] border border-[#E8EAE5] hover:border-[#244C3B]/40"
+                    : "bg-white text-[#1B263B] border border-[#EAE3D5] hover:border-[#1B263B]/40"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="admin-tab-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 rounded-xl bg-[#244C3B]"
+                    className="absolute inset-0 rounded-xl bg-[#1B263B]"
                   />
                 )}
                 <span className="relative z-10">{t.label}</span>
@@ -513,8 +513,8 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
             <AdminChartsPanel stats={stats} paymentSummary={payments?.summary || null} />
           </div>
         ) : tab === "pg_queue" ? (
-          <section id="pending-pgs" className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
-              <h2 className="text-lg font-bold text-[#292D29]">
+          <section id="pending-pgs" className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
+              <h2 className="text-lg font-bold text-[#1B263B]">
                 Pending PG Listings ({pendingPGs.length})
               </h2>
               {pendingPGs.length === 0 ? (
@@ -529,16 +529,16 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
                     return (
                       <div
                         key={id}
-                        className="rounded-xl border border-[#E8EAE5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        className="rounded-xl border border-[#EAE3D5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
-                            <span className="font-semibold text-[#292D29]">
+                            <span className="font-semibold text-[#1B263B]">
                               {pg.title}
                             </span>
                             <StatusBadge status={pg.status} />
                           </div>
-                          <p className="text-xs text-[#737A73]">
+                          <p className="text-xs text-[#647084]">
                             {pg.area}, {pg.city} · {pg.photos?.length || 0} photos ·{" "}
                             {pg.documentDetails?.length || 0} documents
                           </p>
@@ -576,8 +576,8 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
               )}
             </section>
         ) : tab === "cook_queue" ? (
-            <section id="pending-cooks" className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
-              <h2 className="text-lg font-bold text-[#292D29]">
+            <section id="pending-cooks" className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
+              <h2 className="text-lg font-bold text-[#1B263B]">
                 Pending Home Cooks ({pendingCooks.length})
               </h2>
               {pendingCooks.length === 0 ? (
@@ -592,16 +592,16 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
                     return (
                       <div
                         key={id}
-                        className="rounded-xl border border-[#E8EAE5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        className="rounded-xl border border-[#EAE3D5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
-                            <span className="font-semibold text-[#292D29]">
+                            <span className="font-semibold text-[#1B263B]">
                               {cook.kitchenName}
                             </span>
                             <StatusBadge status={cook.status || "pending"} />
                           </div>
-                          <p className="text-xs text-[#737A73]">
+                          <p className="text-xs text-[#647084]">
                             {(cook.areaServed || []).join(", ")} · {cook.vegType}
                           </p>
                         </div>
@@ -640,12 +640,12 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
         ) : tab === "enquiries" ? (
           <AdminEnquiriesPanel />
         ) : tab === "reviews" ? (
-          <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+          <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
             <div>
-              <h2 className="text-lg font-bold text-[#292D29]">
+              <h2 className="text-lg font-bold text-[#1B263B]">
                 User Reviews Moderation
               </h2>
-              <p className="text-xs text-[#737A73]">
+              <p className="text-xs text-[#647084]">
                 Reviews from Tenants, Owners, and Cooks stay pending until you approve them for the Home Page.
               </p>
             </div>
@@ -659,25 +659,25 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
                 {reviewItems.map((rev) => (
                   <div
                     key={rev.id}
-                    className="rounded-xl border border-[#E8EAE5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="rounded-xl border border-[#EAE3D5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="space-y-1.5 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-[#292D29]">
+                        <span className="font-semibold text-[#1B263B]">
                           {rev.author?.name || "User"}
                         </span>
                         {rev.author?.role && <StatusBadge status={rev.author.role} />}
                         <StatusBadge status={rev.status} />
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#D9A86C]/20 px-2.5 py-0.5 text-xs font-bold text-[#292D29]">
-                          <Star className="w-3 h-3 fill-[#D9A86C] text-[#D9A86C]" />
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#F59E0B]/20 px-2.5 py-0.5 text-xs font-bold text-[#1B263B]">
+                          <Star className="w-3 h-3 fill-[#F59E0B] text-[#F59E0B]" />
                           {rev.rating}/5
                         </span>
-                        <span className="text-[11px] uppercase tracking-wider text-[#737A73]">
+                        <span className="text-[11px] uppercase tracking-wider text-[#647084]">
                           {rev.targetType}
                         </span>
                       </div>
-                      <p className="text-sm text-[#292D29]">{rev.comment}</p>
-                      <p className="text-xs text-[#737A73]">
+                      <p className="text-sm text-[#1B263B]">{rev.comment}</p>
+                      <p className="text-xs text-[#647084]">
                         {rev.author?.email || ""}
                         {rev.author?.city ? ` · ${rev.author.city}` : ""}
                       </p>
@@ -719,8 +719,8 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
             )}
           </section>
         ) : tab === "reports" ? (
-          <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
-            <h2 className="text-lg font-bold text-[#292D29]">User Reports</h2>
+          <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
+            <h2 className="text-lg font-bold text-[#1B263B]">User Reports</h2>
             {reportItems.length === 0 ? (
               <EmptyState
                 title="No reports"
@@ -731,17 +731,17 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
                 {reportItems.map((rep) => (
                   <div
                     key={rep.id}
-                    className="rounded-xl border border-[#E8EAE5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="rounded-xl border border-[#EAE3D5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold uppercase text-[#244C3B]">
+                        <span className="text-xs font-bold uppercase text-[#1B263B]">
                           {rep.targetType}
                         </span>
                         <StatusBadge status={rep.status} />
                       </div>
-                      <p className="text-sm text-[#292D29]">{rep.reason}</p>
-                      <p className="text-xs text-[#737A73]">
+                      <p className="text-sm text-[#1B263B]">{rep.reason}</p>
+                      <p className="text-xs text-[#647084]">
                         Reported by: {rep.reporter?.name || "User"}
                       </p>
                     </div>
@@ -776,8 +776,8 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
             )}
           </section>
         ) : tab === "users" ? (
-          <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
-            <h2 className="text-lg font-bold text-[#292D29]">Platform Users</h2>
+          <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
+            <h2 className="text-lg font-bold text-[#1B263B]">Platform Users</h2>
             {userItems.length === 0 ? (
               <EmptyState
                 title="No users found"
@@ -787,7 +787,7 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#E8EAE5] text-[11px] uppercase tracking-wider text-[#737A73]">
+                    <tr className="border-b border-[#EAE3D5] text-[11px] uppercase tracking-wider text-[#647084]">
                       <th className="py-3 pr-4">Name</th>
                       <th className="py-3 pr-4">Email</th>
                       <th className="py-3 pr-4">Role</th>
@@ -795,13 +795,13 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
                       <th className="py-3 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E8EAE5] text-sm">
+                  <tbody className="divide-y divide-[#EAE3D5] text-sm">
                     {userItems.map((u) => (
                       <tr key={u.id}>
-                        <td className="py-3 pr-4 font-medium text-[#292D29]">
+                        <td className="py-3 pr-4 font-medium text-[#1B263B]">
                           {u.name}
                         </td>
-                        <td className="py-3 pr-4 text-[#737A73]">{u.email}</td>
+                        <td className="py-3 pr-4 text-[#647084]">{u.email}</td>
                         <td className="py-3 pr-4">
                           <StatusBadge status={u.role} />
                         </td>
@@ -872,12 +872,12 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
               />
             </div>
 
-            <div className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+            <div className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
               <div>
-                <h2 className="text-lg font-bold text-[#292D29]">
+                <h2 className="text-lg font-bold text-[#1B263B]">
                   All Razorpay Transactions &amp; Payouts
                 </h2>
-                <p className="text-xs text-[#737A73]">
+                <p className="text-xs text-[#647084]">
                   All tenant payments are collected by Admin. Release funds to owners and cooks below.
                 </p>
               </div>
@@ -892,11 +892,11 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
                   {payments.items.map((tx) => (
                     <div
                       key={tx.id}
-                      className="rounded-xl border border-[#E8EAE5] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3"
+                      className="rounded-xl border border-[#EAE3D5] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3"
                     >
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold text-[#292D29] text-sm">
+                          <span className="font-semibold text-[#1B263B] text-sm">
                             {tx.description}
                           </span>
                           <StatusBadge
@@ -917,7 +917,7 @@ export function AdminPage({ initialTab = "dashboard" }: { initialTab?: AdminTab 
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-[#737A73]">
+                        <p className="text-xs text-[#647084]">
                           From: <strong>{tx.payer?.name || "Tenant"}</strong> →{" "}
                           <strong>
                             {tx.payee?.name

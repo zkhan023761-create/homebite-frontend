@@ -79,7 +79,7 @@ export function ProviderPayoutBanner() {
       className={`rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
         isRejected
           ? "border-[#D32F2F]/40 bg-[#FEF2F2]"
-          : "border-[#D9A86C]/60 bg-[#FDF4E4]"
+          : "border-[#F59E0B]/60 bg-[#FDF4E4]"
       }`}
     >
       <div className="flex items-start gap-3">
@@ -89,12 +89,12 @@ export function ProviderPayoutBanner() {
           }`}
         />
         <div className="text-xs sm:text-sm space-y-0.5">
-          <p className="font-bold text-[#292D29]">
+          <p className="font-bold text-[#1B263B]">
             {details.status === "details_missing"
               ? "Complete your UPI & mobile payout details"
               : `Payout details status: ${details.status.replace(/_/g, " ")}`}
           </p>
-          <p className="text-[#737A73]">
+          <p className="text-[#647084]">
             {isRejected && details.rejectionReason
               ? `Admin note: ${details.rejectionReason}`
               : "You can only request payouts once your UPI ID and registered mobile number are verified by Admin."}
@@ -237,14 +237,14 @@ export function ProviderPayoutSection() {
       </div>
 
       {/* UPI & Mobile Verification Card */}
-      <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+      <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-bold text-[#292D29] inline-flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-[#244C3B]" />
+            <h2 className="text-lg font-bold text-[#1B263B] inline-flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5 text-[#1B263B]" />
               Payout Details (UPI &amp; Mobile)
             </h2>
-            <p className="text-xs text-[#737A73]">
+            <p className="text-xs text-[#647084]">
               Admin verifies your UPI ID and registered Indian mobile number before releasing payouts.
             </p>
           </div>
@@ -288,12 +288,12 @@ export function ProviderPayoutSection() {
       </section>
 
       {/* Request Payout & Payout History */}
-      <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+      <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-[#292D29]">Payout Requests &amp; History</h2>
-            <p className="text-xs text-[#737A73]">
-              Available balance: <strong className="text-[#244C3B]">{formatRupees(summary.availableBalance)}</strong>
+            <h2 className="text-lg font-bold text-[#1B263B]">Payout Requests &amp; History</h2>
+            <p className="text-xs text-[#647084]">
+              Available balance: <strong className="text-[#1B263B]">{formatRupees(summary.availableBalance)}</strong>
               {summary.failedPayouts > 0 && ` · Failed payouts: ${formatRupees(summary.failedPayouts)}`}
             </p>
           </div>
@@ -309,7 +309,7 @@ export function ProviderPayoutSection() {
         </div>
 
         {!canRequest && (
-          <p className="text-xs text-[#737A73]">
+          <p className="text-xs text-[#647084]">
             {details.status !== "verified"
               ? "Payout requests unlock once Admin verifies your UPI & mobile details."
               : "No available balance to withdraw right now."}
@@ -317,22 +317,22 @@ export function ProviderPayoutSection() {
         )}
 
         {payouts.length === 0 ? (
-          <p className="text-sm text-[#737A73] py-4 text-center">No payout requests yet.</p>
+          <p className="text-sm text-[#647084] py-4 text-center">No payout requests yet.</p>
         ) : (
           <div className="space-y-2.5">
             {payouts.map((p) => (
               <div
                 key={p.id}
-                className="rounded-xl border border-[#E8EAE5] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                className="rounded-xl border border-[#EAE3D5] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
               >
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-[#292D29] tabular-nums">
+                    <span className="font-bold text-[#1B263B] tabular-nums">
                       {formatRupees(p.amount)}
                     </span>
                     <StatusBadge status={p.status} label={p.status.replace(/_/g, " ")} />
                   </div>
-                  <p className="text-xs text-[#737A73]">
+                  <p className="text-xs text-[#647084]">
                     UPI: {p.upiId}
                     {p.payoutReference ? ` · Ref: ${p.payoutReference}` : ""}
                   </p>
@@ -342,7 +342,7 @@ export function ProviderPayoutSection() {
                     </p>
                   )}
                 </div>
-                <span className="text-xs text-[#737A73]">
+                <span className="text-xs text-[#647084]">
                   {p.paidAt
                     ? `Paid ${new Date(p.paidAt).toLocaleDateString("en-IN")}`
                     : p.createdAt
@@ -368,7 +368,7 @@ export function ProviderPayoutSection() {
         onClose={() => setConfirmOpen(false)}
         title="Confirm Payout Request"
       >
-        <div className="space-y-4 text-sm text-[#292D29]">
+        <div className="space-y-4 text-sm text-[#1B263B]">
           <p>
             Request payout of <strong>{formatRupees(summary.availableBalance)}</strong> to verified UPI{" "}
             <strong>{details.upiId}</strong>?

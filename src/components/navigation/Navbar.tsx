@@ -38,7 +38,7 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
       onMouseLeave={() => setHoveredNav(null)}
       className={({ isActive }) =>
         `relative px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-          isActive ? "text-white" : "text-[#F8F7F2]/85 hover:text-white"
+          isActive ? "text-white" : "text-[#FFFDF8]/85 hover:text-white"
         }`
       }
     >
@@ -71,8 +71,8 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
       className={`fixed top-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-7xl rounded-2xl z-40 transition-all duration-300 ${
         isSolid
-          ? "bg-[#244C3B]/95 backdrop-blur-xl border border-white/15 shadow-[0_18px_40px_rgba(22,47,36,0.28)]"
-          : "bg-[#162F24]/65 backdrop-blur-xl border border-white/15 shadow-[0_12px_32px_rgba(0,0,0,0.22)]"
+          ? "bg-[#1B263B]/95 backdrop-blur-xl border border-white/15 shadow-[0_18px_40px_rgba(16,24,39,0.28)]"
+          : "bg-[#141D2E]/65 backdrop-blur-xl border border-white/15 shadow-[0_12px_32px_rgba(0,0,0,0.22)]"
       }`}
     >
       <div className="mx-auto flex h-16 items-center justify-between px-3 sm:px-6">
@@ -86,8 +86,8 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
           >
             <img src="/images/logo.png" alt="HomeBite" className="h-8 w-8 sm:h-10 sm:w-10 object-contain" />
           </motion.span>
-          <span className="font-['Manrope'] text-xl font-bold tracking-tight text-white">
-            Home<span className="text-[#D9A86C]">Bite</span>
+          <span className="font-['Urbanist'] text-xl font-bold tracking-tight text-white">
+            Home<span className="text-[#F59E0B]">Bite</span>
           </span>
         </Link>
 
@@ -104,7 +104,7 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
               onMouseEnter={() => setHoveredNav("rooms")}
               onMouseLeave={() => setHoveredNav(null)}
               aria-expanded={roomsOpen}
-              className="relative inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-[#F8F7F2]/90 transition hover:text-white cursor-pointer"
+              className="relative inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-[#FFFDF8]/90 transition hover:text-white cursor-pointer"
             >
               {hoveredNav === "rooms" && (
                 <motion.span
@@ -127,7 +127,7 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
                     exit={{ opacity: 0, y: 6, scale: 0.96 }}
                     transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                     onMouseLeave={() => setHoveredRoom(null)}
-                    className="absolute left-0 top-full mt-2 grid w-130 grid-cols-[1.2fr_0.95fr] gap-2.5 rounded-2xl border border-[#E8EAE5] bg-white p-2.5 shadow-2xl"
+                    className="absolute left-0 top-full mt-2 grid w-130 grid-cols-[1.2fr_0.95fr] gap-2.5 rounded-2xl border border-[#EAE3D5] bg-white p-2.5 shadow-2xl"
                   >
                     <div className="space-y-0.5">
                       {ROOM_LINKS.map((item, idx) => {
@@ -149,16 +149,16 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
                                 <motion.span
                                   layoutId="rooms-dropdown-hover"
                                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                                  className="absolute inset-0 rounded-xl bg-[#F2F6F4] border border-[#244C3B]/12"
+                                  className="absolute inset-0 rounded-xl bg-[#FFF8EC] border border-[#1B263B]/12"
                                 />
                               )}
                               <div className="relative z-10">
-                                <div className="text-sm font-semibold text-[#292D29] transition-colors group-hover:text-[#244C3B]">
+                                <div className="text-sm font-semibold text-[#1B263B] transition-colors group-hover:text-[#1B263B]">
                                   {item.title}
                                 </div>
-                                <div className="text-xs text-[#737A73]">{item.desc}</div>
+                                <div className="text-xs text-[#647084]">{item.desc}</div>
                               </div>
-                              <span className="relative z-10 text-xs font-bold text-[#244C3B] opacity-0 -translate-x-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0">
+                              <span className="relative z-10 text-xs font-bold text-[#1B263B] opacity-0 -translate-x-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0">
                                 →
                               </span>
                             </Link>
@@ -171,7 +171,7 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
                     <Link
                       to={activeLink.to}
                       onClick={() => setRoomsOpen(false)}
-                      className="relative overflow-hidden rounded-xl bg-[#183428] min-h-[210px] block"
+                      className="relative overflow-hidden rounded-xl bg-[#141D2E] min-h-[210px] block"
                     >
                       <AnimatePresence mode="wait">
                         <motion.img
@@ -187,7 +187,7 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
                       </AnimatePresence>
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
                       <div className="relative z-10 flex h-full flex-col justify-end p-3.5 text-white">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#D9A86C]">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#F59E0B]">
                           Direct Owner Stays
                         </span>
                         <p className="text-sm font-bold leading-snug">{activeLink.title}</p>
@@ -217,14 +217,14 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
               >
                 <Heart className="h-4 w-4" />
                 {wishlistItems.length > 0 && (
-                  <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-[#D9A86C] px-1 text-[10px] font-bold text-[#292D29]">
+                  <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-[#F59E0B] px-1 text-[10px] font-bold text-[#1B263B]">
                     {wishlistItems.length}
                   </span>
                 )}
               </button>
               <Link
                 to={user.role === "admin" ? "/admin" : "/profile"}
-                className="inline-flex h-9 items-center gap-2 rounded-full bg-[#D9A86C] px-4 text-sm font-semibold text-[#292D29] transition hover:bg-[#E2B882]"
+                className="inline-flex h-9 items-center gap-2 rounded-full bg-[#F59E0B] px-4 text-sm font-semibold text-[#1B263B] transition hover:bg-[#FBBF24]"
               >
                 <UserIcon className="h-4 w-4" />
                 {user.role === "admin" ? "Admin Panel" : `${user.name.split(" ")[0]} · Profile`}
@@ -235,7 +235,7 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
                   signOut();
                   navigate("/login");
                 }}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-[#F8F7F2]/85 transition hover:bg-white/10 hover:text-white"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-[#FFFDF8]/85 transition hover:bg-white/10 hover:text-white"
               >
                 <LogOut className="h-4 w-4" />
                 Sign out
@@ -245,13 +245,13 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
             <>
               <Link
                 to="/login"
-                className="rounded-full px-3.5 py-1.5 text-sm font-medium text-[#F8F7F2]/90 transition hover:bg-white/10 hover:text-white"
+                className="rounded-full px-3.5 py-1.5 text-sm font-medium text-[#FFFDF8]/90 transition hover:bg-white/10 hover:text-white"
               >
                 Sign in
               </Link>
               <Link
                 to="/register"
-                className="inline-flex h-9 items-center rounded-full bg-white px-4 text-sm font-semibold text-[#244C3B] shadow-sm transition hover:bg-[#F8F7F2]"
+                className="inline-flex h-9 items-center rounded-full bg-white px-4 text-sm font-semibold text-[#1B263B] shadow-sm transition hover:bg-[#FFFDF8]"
               >
                 Get started
               </Link>
@@ -277,7 +277,7 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-t border-white/10 bg-[#1B3A2D] px-4 pb-5 pt-3 lg:hidden"
+            className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-t border-white/10 bg-[#131C2E] px-4 pb-5 pt-3 lg:hidden"
           >
             <div className="flex flex-col gap-1">
               {[
@@ -292,7 +292,7 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
                   key={item.to}
                   to={item.to}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-[#F8F7F2] hover:bg-white/10"
+                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-[#FFFDF8] hover:bg-white/10"
                 >
                   {item.label}
                 </Link>
@@ -308,13 +308,13 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
                       }}
                       className="flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-medium text-white"
                     >
-                      <Heart className="h-4 w-4 text-[#D9A86C]" />
+                      <Heart className="h-4 w-4 text-[#F59E0B]" />
                       Saved Rooms ({wishlistItems.length})
                     </button>
                     <Link
                       to={user.role === "admin" ? "/admin" : "/profile"}
                       onClick={() => setMobileOpen(false)}
-                      className="rounded-xl bg-[#D9A86C] px-4 py-2.5 text-center text-sm font-semibold text-[#292D29]"
+                      className="rounded-xl bg-[#F59E0B] px-4 py-2.5 text-center text-sm font-semibold text-[#1B263B]"
                     >
                       {user.role === "admin" ? "Admin Panel" : "My Profile"}
                     </Link>
@@ -342,7 +342,7 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
                     <Link
                       to="/register"
                       onClick={() => setMobileOpen(false)}
-                      className="rounded-xl bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#244C3B]"
+                      className="rounded-xl bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#1B263B]"
                     >
                       Get started
                     </Link>

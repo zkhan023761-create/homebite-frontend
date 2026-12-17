@@ -51,9 +51,9 @@ export function RoomCard({
     >
       <Link
         to={`/pg/${id}`}
-        className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#E8EAE5] bg-white shadow-[0_4px_18px_rgba(41,45,41,0.05)] transition-all duration-300 hover:border-[#244C3B]/45 hover:shadow-[0_24px_48px_-16px_rgba(36,76,59,0.22)]"
+        className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#EAE3D5] bg-white shadow-[0_4px_18px_rgba(27,38,59,0.05)] transition-all duration-300 hover:border-[#1B263B]/45 hover:shadow-[0_24px_48px_-16px_rgba(27,38,59,0.22)]"
       >
-      <div className="relative aspect-16/10 overflow-hidden bg-[#1B3A2D]">
+      <div className="relative aspect-16/10 overflow-hidden bg-[#131C2E]">
         <img
           src={photo}
           alt={pg.title}
@@ -69,8 +69,8 @@ export function RoomCard({
         <span
           className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
             pg.category === "premium"
-              ? "bg-[#D9A86C] text-[#292D29]"
-              : "bg-white/95 text-[#244C3B]"
+              ? "bg-[#F59E0B] text-[#1B263B]"
+              : "bg-white/95 text-[#1B263B]"
           }`}
         >
           {pg.category}
@@ -89,7 +89,7 @@ export function RoomCard({
               toggleSave(pg);
             }
           }}
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/92 text-[#292D29] shadow-sm transition hover:scale-105 cursor-pointer"
+          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/92 text-[#1B263B] shadow-sm transition hover:scale-105 cursor-pointer"
         >
           <Heart className={`h-4 w-4 ${isRoomSaved ? "fill-[#D32F2F] text-[#D32F2F]" : ""}`} />
         </motion.button>
@@ -99,24 +99,24 @@ export function RoomCard({
       <div className="relative z-10 flex flex-1 flex-col gap-2 overflow-hidden p-5">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 translate-y-full bg-linear-to-t from-[#244C3B]/6 to-[#D9A86C]/4 transition-transform duration-300 group-hover:translate-y-0"
+          className="pointer-events-none absolute inset-0 -z-10 translate-y-full bg-linear-to-t from-[#1B263B]/6 to-[#F59E0B]/4 transition-transform duration-300 group-hover:translate-y-0"
         />
 
         <div className="flex items-start justify-between gap-2">
-          <h3 className="line-clamp-1 text-base font-bold text-[#292D29]">{pg.title}</h3>
+          <h3 className="line-clamp-1 text-base font-bold text-[#1B263B]">{pg.title}</h3>
           {pg.sample && <SimTag label="Sample" />}
         </div>
 
-        <p className="flex items-center gap-1 text-xs text-[#737A73]">
-          <MapPin className="h-3.5 w-3.5 shrink-0 text-[#244C3B]" />
+        <p className="flex items-center gap-1 text-xs text-[#647084]">
+          <MapPin className="h-3.5 w-3.5 shrink-0 text-[#1B263B]" />
           <span className="truncate">
             {pg.area}, {pg.city}
           </span>
         </p>
 
         <div className="mt-1 flex items-baseline gap-1">
-          <strong className="text-xl font-bold text-[#292D29] tabular-nums">{formatRupees(pg.rent)}</strong>
-          <span className="text-xs text-[#737A73]">/month · {pg.roomType}</span>
+          <strong className="text-xl font-bold text-[#1B263B] tabular-nums">{formatRupees(pg.rent)}</strong>
+          <span className="text-xs text-[#647084]">/month · {pg.roomType}</span>
         </div>
 
         {facilities.length > 0 && (
@@ -124,7 +124,7 @@ export function RoomCard({
             {facilities.map((f) => (
               <span
                 key={f}
-                className="rounded-md border border-[#E8EAE5] bg-[#F8F7F2] px-2 py-0.5 text-[11px] font-medium capitalize text-[#292D29]"
+                className="rounded-md border border-[#EAE3D5] bg-[#FFFDF8] px-2 py-0.5 text-[11px] font-medium capitalize text-[#1B263B]"
               >
                 {f}
               </span>
@@ -132,13 +132,13 @@ export function RoomCard({
           </div>
         )}
 
-        <p className="text-xs font-medium text-[#244C3B] tabular-nums">
+        <p className="text-xs font-medium text-[#1B263B] tabular-nums">
           With 2 meals ≈ {formatRupees(est)}/mo (est.)
         </p>
 
         <div className="mt-auto flex items-center justify-between pt-3">
           <span className="text-xs font-medium text-[#287A4B]">{checks} of 4 checks</span>
-          <span className="inline-flex h-8 items-center rounded-full bg-[#EAF1ED] px-3.5 text-xs font-semibold text-[#244C3B] transition-all duration-200 group-hover:bg-[#244C3B] group-hover:text-white">
+          <span className="inline-flex h-8 items-center rounded-full bg-[#FEF3C7] px-3.5 text-xs font-semibold text-[#1B263B] transition-all duration-200 group-hover:bg-[#1B263B] group-hover:text-white">
             View Details →
           </span>
         </div>

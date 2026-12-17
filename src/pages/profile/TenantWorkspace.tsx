@@ -329,11 +329,11 @@ export function TenantWorkspace({
           </div>
 
           {/* Room Enquiries */}
-          <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+          <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-[#292D29]">My Room Enquiries</h2>
-            <p className="text-xs text-[#737A73]">
+            <h2 className="text-lg font-bold text-[#1B263B]">My Room Enquiries</h2>
+            <p className="text-xs text-[#647084]">
               Owner phone &amp; email stay hidden until your enquiry is accepted.
             </p>
           </div>
@@ -357,26 +357,26 @@ export function TenantWorkspace({
               return (
                 <div
                   key={enq.id}
-                  className="rounded-xl border border-[#E8EAE5] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-[#244C3B]/40 transition-colors"
+                  className="rounded-xl border border-[#EAE3D5] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-[#1B263B]/40 transition-colors"
                 >
                   <div className="space-y-1.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <Link
                         to={pgId ? `/pg/${pgId}` : "/rooms"}
-                        className="font-semibold text-[#292D29] hover:text-[#244C3B] truncate"
+                        className="font-semibold text-[#1B263B] hover:text-[#1B263B] truncate"
                       >
                         {pg?.title || "PG Listing"}
                       </Link>
                       <StatusBadge status={enq.status} />
                     </div>
-                    <p className="text-xs text-[#737A73]">
+                    <p className="text-xs text-[#647084]">
                       {pg?.area ? `${pg.area}, ${pg.city}` : ""}{" "}
                       {pg?.rent ? `· ${formatRupees(pg.rent)}/mo` : ""}
                     </p>
-                    <p className="text-sm text-[#292D29]/90">“{enq.message}”</p>
+                    <p className="text-sm text-[#1B263B]/90">“{enq.message}”</p>
 
                     {enq.status === "accepted" && pg?.owner && (
-                      <div className="pt-1 flex flex-wrap items-center gap-4 text-xs font-medium text-[#244C3B]">
+                      <div className="pt-1 flex flex-wrap items-center gap-4 text-xs font-medium text-[#1B263B]">
                         {pg.owner.phone && (
                           <span className="inline-flex items-center gap-1">
                             <Phone className="w-3.5 h-3.5" />
@@ -475,11 +475,11 @@ export function TenantWorkspace({
 
       {/* Meal Requests */}
       {section === "orders" && (
-      <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+      <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-[#292D29]">My Meal Requests</h2>
-            <p className="text-xs text-[#737A73]">
+            <h2 className="text-lg font-bold text-[#1B263B]">My Meal Requests</h2>
+            <p className="text-xs text-[#647084]">
               Track tiffin orders and monthly home-cook meal plans.
             </p>
           </div>
@@ -492,21 +492,21 @@ export function TenantWorkspace({
 
         {/* Skip Allowance & Credits Bar */}
         {skipSummary && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-xl border border-[#E8EAE5] bg-[#F8F7F2] p-3.5 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-xl border border-[#EAE3D5] bg-[#FFFDF8] p-3.5 text-xs">
             <div>
-              <span className="text-[#737A73]">Monthly Skip Allowance</span>
-              <p className="mt-0.5 text-sm font-bold text-[#292D29] tabular-nums">
+              <span className="text-[#647084]">Monthly Skip Allowance</span>
+              <p className="mt-0.5 text-sm font-bold text-[#1B263B] tabular-nums">
                 {skipSummary.monthlySkipsUsed} / {skipSummary.maxSkipsPerMonth} used
               </p>
             </div>
             <div>
-              <span className="text-[#737A73]">Skips Remaining</span>
-              <p className="mt-0.5 text-sm font-bold text-[#244C3B] tabular-nums">
+              <span className="text-[#647084]">Skips Remaining</span>
+              <p className="mt-0.5 text-sm font-bold text-[#1B263B] tabular-nums">
                 {skipSummary.remainingSkips} left this month
               </p>
             </div>
             <div>
-              <span className="text-[#737A73]">Total Meal Credits</span>
+              <span className="text-[#647084]">Total Meal Credits</span>
               <p className="mt-0.5 text-sm font-bold text-[#287A4B] tabular-nums">
                 {formatRupees(skipSummary.activeCredits)}
               </p>
@@ -526,16 +526,16 @@ export function TenantWorkspace({
               return (
                 <div
                   key={req.id}
-                  className="rounded-xl border border-[#E8EAE5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="rounded-xl border border-[#EAE3D5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-[#292D29]">
+                      <span className="font-semibold text-[#1B263B]">
                         {req.cook?.kitchenName || "Home Cook"}
                       </span>
                       <StatusBadge status={req.status} />
                     </div>
-                    <p className="text-xs text-[#737A73]">
+                    <p className="text-xs text-[#647084]">
                       {req.mealPlan
                         ? `${req.mealPlan.type} plan · ${req.mealPlan.mealsPerDay} meals/day · ${formatRupees(req.mealPlan.price)}`
                         : req.menuItem
@@ -621,21 +621,21 @@ export function TenantWorkspace({
 
         {/* Upcoming Skipped Meals */}
         {skipSummary && skipSummary.skips.filter((s) => s.status === "active").length > 0 && (
-          <div className="border-t border-[#E8EAE5] pt-4 space-y-2.5">
-            <h3 className="text-sm font-bold text-[#292D29]">Skipped Meals &amp; Credits</h3>
+          <div className="border-t border-[#EAE3D5] pt-4 space-y-2.5">
+            <h3 className="text-sm font-bold text-[#1B263B]">Skipped Meals &amp; Credits</h3>
             <div className="space-y-2">
               {skipSummary.skips
                 .filter((s) => s.status === "active")
                 .map((s) => (
                   <div
                     key={s.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E8EAE5] bg-[#F8F7F2]/60 px-3.5 py-2.5 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#EAE3D5] bg-[#FFFDF8]/60 px-3.5 py-2.5 text-xs"
                   >
                     <div>
-                      <span className="font-semibold capitalize text-[#292D29]">
+                      <span className="font-semibold capitalize text-[#1B263B]">
                         {s.mealType} · {s.date}
                       </span>
-                      <span className="text-[#737A73]">
+                      <span className="text-[#647084]">
                         {" "}
                         · {s.cookId?.kitchenName || "Home Cook"} · Scheduled{" "}
                         {s.scheduledTime || "13:00"} · Credit {formatRupees(s.creditAmount)}
@@ -667,9 +667,9 @@ export function TenantWorkspace({
         title="Skip a Meal Day"
       >
         <form onSubmit={handleConfirmSkip} className="space-y-4">
-          <p className="text-xs text-[#737A73]">
+          <p className="text-xs text-[#647084]">
             Skipping a meal notifies{" "}
-            <strong className="text-[#292D29]">
+            <strong className="text-[#1B263B]">
               {skipReq?.cook?.kitchenName || "your home cook"}
             </strong>{" "}
             and adds a meal credit. You can only skip or undo before the meal cut-off time.
@@ -700,7 +700,7 @@ export function TenantWorkspace({
             <option value="dinner">Dinner (20:00)</option>
           </FloatingSelect>
 
-          <div className="rounded-xl border border-[#E8EAE5] bg-[#F8F7F2] p-3 text-xs text-[#292D29]">
+          <div className="rounded-xl border border-[#EAE3D5] bg-[#FFFDF8] p-3 text-xs text-[#1B263B]">
             Are you sure you want to skip <strong>{skipMealType}</strong> on{" "}
             <strong>{skipDate}</strong>? Cut-off is 12 hours before scheduled meal time (or as configured by the cook).
           </div>
@@ -752,23 +752,23 @@ export function TenantWorkspace({
         title="Direct Chat"
       >
         <div className="space-y-4">
-          <div className="h-64 overflow-y-auto rounded-xl bg-[#F8F7F2] border border-[#E8EAE5] p-3 space-y-2.5">
+          <div className="h-64 overflow-y-auto rounded-xl bg-[#FFFDF8] border border-[#EAE3D5] p-3 space-y-2.5">
             {chatLoading ? (
               <Skeleton className="h-20" />
             ) : messages.length === 0 ? (
-              <p className="text-xs text-[#737A73] text-center py-10">
+              <p className="text-xs text-[#647084] text-center py-10">
                 No messages yet. Say hello to coordinate your visit or move-in!
               </p>
             ) : (
               messages.map((m, idx) => (
                 <div
                   key={m.id || m._id || idx}
-                  className="bg-white rounded-xl p-2.5 border border-[#E8EAE5] text-sm"
+                  className="bg-white rounded-xl p-2.5 border border-[#EAE3D5] text-sm"
                 >
-                  <p className="text-[11px] font-semibold text-[#244C3B]">
+                  <p className="text-[11px] font-semibold text-[#1B263B]">
                     {m.sender?.name || "Participant"}
                   </p>
-                  <p className="text-[#292D29] mt-0.5">{m.text}</p>
+                  <p className="text-[#1B263B] mt-0.5">{m.text}</p>
                 </div>
               ))
             )}
@@ -808,14 +808,14 @@ export function TenantWorkspace({
                 onClick={() => setRating(n)}
                 className={`p-2 rounded-lg border cursor-pointer ${
                   n <= rating
-                    ? "bg-[#D9A86C]/20 border-[#D9A86C] text-[#292D29]"
-                    : "border-[#E8EAE5] text-[#737A73]"
+                    ? "bg-[#F59E0B]/20 border-[#F59E0B] text-[#1B263B]"
+                    : "border-[#EAE3D5] text-[#647084]"
                 }`}
               >
                 <Star className="w-4 h-4 fill-current" />
               </button>
             ))}
-            <span className="text-sm font-semibold text-[#292D29] ml-2">
+            <span className="text-sm font-semibold text-[#1B263B] ml-2">
               {rating} / 5
             </span>
           </div>

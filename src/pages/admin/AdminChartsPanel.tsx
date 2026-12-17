@@ -41,8 +41,8 @@ function AnimatedBar({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between text-xs">
-        <span className="font-medium text-[#292D29] capitalize">{label}</span>
-        <span className="font-bold text-[#292D29] tabular-nums">{displayValue ?? value}</span>
+        <span className="font-medium text-[#1B263B] capitalize">{label}</span>
+        <span className="font-bold text-[#1B263B] tabular-nums">{displayValue ?? value}</span>
       </div>
       <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F2F3EF]">
         <motion.div
@@ -110,10 +110,10 @@ function DonutChart({
             })}
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="text-lg font-bold text-[#292D29] tabular-nums leading-none">
+          <span className="text-lg font-bold text-[#1B263B] tabular-nums leading-none">
             {centerValue}
           </span>
-          <span className="text-[10px] font-medium text-[#737A73] mt-0.5">{centerLabel}</span>
+          <span className="text-[10px] font-medium text-[#647084] mt-0.5">{centerLabel}</span>
         </div>
       </div>
 
@@ -122,15 +122,15 @@ function DonutChart({
           const pct = total > 0 ? Math.round((seg.value / total) * 100) : 0;
           return (
             <div key={seg.label} className="flex items-center justify-between text-xs">
-              <span className="inline-flex items-center gap-2 text-[#292D29]">
+              <span className="inline-flex items-center gap-2 text-[#1B263B]">
                 <span
                   className="h-2.5 w-2.5 rounded-full shrink-0"
                   style={{ backgroundColor: seg.color }}
                 />
                 {seg.label}
               </span>
-              <span className="font-bold text-[#292D29] tabular-nums">
-                {seg.value} <span className="font-normal text-[#737A73]">({pct}%)</span>
+              <span className="font-bold text-[#1B263B] tabular-nums">
+                {seg.value} <span className="font-normal text-[#647084]">({pct}%)</span>
               </span>
             </div>
           );
@@ -143,8 +143,8 @@ function DonutChart({
 export function AdminChartsPanel({ stats, paymentSummary }: AdminChartsProps) {
   const usersMap = stats?.usersByRole || {};
   const userSegments = [
-    { label: "Tenants", value: usersMap.tenant || 0, color: "#244C3B" },
-    { label: "Home Owners", value: usersMap.owner || 0, color: "#D9A86C" },
+    { label: "Tenants", value: usersMap.tenant || 0, color: "#1B263B" },
+    { label: "Home Owners", value: usersMap.owner || 0, color: "#F59E0B" },
     { label: "Home Cooks", value: usersMap.cook || 0, color: "#287A4B" },
   ];
   const nonAdminTotal = userSegments.reduce((s, x) => s + x.value, 0);
@@ -155,24 +155,24 @@ export function AdminChartsPanel({ stats, paymentSummary }: AdminChartsProps) {
     { label: "Approved PGs", value: listingsMap.approved || 0, color: "#287A4B" },
     { label: "Pending PGs", value: listingsMap.pending || 0, color: "#ED9B27" },
     { label: "Rejected PGs", value: listingsMap.rejected || 0, color: "#D32F2F" },
-    { label: "Approved Cooks", value: cooksMap.approved || 0, color: "#244C3B" },
-    { label: "Pending Cooks", value: cooksMap.pending || 0, color: "#D9A86C" },
+    { label: "Approved Cooks", value: cooksMap.approved || 0, color: "#1B263B" },
+    { label: "Pending Cooks", value: cooksMap.pending || 0, color: "#F59E0B" },
   ];
   const modMax = Math.max(1, ...moderationRows.map((r) => r.value));
 
   const payRows = [
-    { label: "Total Collected", value: paymentSummary?.totalCollected || 0, color: "#244C3B" },
+    { label: "Total Collected", value: paymentSummary?.totalCollected || 0, color: "#1B263B" },
     { label: "Held in Escrow", value: paymentSummary?.heldByAdmin || 0, color: "#ED9B27" },
     { label: "Released Payouts", value: paymentSummary?.releasedToPayees || 0, color: "#287A4B" },
-    { label: "Subscriptions (₹299)", value: paymentSummary?.subscriptionRevenue || 0, color: "#D9A86C" },
+    { label: "Subscriptions (₹299)", value: paymentSummary?.subscriptionRevenue || 0, color: "#F59E0B" },
     { label: "Refunded", value: paymentSummary?.refundedTotal || 0, color: "#D32F2F" },
   ];
   const payMax = Math.max(1, ...payRows.map((r) => r.value));
 
   const activityCols = [
-    { label: "Room Enquiries", value: stats?.enquiries || 0, color: "#244C3B" },
+    { label: "Room Enquiries", value: stats?.enquiries || 0, color: "#1B263B" },
     { label: "Meal Orders", value: stats?.mealRequests || 0, color: "#287A4B" },
-    { label: "Subscriptions", value: stats?.mealSubscriptions || 0, color: "#D9A86C" },
+    { label: "Subscriptions", value: stats?.mealSubscriptions || 0, color: "#F59E0B" },
     { label: "Open Reports", value: stats?.openReports || 0, color: "#D32F2F" },
   ];
   const actMax = Math.max(1, ...activityCols.map((c) => c.value));
@@ -180,14 +180,14 @@ export function AdminChartsPanel({ stats, paymentSummary }: AdminChartsProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
       {/* 1. Users by Role Donut */}
-      <div className="bg-white rounded-2xl border border-[#E8EAE5] p-5 space-y-4">
+      <div className="bg-white rounded-2xl border border-[#EAE3D5] p-5 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-bold text-[#292D29] inline-flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#244C3B]" />
+            <h3 className="text-sm font-bold text-[#1B263B] inline-flex items-center gap-2">
+              <Users className="w-4 h-4 text-[#1B263B]" />
               Users Distribution
             </h3>
-            <p className="text-xs text-[#737A73]">Live breakdown across platform roles</p>
+            <p className="text-xs text-[#647084]">Live breakdown across platform roles</p>
           </div>
         </div>
         <DonutChart
@@ -198,20 +198,20 @@ export function AdminChartsPanel({ stats, paymentSummary }: AdminChartsProps) {
       </div>
 
       {/* 2. Platform Activity Vertical Column Chart */}
-      <div className="bg-white rounded-2xl border border-[#E8EAE5] p-5 space-y-4">
+      <div className="bg-white rounded-2xl border border-[#EAE3D5] p-5 space-y-4">
         <div>
-          <h3 className="text-sm font-bold text-[#292D29] inline-flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-[#244C3B]" />
+          <h3 className="text-sm font-bold text-[#1B263B] inline-flex items-center gap-2">
+            <BarChart3 className="w-4 h-4 text-[#1B263B]" />
             Platform Activity
           </h3>
-          <p className="text-xs text-[#737A73]">Enquiries, meal requests, plans &amp; reports</p>
+          <p className="text-xs text-[#647084]">Enquiries, meal requests, plans &amp; reports</p>
         </div>
         <div className="grid grid-cols-4 gap-3 items-end h-32 pt-2">
           {activityCols.map((col, idx) => {
             const pct = actMax > 0 ? Math.max(col.value > 0 ? 14 : 4, Math.round((col.value / actMax) * 100)) : 4;
             return (
               <div key={col.label} className="flex flex-col items-center justify-end h-full gap-1.5">
-                <span className="text-xs font-bold text-[#292D29] tabular-nums">{col.value}</span>
+                <span className="text-xs font-bold text-[#1B263B] tabular-nums">{col.value}</span>
                 <div className="w-full max-w-11 flex-1 flex items-end rounded-t-xl bg-[#F2F3EF] overflow-hidden">
                   <motion.div
                     initial={{ height: 0 }}
@@ -221,7 +221,7 @@ export function AdminChartsPanel({ stats, paymentSummary }: AdminChartsProps) {
                     style={{ backgroundColor: col.color }}
                   />
                 </div>
-                <span className="text-[11px] text-[#737A73] text-center leading-tight">
+                <span className="text-[11px] text-[#647084] text-center leading-tight">
                   {col.label}
                 </span>
               </div>
@@ -231,13 +231,13 @@ export function AdminChartsPanel({ stats, paymentSummary }: AdminChartsProps) {
       </div>
 
       {/* 3. Listings & Kitchens Status */}
-      <div className="bg-white rounded-2xl border border-[#E8EAE5] p-5 space-y-3.5">
+      <div className="bg-white rounded-2xl border border-[#EAE3D5] p-5 space-y-3.5">
         <div>
-          <h3 className="text-sm font-bold text-[#292D29] inline-flex items-center gap-2">
-            <Building2 className="w-4 h-4 text-[#244C3B]" />
+          <h3 className="text-sm font-bold text-[#1B263B] inline-flex items-center gap-2">
+            <Building2 className="w-4 h-4 text-[#1B263B]" />
             PG &amp; Kitchen Moderation
           </h3>
-          <p className="text-xs text-[#737A73]">Approval pipeline status</p>
+          <p className="text-xs text-[#647084]">Approval pipeline status</p>
         </div>
         <div className="space-y-2.5">
           {moderationRows.map((row, idx) => (
@@ -254,13 +254,13 @@ export function AdminChartsPanel({ stats, paymentSummary }: AdminChartsProps) {
       </div>
 
       {/* 4. Revenue, Escrow & Payouts */}
-      <div className="bg-white rounded-2xl border border-[#E8EAE5] p-5 space-y-3.5">
+      <div className="bg-white rounded-2xl border border-[#EAE3D5] p-5 space-y-3.5">
         <div>
-          <h3 className="text-sm font-bold text-[#292D29] inline-flex items-center gap-2">
-            <IndianRupee className="w-4 h-4 text-[#244C3B]" />
+          <h3 className="text-sm font-bold text-[#1B263B] inline-flex items-center gap-2">
+            <IndianRupee className="w-4 h-4 text-[#1B263B]" />
             Payments &amp; Escrow Overview
           </h3>
-          <p className="text-xs text-[#737A73]">Real Razorpay collections, payouts &amp; refunds</p>
+          <p className="text-xs text-[#647084]">Real Razorpay collections, payouts &amp; refunds</p>
         </div>
         <div className="space-y-2.5">
           {payRows.map((row, idx) => (

@@ -175,7 +175,7 @@ export function FloatingInput({
         {icon && (
           <span
             className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 ${
-              error ? "text-[#D32F2F]" : "text-[#737A73]"
+              error ? "text-[#D32F2F]" : "text-[#647084]"
             }`}
           >
             {icon}
@@ -203,11 +203,11 @@ export function FloatingInput({
             setLocalError(runValidation(e.currentTarget.value));
             onInvalid?.(e);
           }}
-          className={`peer w-full ${heightCls} ${leftPad} ${rightPad} rounded-[10px] border bg-white text-[14.5px] text-[#292D29] outline-none transition-all duration-200 ${
+          className={`peer w-full ${heightCls} ${leftPad} ${rightPad} rounded-[10px] border bg-white text-[14.5px] text-[#1B263B] outline-none transition-all duration-200 ${
             error
               ? "border-[#D32F2F] focus:border-[#D32F2F] focus:ring-2 focus:ring-[#D32F2F]/20"
-              : "border-[#D6DBD3] hover:border-[#737A73] focus:border-[#244C3B] focus:ring-2 focus:ring-[#244C3B]/15"
-          } disabled:bg-[#F8F7F2] disabled:text-[#737A73] ${className}`}
+              : "border-[#DDD4C3] hover:border-[#647084] focus:border-[#1B263B] focus:ring-2 focus:ring-[#1B263B]/15"
+          } disabled:bg-[#FFFDF8] disabled:text-[#647084] ${className}`}
           {...props}
         />
         <label
@@ -216,7 +216,7 @@ export function FloatingInput({
             peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-[14px] peer-placeholder-shown:font-normal
             peer-autofill:top-0 peer-autofill:-translate-y-1/2 peer-autofill:text-[12px] peer-autofill:font-semibold
             peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[12px] peer-focus:font-semibold
-            ${error ? "text-[#D32F2F]" : "text-[#737A73] peer-focus:text-[#244C3B]"}`}
+            ${error ? "text-[#D32F2F]" : "text-[#647084] peer-focus:text-[#1B263B]"}`}
         >
           {label}
         </label>
@@ -225,7 +225,7 @@ export function FloatingInput({
         )}
       </div>
       {(error || helperText) && (
-        <p className={`mt-1 text-xs ${error ? "font-medium text-[#D32F2F]" : "text-[#737A73]"}`}>
+        <p className={`mt-1 text-xs ${error ? "font-medium text-[#D32F2F]" : "text-[#647084]"}`}>
           {error || helperText}
         </p>
       )}
@@ -259,10 +259,10 @@ export function FloatingSelect({
         <select
           id={id}
           aria-invalid={Boolean(error) || undefined}
-          className={`w-full ${heightCls} rounded-[10px] border bg-white px-3.5 text-[14.5px] text-[#292D29] outline-none transition-all duration-200 ${
+          className={`w-full ${heightCls} rounded-[10px] border bg-white px-3.5 text-[14.5px] text-[#1B263B] outline-none transition-all duration-200 ${
             error
               ? "border-[#D32F2F] focus:border-[#D32F2F] focus:ring-2 focus:ring-[#D32F2F]/20"
-              : "border-[#D6DBD3] hover:border-[#737A73] focus:border-[#244C3B] focus:ring-2 focus:ring-[#244C3B]/15"
+              : "border-[#DDD4C3] hover:border-[#647084] focus:border-[#1B263B] focus:ring-2 focus:ring-[#1B263B]/15"
           } ${className}`}
           {...props}
         >
@@ -271,7 +271,7 @@ export function FloatingSelect({
         <label
           htmlFor={id}
           className={`pointer-events-none absolute left-3 top-0 -translate-y-1/2 bg-white px-1 text-[12px] font-medium ${
-            error ? "text-[#D32F2F]" : "text-[#244C3B]"
+            error ? "text-[#D32F2F]" : "text-[#1B263B]"
           }`}
         >
           {label}
@@ -347,10 +347,10 @@ export function FloatingTextarea({
             setLocalError(runValidation(e.currentTarget.value));
             onInvalid?.(e);
           }}
-          className={`peer w-full rounded-[10px] border bg-white px-3.5 py-3 text-[14.5px] text-[#292D29] outline-none transition-all duration-200 ${
+          className={`peer w-full rounded-[10px] border bg-white px-3.5 py-3 text-[14.5px] text-[#1B263B] outline-none transition-all duration-200 ${
             error
               ? "border-[#D32F2F] focus:border-[#D32F2F] focus:ring-2 focus:ring-[#D32F2F]/20"
-              : "border-[#D6DBD3] hover:border-[#737A73] focus:border-[#244C3B] focus:ring-2 focus:ring-[#244C3B]/15"
+              : "border-[#DDD4C3] hover:border-[#647084] focus:border-[#1B263B] focus:ring-2 focus:ring-[#1B263B]/15"
           } ${className}`}
           {...props}
         />
@@ -359,7 +359,7 @@ export function FloatingTextarea({
           className={`pointer-events-none absolute left-3 top-0 -translate-y-1/2 bg-white px-1 text-[12px] font-medium transition-all duration-150
             peer-placeholder-shown:top-3.5 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:text-[14px] peer-placeholder-shown:font-normal
             peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[12px] peer-focus:font-semibold
-            ${error ? "text-[#D32F2F]" : "text-[#737A73] peer-focus:text-[#244C3B]"}`}
+            ${error ? "text-[#D32F2F]" : "text-[#647084] peer-focus:text-[#1B263B]"}`}
         >
           {label}
         </label>

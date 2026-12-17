@@ -261,7 +261,7 @@ export function DashboardShell({
           />
         )}
         {item.active && (
-          <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#D9A86C]" />
+          <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#F59E0B]" />
         )}
         <Icon className="relative z-10 h-4.5 w-4.5 shrink-0" />
         <span className="relative z-10 truncate">{item.label}</span>
@@ -271,7 +271,7 @@ export function DashboardShell({
     const cls = `relative flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors cursor-pointer ${
       item.active
         ? "text-white"
-        : "text-[#F8F7F2]/75 hover:bg-white/8 hover:text-white"
+        : "text-[#FFFDF8]/75 hover:bg-white/8 hover:text-white"
     }`;
 
     if (item.to) {
@@ -303,7 +303,7 @@ export function DashboardShell({
   };
 
   const renderSidebarBody = (pillPrefix: string) => (
-    <div className="flex h-full flex-col justify-between bg-[#244C3B] px-3.5 py-5 text-white">
+    <div className="flex h-full flex-col justify-between bg-[#1B263B] px-3.5 py-5 text-white">
       <div className="flex min-h-0 flex-1 flex-col gap-5">
         {/* Brand */}
         <div className="flex shrink-0 items-center justify-between px-1.5">
@@ -315,8 +315,8 @@ export function DashboardShell({
                 className="h-10 w-10 object-contain"
               />
             </span>
-            <span className="font-['Manrope'] text-xl font-bold tracking-tight text-white">
-              Home<span className="text-[#D9A86C]">Bite</span>
+            <span className="font-['Urbanist'] text-xl font-bold tracking-tight text-white">
+              Home<span className="text-[#F59E0B]">Bite</span>
             </span>
           </Link>
           <button
@@ -385,10 +385,10 @@ export function DashboardShell({
   );
 
   return (
-    <div className="flex min-h-screen overflow-x-hidden bg-[#F8F7F2] text-[#292D29]">
+    <div className="flex min-h-screen overflow-x-hidden bg-[#FFFDF8] text-[#1B263B]">
       {/* Desktop Fixed Sidebar */}
       <aside className="hidden lg:block lg:w-64 lg:shrink-0">
-        <div className="fixed inset-y-0 left-0 z-30 w-64 border-r border-[#1B3A2D]">
+        <div className="fixed inset-y-0 left-0 z-30 w-64 border-r border-[#131C2E]">
           {renderSidebarBody("desktop-sidebar")}
         </div>
       </aside>
@@ -419,22 +419,22 @@ export function DashboardShell({
 
       {/* Main Content Pane */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-[#E8EAE5] bg-white/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-[#EAE3D5] bg-white/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="grid h-9 w-9 place-items-center rounded-xl border border-[#E8EAE5] bg-white text-[#292D29] hover:bg-[#F8F7F2] lg:hidden cursor-pointer"
+              className="grid h-9 w-9 place-items-center rounded-xl border border-[#EAE3D5] bg-white text-[#1B263B] hover:bg-[#FFFDF8] lg:hidden cursor-pointer"
               aria-label="Open sidebar"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0">
-              <h1 className="truncate text-lg font-bold text-[#292D29] sm:text-xl">
+              <h1 className="truncate text-lg font-bold text-[#1B263B] sm:text-xl">
                 {title}
               </h1>
               {subtitle && (
-                <p className="hidden truncate text-xs text-[#737A73] sm:block">
+                <p className="hidden truncate text-xs text-[#647084] sm:block">
                   {subtitle}
                 </p>
               )}
@@ -445,7 +445,7 @@ export function DashboardShell({
             {headerRight}
             <Link
               to="/rooms"
-              className="hidden sm:inline-flex h-9 items-center rounded-xl border border-[#E8EAE5] bg-white px-3.5 text-xs font-semibold text-[#244C3B] hover:border-[#244C3B] transition-colors"
+              className="hidden sm:inline-flex h-9 items-center rounded-xl border border-[#EAE3D5] bg-white px-3.5 text-xs font-semibold text-[#1B263B] hover:border-[#1B263B] transition-colors"
             >
               Browse Marketplace
             </Link>

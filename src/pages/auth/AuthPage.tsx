@@ -71,7 +71,7 @@ const PERSONAS = [
     role: "Home cook persona",
     quote:
       "I cook for my building. I would like regular customers without typing menus on a phone.",
-    gradient: "from-[#ffb36b] to-[#244C3B]",
+    gradient: "from-[#ffb36b] to-[#1B263B]",
   },
 ];
 
@@ -124,7 +124,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
         const gradients = [
           "from-[#f6b6a0] to-[#8d6ab8]",
           "from-[#9aa3b8] to-[#3c4256]",
-          "from-[#ffb36b] to-[#244C3B]",
+          "from-[#ffb36b] to-[#1B263B]",
         ];
         const mapped = (res.items || [])
           .filter((r) => r.comment && r.author?.name)
@@ -381,9 +381,9 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F8F7F2] text-[#292D29] overflow-x-hidden">
+    <div className="min-h-screen w-full flex flex-col lg:flex-row bg-[#FFFDF8] text-[#1B263B] overflow-x-hidden">
       {/* Compact Mobile Header (keeps form above the fold on mobile) */}
-      <header className="relative lg:hidden bg-[#132920] text-white px-4 py-4 overflow-hidden shrink-0">
+      <header className="relative lg:hidden bg-[#101827] text-white px-4 py-4 overflow-hidden shrink-0">
         <img
           src="/images/auth-brand.jpg"
           alt=""
@@ -393,7 +393,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(135deg, rgba(16,36,28,0.92) 0%, rgba(36,76,59,0.85) 100%)",
+              "linear-gradient(135deg, rgba(16,24,39,0.92) 0%, rgba(27,38,59,0.85) 100%)",
           }}
         />
         <div className="relative z-10 flex items-center justify-between gap-3">
@@ -407,7 +407,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
             </span>
             <div>
               <span className="text-lg font-bold tracking-tight text-white block leading-none">
-                Home<span className="text-[#D9A86C]">Bite</span>
+                Home<span className="text-[#F59E0B]">Bite</span>
               </span>
               <span className="text-[11px] text-white/75 block mt-0.5">
                 Rooms without brokers. Meals from home.
@@ -424,7 +424,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
       </header>
 
       {/* Left Brand Panel (Desktop Keylight Split Screen) */}
-      <aside className="hidden lg:flex relative lg:w-[44%] xl:w-[42%] bg-[#132920] text-white flex-col justify-between lg:px-10 lg:pt-6 lg:pb-8 overflow-hidden shrink-0">
+      <aside className="hidden lg:flex relative lg:w-[44%] xl:w-[42%] bg-[#101827] text-white flex-col justify-between lg:px-10 lg:pt-6 lg:pb-8 overflow-hidden shrink-0">
         <img
           src="/images/auth-brand.jpg"
           alt="Warm home kitchen interior at dusk"
@@ -434,7 +434,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(160deg, rgba(16,36,28,0.92) 0%, rgba(22,49,38,0.78) 55%, rgba(36,76,59,0.86) 100%)",
+              "linear-gradient(160deg, rgba(16,24,39,0.92) 0%, rgba(27,38,59,0.78) 55%, rgba(27,38,59,0.86) 100%)",
           }}
         />
         {/* Ambient warm kitchen glow */}
@@ -444,7 +444,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
           className="absolute -top-24 right-[-10%] w-80 h-80 rounded-full pointer-events-none blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(217,168,108,0.55) 0%, rgba(217,168,108,0) 70%)",
+              "radial-gradient(circle, rgba(245,158,11,0.55) 0%, rgba(245,158,11,0) 70%)",
           }}
         />
 
@@ -459,7 +459,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
               />
             </span>
             <span className="text-2xl font-bold tracking-tight text-white">
-              Home<span className="text-[#D9A86C]">Bite</span>
+              Home<span className="text-[#F59E0B]">Bite</span>
             </span>
           </Link>
 
@@ -492,7 +492,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
               >
                 <div className="space-y-1.5">
                   {p.rating && (
-                    <div className="flex items-center gap-0.5 text-[#D9A86C]">
+                    <div className="flex items-center gap-0.5 text-[#F59E0B]">
                       {Array.from({ length: p.rating }).map((_, s) => (
                         <Star key={s} className="w-3 h-3 fill-current" />
                       ))}
@@ -524,11 +524,11 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
         <div className="relative z-10 space-y-2 pt-2 border-t border-white/15">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-white/80">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#D9A86C]" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#F59E0B]" />
               Contact privacy until accepted
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#D9A86C]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#F59E0B]" />
               5+ photos &amp; docs verified
             </span>
           </div>
@@ -543,10 +543,10 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
         <div className="w-full max-w-110">
           {/* Header + Mode Switcher */}
           <div className="mb-4">
-            <h2 className="text-2xl font-bold tracking-tight text-[#292D29]">
+            <h2 className="text-2xl font-bold tracking-tight text-[#1B263B]">
               {mode === "login" ? "Hello again!" : "Create your account"}
             </h2>
-            <p className="text-sm text-[#737A73] mt-0.5">
+            <p className="text-sm text-[#647084] mt-0.5">
               {mode === "login"
                 ? "Sign in to manage rooms, home meals, and requests."
                 : "Choose how you will use HomeBite."}
@@ -554,7 +554,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
           </div>
 
           {/* Segmented Tabs */}
-          <div className="grid grid-cols-2 p-1 rounded-xl bg-[#F8F7F2] border border-[#E8EAE5] mb-4">
+          <div className="grid grid-cols-2 p-1 rounded-xl bg-[#FFFDF8] border border-[#EAE3D5] mb-4">
             {(["login", "register"] as const).map((tabMode) => {
               const active = mode === tabMode;
               return (
@@ -567,8 +567,8 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
                   }}
                   className={`relative py-2 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
                     active
-                      ? "text-[#244C3B]"
-                      : "text-[#737A73] hover:text-[#292D29]"
+                      ? "text-[#1B263B]"
+                      : "text-[#647084] hover:text-[#1B263B]"
                   }`}
                 >
                   {active && (
@@ -594,11 +594,11 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
               </div>
 
               <div className="relative flex items-center my-3.5">
-                <div className="flex-1 border-t border-[#E8EAE5]" />
-                <span className="px-3 text-xs text-[#737A73] bg-white">
+                <div className="flex-1 border-t border-[#EAE3D5]" />
+                <span className="px-3 text-xs text-[#647084] bg-white">
                   {mode === "login" ? "Or use your email or phone" : "Or sign up with email"}
                 </span>
-                <div className="flex-1 border-t border-[#E8EAE5]" />
+                <div className="flex-1 border-t border-[#EAE3D5]" />
               </div>
             </>
           )}
@@ -644,7 +644,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
                     <button
                       type="button"
                       onClick={() => setShowPass((v) => !v)}
-                      className="text-[#737A73] hover:text-[#292D29] cursor-pointer"
+                      className="text-[#647084] hover:text-[#1B263B] cursor-pointer"
                       aria-label={showPass ? "Hide password" : "Show password"}
                     >
                       {showPass ? (
@@ -659,12 +659,12 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
                 />
 
                 <div className="flex items-center justify-between text-xs">
-                  <label className="inline-flex items-center gap-2 cursor-pointer text-[#292D29]">
+                  <label className="inline-flex items-center gap-2 cursor-pointer text-[#1B263B]">
                     <input
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="w-4 h-4 rounded accent-[#244C3B]"
+                      className="w-4 h-4 rounded accent-[#1B263B]"
                     />
                     Remember me
                   </label>
@@ -679,7 +679,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
                       setForgotNewPass("");
                       setForgotOpen(true);
                     }}
-                    className="font-medium text-[#244C3B] hover:underline cursor-pointer"
+                    className="font-medium text-[#1B263B] hover:underline cursor-pointer"
                   >
                     Forgot password?
                   </button>
@@ -695,7 +695,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
                   Sign in
                 </Button>
 
-                <p className="text-center text-xs text-[#737A73] pt-1">
+                <p className="text-center text-xs text-[#647084] pt-1">
                   New to HomeBite?{" "}
                   <button
                     type="button"
@@ -703,7 +703,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
                       setMode("register");
                       setError(null);
                     }}
-                    className="font-semibold text-[#244C3B] hover:underline cursor-pointer"
+                    className="font-semibold text-[#1B263B] hover:underline cursor-pointer"
                   >
                     Create an account
                   </button>
@@ -731,19 +731,19 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
                         onClick={() => setRole(r.value)}
                         className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                           active
-                            ? "border-[#244C3B] bg-[#244C3B]/8 ring-1 ring-[#244C3B]"
-                            : "border-[#E8EAE5] bg-white hover:border-[#244C3B]/40"
+                            ? "border-[#1B263B] bg-[#1B263B]/8 ring-1 ring-[#1B263B]"
+                            : "border-[#EAE3D5] bg-white hover:border-[#1B263B]/40"
                         }`}
                       >
                         <Icon
                           className={`w-4 h-4 mb-1 ${
-                            active ? "text-[#244C3B]" : "text-[#737A73]"
+                            active ? "text-[#1B263B]" : "text-[#647084]"
                           }`}
                         />
-                        <div className="text-xs font-bold text-[#292D29]">
+                        <div className="text-xs font-bold text-[#1B263B]">
                           {r.label}
                         </div>
-                        <div className="text-[10px] text-[#737A73] leading-tight mt-0.5">
+                        <div className="text-[10px] text-[#647084] leading-tight mt-0.5">
                           {r.sub}
                         </div>
                       </button>
@@ -799,7 +799,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
                     <button
                       type="button"
                       onClick={() => setShowPass((v) => !v)}
-                      className="text-[#737A73] hover:text-[#292D29] cursor-pointer"
+                      className="text-[#647084] hover:text-[#1B263B] cursor-pointer"
                       aria-label={showPass ? "Hide password" : "Show password"}
                     >
                       {showPass ? (
@@ -813,20 +813,20 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
                   required
                 />
 
-                <label className="flex items-start gap-2 text-xs text-[#737A73] cursor-pointer">
+                <label className="flex items-start gap-2 text-xs text-[#647084] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={agreed}
                     onChange={(e) => setAgreed(e.target.checked)}
-                    className="w-4 h-4 mt-0.5 rounded accent-[#244C3B]"
+                    className="w-4 h-4 mt-0.5 rounded accent-[#1B263B]"
                   />
                   <span>
                     I agree to the{" "}
-                    <Link to="/terms" className="text-[#244C3B] font-medium hover:underline">
+                    <Link to="/terms" className="text-[#1B263B] font-medium hover:underline">
                       Terms
                     </Link>{" "}
                     and{" "}
-                    <Link to="/privacy" className="text-[#244C3B] font-medium hover:underline">
+                    <Link to="/privacy" className="text-[#1B263B] font-medium hover:underline">
                       Privacy Policy
                     </Link>
                     .
@@ -843,7 +843,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
                   Create account
                 </Button>
 
-                <p className="text-center text-xs text-[#737A73]">
+                <p className="text-center text-xs text-[#647084]">
                   Already have an account?{" "}
                   <button
                     type="button"
@@ -851,7 +851,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
                       setMode("login");
                       setError(null);
                     }}
-                    className="font-semibold text-[#244C3B] hover:underline cursor-pointer"
+                    className="font-semibold text-[#1B263B] hover:underline cursor-pointer"
                   >
                     Sign in
                   </button>
@@ -860,14 +860,14 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
             )}
           </AnimatePresence>
 
-          <div className="mt-4 pt-3 border-t border-[#E8EAE5] flex items-center justify-center gap-5 text-xs text-[#737A73]">
-            <Link to="/terms" className="hover:text-[#292D29]">
+          <div className="mt-4 pt-3 border-t border-[#EAE3D5] flex items-center justify-center gap-5 text-xs text-[#647084]">
+            <Link to="/terms" className="hover:text-[#1B263B]">
               Terms
             </Link>
-            <Link to="/privacy" className="hover:text-[#292D29]">
+            <Link to="/privacy" className="hover:text-[#1B263B]">
               Privacy
             </Link>
-            <Link to="/support" className="hover:text-[#292D29]">
+            <Link to="/support" className="hover:text-[#1B263B]">
               Support
             </Link>
           </div>
@@ -897,7 +897,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
 
         {forgotStep === "request" ? (
           <form onSubmit={handleRequestOtp} className="space-y-4">
-            <p className="text-xs text-[#737A73]">
+            <p className="text-xs text-[#647084]">
               Enter your registered email. We will send a 6-digit OTP via Resend.
             </p>
             <FloatingInput
@@ -939,7 +939,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
               <button
                 type="button"
                 onClick={() => setForgotStep("request")}
-                className="text-xs font-medium text-[#244C3B] hover:underline cursor-pointer"
+                className="text-xs font-medium text-[#1B263B] hover:underline cursor-pointer"
               >
                 Resend OTP
               </button>
@@ -956,7 +956,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
         ) : (
           <div className="space-y-4 text-center py-2">
             <CheckCircle2 className="w-10 h-10 text-[#287A4B] mx-auto" />
-            <p className="text-sm font-semibold text-[#292D29]">
+            <p className="text-sm font-semibold text-[#1B263B]">
               Password updated successfully!
             </p>
             <Button

@@ -45,10 +45,10 @@ export function TransactionsSection({
   const items = data?.items || [];
 
   return (
-    <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+    <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
       <div>
-        <h2 className="text-lg font-bold text-[#292D29]">{title}</h2>
-        <p className="text-xs text-[#737A73]">{subtitle}</p>
+        <h2 className="text-lg font-bold text-[#1B263B]">{title}</h2>
+        <p className="text-xs text-[#647084]">{subtitle}</p>
       </div>
 
       {loading && !data ? (
@@ -63,11 +63,11 @@ export function TransactionsSection({
           {items.map((tx) => (
             <div
               key={tx.id}
-              className="rounded-xl border border-[#E8EAE5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="rounded-xl border border-[#EAE3D5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold text-[#292D29] text-sm">
+                  <span className="font-semibold text-[#1B263B] text-sm">
                     {tx.description}
                   </span>
                   <StatusBadge
@@ -88,7 +88,7 @@ export function TransactionsSection({
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-[#737A73] font-mono">
+                <p className="text-xs text-[#647084] font-mono">
                   Receipt {tx.receiptNumber} · {formatRupees(tx.amount)}
                 </p>
               </div>

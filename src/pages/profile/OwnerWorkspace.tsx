@@ -392,11 +392,11 @@ export function OwnerWorkspace({
           </div>
 
           {/* My Listings */}
-          <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+          <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-[#292D29]">My Properties</h2>
-            <p className="text-xs text-[#737A73]">
+            <h2 className="text-lg font-bold text-[#1B263B]">My Properties</h2>
+            <p className="text-xs text-[#647084]">
               Every property requires at least 5 photos and verified ownership documents.
             </p>
           </div>
@@ -430,25 +430,25 @@ export function OwnerWorkspace({
               return (
                 <div
                   key={id}
-                  className="rounded-xl border border-[#E8EAE5] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="rounded-xl border border-[#EAE3D5] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <img
                       src={pg.photos?.[0] || "/images/rooms-standard.jpg"}
                       alt={pg.title}
-                      className="w-20 h-16 rounded-lg object-cover shrink-0 bg-[#F8F7F2]"
+                      className="w-20 h-16 rounded-lg object-cover shrink-0 bg-[#FFFDF8]"
                     />
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           to={`/pg/${id}`}
-                          className="font-semibold text-[#292D29] hover:text-[#244C3B] truncate"
+                          className="font-semibold text-[#1B263B] hover:text-[#1B263B] truncate"
                         >
                           {pg.title}
                         </Link>
                         <StatusBadge status={pg.status} />
                       </div>
-                      <p className="text-xs text-[#737A73]">
+                      <p className="text-xs text-[#647084]">
                         {pg.area}, {pg.city} · {formatRupees(pg.rent)}/mo ·{" "}
                         {pg.photos?.length || 0} photos ·{" "}
                         {pg.documentDetails?.length || 0} docs
@@ -544,10 +544,10 @@ export function OwnerWorkspace({
 
       {/* Incoming Enquiries */}
       {section === "orders" && (
-      <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+      <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
         <div>
-          <h2 className="text-lg font-bold text-[#292D29]">Tenant Enquiries &amp; Visits</h2>
-          <p className="text-xs text-[#737A73]">
+          <h2 className="text-lg font-bold text-[#1B263B]">Tenant Enquiries &amp; Visits</h2>
+          <p className="text-xs text-[#647084]">
             Accept an enquiry to share contact details and chat directly.
           </p>
         </div>
@@ -562,28 +562,28 @@ export function OwnerWorkspace({
             {enqItems.map((enq) => (
               <div
                 key={enq.id}
-                className="rounded-xl border border-[#E8EAE5] p-4 space-y-3"
+                className="rounded-xl border border-[#EAE3D5] p-4 space-y-3"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-[#292D29]">
+                      <span className="font-semibold text-[#1B263B]">
                         {enq.tenant?.name || "Tenant"}
                       </span>
                       <StatusBadge status={enq.status} />
                     </div>
-                    <p className="text-xs text-[#737A73]">
+                    <p className="text-xs text-[#647084]">
                       For: {enq.listing?.title || "Listing"}
                       {(enq.tenant?.phone || enq.tenant?.email) && (
                         <>
                           {" "}
-                          · Phone: <strong className="text-[#292D29]">{enq.tenant?.phone || "—"}</strong>
+                          · Phone: <strong className="text-[#1B263B]">{enq.tenant?.phone || "—"}</strong>
                           {enq.tenant?.email ? ` · ${enq.tenant.email}` : ""}
                           {enq.tenant?.city ? ` · ${enq.tenant.city}` : ""}
                         </>
                       )}
                     </p>
-                    <p className="text-sm text-[#292D29]">“{enq.message}”</p>
+                    <p className="text-sm text-[#1B263B]">“{enq.message}”</p>
                   </div>
 
                   {enq.status === "pending" && (
@@ -609,14 +609,14 @@ export function OwnerWorkspace({
                 </div>
 
                 {enq.visits && enq.visits.length > 0 && (
-                  <div className="pt-2 border-t border-[#E8EAE5] space-y-2">
+                  <div className="pt-2 border-t border-[#EAE3D5] space-y-2">
                     {enq.visits.map((v) => (
                       <div
                         key={v.id}
-                        className="flex flex-wrap items-center justify-between gap-2 text-xs bg-[#F8F7F2] px-3 py-2 rounded-lg"
+                        className="flex flex-wrap items-center justify-between gap-2 text-xs bg-[#FFFDF8] px-3 py-2 rounded-lg"
                       >
-                        <span className="inline-flex items-center gap-1.5 font-medium text-[#292D29]">
-                          <Calendar className="w-3.5 h-3.5 text-[#244C3B]" />
+                        <span className="inline-flex items-center gap-1.5 font-medium text-[#1B263B]">
+                          <Calendar className="w-3.5 h-3.5 text-[#1B263B]" />
                           Visit: {v.slot}
                         </span>
                         <div className="flex items-center gap-2">
@@ -677,7 +677,7 @@ export function OwnerWorkspace({
         title={editingId ? "Edit PG Listing" : "List a New Home / PG"}
         maxWidth="max-w-3xl"
       >
-        <p className="text-xs text-[#737A73] mb-3">
+        <p className="text-xs text-[#647084] mb-3">
           Minimum 5 photos and at least 1 property document are required.
         </p>
         <form onSubmit={handleSaveListing} className="space-y-5">
@@ -767,7 +767,7 @@ export function OwnerWorkspace({
 
           {/* Facilities */}
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#737A73] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#647084] mb-2">
               Facilities
             </p>
             <div className="flex flex-wrap gap-2">
@@ -782,8 +782,8 @@ export function OwnerWorkspace({
                     }
                     className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                       checked
-                        ? "bg-[#244C3B] text-white border-[#244C3B]"
-                        : "bg-white text-[#292D29] border-[#E8EAE5]"
+                        ? "bg-[#1B263B] text-white border-[#1B263B]"
+                        : "bg-white text-[#1B263B] border-[#EAE3D5]"
                     }`}
                   >
                     {key === "attachedBathroom"
@@ -796,17 +796,17 @@ export function OwnerWorkspace({
           </div>
 
           {/* 5+ Photos Upload */}
-          <div className="rounded-xl border border-[#E8EAE5] p-4 space-y-3 bg-[#F8F7F2]/60">
+          <div className="rounded-xl border border-[#EAE3D5] p-4 space-y-3 bg-[#FFFDF8]/60">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <p className="text-sm font-semibold text-[#292D29]">
+                <p className="text-sm font-semibold text-[#1B263B]">
                   Property Photos ({photos.length} / 5 minimum)
                 </p>
-                <p className="text-xs text-[#737A73]">
+                <p className="text-xs text-[#647084]">
                   Upload exterior, bedroom, bathroom, kitchen, and common area photos.
                 </p>
               </div>
-              <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#244C3B] text-white text-xs font-semibold cursor-pointer hover:bg-[#1B3A2C]">
+              <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#1B263B] text-white text-xs font-semibold cursor-pointer hover:bg-[#1B3A2C]">
                 <Upload className="w-3.5 h-3.5" />
                 {uploadingPhoto ? "Uploading..." : "Upload Photos"}
                 <input
@@ -823,7 +823,7 @@ export function OwnerWorkspace({
             {photos.length > 0 && (
               <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                 {photos.map((url, idx) => (
-                  <div key={idx} className="relative group rounded-lg overflow-hidden h-20 border border-[#E8EAE5]">
+                  <div key={idx} className="relative group rounded-lg overflow-hidden h-20 border border-[#EAE3D5]">
                     <img src={url} alt={`PG ${idx + 1}`} className="w-full h-full object-cover" />
                     <button
                       type="button"
@@ -842,11 +842,11 @@ export function OwnerWorkspace({
           </div>
 
           {/* Property Documents */}
-          <div className="rounded-xl border border-[#E8EAE5] p-4 space-y-3 bg-[#F8F7F2]/60">
+          <div className="rounded-xl border border-[#EAE3D5] p-4 space-y-3 bg-[#FFFDF8]/60">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#244C3B]" />
-                <p className="text-sm font-semibold text-[#292D29]">
+                <FileText className="w-4 h-4 text-[#1B263B]" />
+                <p className="text-sm font-semibold text-[#1B263B]">
                   Indian Property &amp; Owner Documents
                 </p>
               </div>
@@ -875,7 +875,7 @@ export function OwnerWorkspace({
             {documents.map((doc, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-xl border border-[#E8EAE5] p-3.5 space-y-3"
+                className="bg-white rounded-xl border border-[#EAE3D5] p-3.5 space-y-3"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <FloatingSelect
@@ -933,7 +933,7 @@ export function OwnerWorkspace({
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#244C3B] text-[#244C3B] text-xs font-semibold cursor-pointer hover:bg-[#244C3B]/5">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#1B263B] text-[#1B263B] text-xs font-semibold cursor-pointer hover:bg-[#1B263B]/5">
                     <Upload className="w-3.5 h-3.5" />
                     {uploadingDoc
                       ? "Uploading..."

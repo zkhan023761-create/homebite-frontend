@@ -145,14 +145,14 @@ export function AdminMoneyLedgerPanel() {
       </div>
 
       {/* Who Still Needs to Pay */}
-      <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+      <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-bold text-[#292D29] inline-flex items-center gap-2">
+            <h2 className="text-lg font-bold text-[#1B263B] inline-flex items-center gap-2">
               <AlertCircle className="w-5 h-5 text-[#ED9B27]" />
               Who Needs to Pay ({whoNeedsToPay.length})
             </h2>
-            <p className="text-xs text-[#737A73]">
+            <p className="text-xs text-[#647084]">
               Accepted PG bookings (+₹500), accepted meal orders (+₹5), and property listing fees (₹500) awaiting payment.
             </p>
           </div>
@@ -171,25 +171,25 @@ export function AdminMoneyLedgerPanel() {
             {whoNeedsToPay.map((item) => (
               <div
                 key={`${item.kind}-${item.id}`}
-                className="rounded-xl border border-[#E8EAE5] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                className="rounded-xl border border-[#EAE3D5] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
               >
                 <div className="space-y-0.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-bold text-[#292D29] text-sm">{item.label}</span>
+                    <span className="font-bold text-[#1B263B] text-sm">{item.label}</span>
                     <StatusBadge status="pending" label={item.kind.replace(/_/g, " ")} />
                   </div>
-                  <p className="text-[#737A73]">
-                    Payer: <strong className="text-[#292D29]">{item.payerName}</strong>
+                  <p className="text-[#647084]">
+                    Payer: <strong className="text-[#1B263B]">{item.payerName}</strong>
                     {item.payerPhone ? ` · ${item.payerPhone}` : ""}
                     {item.payerEmail ? ` · ${item.payerEmail}` : ""} → Payee:{" "}
-                    <strong className="text-[#292D29]">{item.payeeName}</strong>
+                    <strong className="text-[#1B263B]">{item.payeeName}</strong>
                   </p>
                 </div>
                 <div className="text-left sm:text-right shrink-0">
                   <span className="font-bold text-sm text-[#9A6212] tabular-nums block">
                     {formatRupees(item.totalDue)} due
                   </span>
-                  <span className="text-[11px] text-[#737A73] tabular-nums">
+                  <span className="text-[11px] text-[#647084] tabular-nums">
                     {item.baseAmount > 0 ? `Base ${formatRupees(item.baseAmount)} + ` : ""}Fee{" "}
                     {formatRupees(item.platformFee)}
                   </span>
@@ -201,13 +201,13 @@ export function AdminMoneyLedgerPanel() {
       </section>
 
       {/* Monthly Money Breakdown */}
-      <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+      <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
         <div>
-          <h2 className="text-lg font-bold text-[#292D29] inline-flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-[#244C3B]" />
+          <h2 className="text-lg font-bold text-[#1B263B] inline-flex items-center gap-2">
+            <Calendar className="w-5 h-5 text-[#1B263B]" />
             Monthly Money Breakdown
           </h2>
-          <p className="text-xs text-[#737A73]">
+          <p className="text-xs text-[#647084]">
             Month-by-month collections, ₹500 room brokerage/listing fees, ₹5 food fees, Cook earnings, and Homeowner earnings.
           </p>
         </div>
@@ -218,7 +218,7 @@ export function AdminMoneyLedgerPanel() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E8EAE5] text-[#737A73] uppercase">
+                <tr className="border-b border-[#EAE3D5] text-[#647084] uppercase">
                   <th className="py-2.5 pr-4">Month</th>
                   <th className="py-2.5 pr-4">Total Collected</th>
                   <th className="py-2.5 pr-4">₹500 Room Fees</th>
@@ -229,15 +229,15 @@ export function AdminMoneyLedgerPanel() {
                   <th className="py-2.5">Txns</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8EAE5]">
+              <tbody className="divide-y divide-[#EAE3D5]">
                 {byMonth.map((m) => (
-                  <tr key={m.month} className="text-[#292D29]">
+                  <tr key={m.month} className="text-[#1B263B]">
                     <td className="py-2.5 pr-4 font-bold">{m.month}</td>
                     <td className="py-2.5 pr-4 font-semibold tabular-nums">{formatRupees(m.totalCollected)}</td>
                     <td className="py-2.5 pr-4 tabular-nums">{formatRupees(m.roomFees500)}</td>
                     <td className="py-2.5 pr-4 tabular-nums">{formatRupees(m.foodFees5)}</td>
                     <td className="py-2.5 pr-4 tabular-nums">{formatRupees(m.subscriptions)}</td>
-                    <td className="py-2.5 pr-4 font-semibold text-[#244C3B] tabular-nums">{formatRupees(m.ownerEarnings)}</td>
+                    <td className="py-2.5 pr-4 font-semibold text-[#1B263B] tabular-nums">{formatRupees(m.ownerEarnings)}</td>
                     <td className="py-2.5 pr-4 font-semibold text-[#287A4B] tabular-nums">{formatRupees(m.cookEarnings)}</td>
                     <td className="py-2.5 tabular-nums">{m.transactionsCount}</td>
                   </tr>
@@ -249,14 +249,14 @@ export function AdminMoneyLedgerPanel() {
       </section>
 
       {/* Everyone's Money (Cooks & Homeowners since Start Day) */}
-      <section className="bg-white rounded-2xl border border-[#E8EAE5] p-5 sm:p-6 space-y-4">
+      <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-[#292D29] inline-flex items-center gap-2">
-              <Wallet className="w-5 h-5 text-[#244C3B]" />
+            <h2 className="text-lg font-bold text-[#1B263B] inline-flex items-center gap-2">
+              <Wallet className="w-5 h-5 text-[#1B263B]" />
               Everyone&apos;s Money (Cooks &amp; Homeowners)
             </h2>
-            <p className="text-xs text-[#737A73]">
+            <p className="text-xs text-[#647084]">
               Earnings, escrow balance, payouts, and monthly history since the day each provider started.
             </p>
           </div>
@@ -291,39 +291,39 @@ export function AdminMoneyLedgerPanel() {
         ) : (
           <div className="space-y-3">
             {providers.map((p) => (
-              <div key={p.id} className="rounded-xl border border-[#E8EAE5] p-4 space-y-3">
+              <div key={p.id} className="rounded-xl border border-[#EAE3D5] p-4 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="space-y-0.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-bold text-[#292D29]">{p.name}</span>
+                      <span className="font-bold text-[#1B263B]">{p.name}</span>
                       <StatusBadge status={p.role} />
                       <StatusBadge status={p.upiStatus} label={p.upiStatus.replace(/_/g, " ")} />
                     </div>
-                    <p className="text-xs text-[#737A73]">
+                    <p className="text-xs text-[#647084]">
                       {p.email}
                       {p.phone ? ` · ${p.phone}` : ""}
                       {p.city ? ` · ${p.city}` : ""} · Started{" "}
-                      <strong className="text-[#292D29]">
+                      <strong className="text-[#1B263B]">
                         {new Date(p.startedAt).toLocaleDateString("en-IN")}
                       </strong>{" "}
                       ({p.daysActive} {p.daysActive === 1 ? "day" : "days"} ago)
                     </p>
                   </div>
                   <div className="text-left sm:text-right">
-                    <span className="text-xs text-[#737A73] block">Total Earned</span>
-                    <span className="text-lg font-bold text-[#244C3B] tabular-nums">
+                    <span className="text-xs text-[#647084] block">Total Earned</span>
+                    <span className="text-lg font-bold text-[#1B263B] tabular-nums">
                       {formatRupees(p.totalEarned)}
                     </span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-                  <div className="rounded-lg bg-[#F8F7F2] px-3 py-2">
-                    <span className="text-[#737A73] block">Held in Escrow</span>
-                    <strong className="text-[#292D29] tabular-nums">{formatRupees(p.heldInEscrow)}</strong>
+                  <div className="rounded-lg bg-[#FFFDF8] px-3 py-2">
+                    <span className="text-[#647084] block">Held in Escrow</span>
+                    <strong className="text-[#1B263B] tabular-nums">{formatRupees(p.heldInEscrow)}</strong>
                   </div>
-                  <div className="rounded-lg bg-[#F8F7F2] px-3 py-2">
-                    <span className="text-[#737A73] block">Payout Requested</span>
+                  <div className="rounded-lg bg-[#FFFDF8] px-3 py-2">
+                    <span className="text-[#647084] block">Payout Requested</span>
                     <strong className="text-[#9A6212] tabular-nums">{formatRupees(p.payoutRequested)}</strong>
                   </div>
                   <div className="rounded-lg bg-[#E6F4EC]/60 px-3 py-2">
@@ -343,9 +343,9 @@ export function AdminMoneyLedgerPanel() {
                     {p.monthlyBreakdown.map((m) => (
                       <span
                         key={m.month}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#E8EAE5] bg-[#F8F7F2] px-2.5 py-1 text-[11px] font-medium text-[#292D29] tabular-nums"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE3D5] bg-[#FFFDF8] px-2.5 py-1 text-[11px] font-medium text-[#1B263B] tabular-nums"
                       >
-                        <span className="font-bold text-[#244C3B]">{m.month}:</span>
+                        <span className="font-bold text-[#1B263B]">{m.month}:</span>
                         {formatRupees(m.earned)} ({m.count})
                       </span>
                     ))}

@@ -60,7 +60,7 @@ export function FaqPage() {
 
   return (
     <PublicLayout>
-      <section className="relative flex min-h-[300px] sm:min-h-[360px] items-end overflow-hidden bg-[#1B3A2D] px-4 py-14 sm:py-20 text-white sm:px-6 lg:px-8">
+      <section className="relative flex min-h-[300px] sm:min-h-[360px] items-end overflow-hidden bg-[#131C2E] px-4 py-14 sm:py-20 text-white sm:px-6 lg:px-8">
         <img
           src="/images/rooms-budget.jpg"
           alt=""
@@ -70,12 +70,12 @@ export function FaqPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#162F24]/78 via-[#1B3A2D]/45 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#141D2E]/78 via-[#131C2E]/45 to-transparent"
         />
         <div className="relative z-10 mx-auto w-full max-w-4xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#D9A86C]">Frequently Asked Questions</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">Frequently Asked Questions</span>
           <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Everything you need to know about HomeBite</h1>
-          <p className="mt-2 text-sm text-[#F8F7F2]/80 sm:text-base">
+          <p className="mt-2 text-sm text-[#FFFDF8]/80 sm:text-base">
             Answers for students, working professionals, property owners, and home cooks.
           </p>
         </div>
@@ -108,14 +108,14 @@ export function FaqPage() {
                   setOpenIdx(0);
                 }}
                 className={`relative h-9 rounded-full px-4 text-sm font-medium transition ${
-                  active ? "text-white" : "border border-[#E8EAE5] bg-white text-[#292D29] hover:border-[#244C3B]"
+                  active ? "text-white" : "border border-[#EAE3D5] bg-white text-[#1B263B] hover:border-[#1B263B]"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="faq-pill"
                     transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                    className="absolute inset-0 rounded-full bg-[#244C3B]"
+                    className="absolute inset-0 rounded-full bg-[#1B263B]"
                   />
                 )}
                 <span className="relative z-10">{cat}</span>
@@ -126,22 +126,22 @@ export function FaqPage() {
 
         <div className="space-y-3">
           {visible.length === 0 ? (
-            <div className="rounded-2xl border border-[#E8EAE5] bg-white p-6 text-center text-sm text-[#737A73]">
+            <div className="rounded-2xl border border-[#EAE3D5] bg-white p-6 text-center text-sm text-[#647084]">
               No questions matched &ldquo;{query}&rdquo;. Try another keyword.
             </div>
           ) : (
             visible.map((item, idx) => {
               const isOpen = openIdx === idx;
               return (
-                <div key={item.q} className="overflow-hidden rounded-2xl border border-[#E8EAE5] bg-white transition hover:border-[#244C3B]/45">
+                <div key={item.q} className="overflow-hidden rounded-2xl border border-[#EAE3D5] bg-white transition hover:border-[#1B263B]/45">
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenIdx(isOpen ? -1 : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-[#292D29]"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-[#1B263B]"
                   >
                     <span>{item.q}</span>
-                    <motion.span animate={{ rotate: isOpen ? 45 : 0 }} transition={{ duration: 0.2 }} className="shrink-0 text-[#244C3B]">
+                    <motion.span animate={{ rotate: isOpen ? 45 : 0 }} transition={{ duration: 0.2 }} className="shrink-0 text-[#1B263B]">
                       <Plus className="h-5 w-5" />
                     </motion.span>
                   </button>
@@ -154,7 +154,7 @@ export function FaqPage() {
                         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="px-5 pb-5 text-sm leading-relaxed text-[#737A73]">{item.a}</div>
+                        <div className="px-5 pb-5 text-sm leading-relaxed text-[#647084]">{item.a}</div>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -164,10 +164,10 @@ export function FaqPage() {
           )}
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E8EAE5] bg-white p-6">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#EAE3D5] bg-white p-6">
           <div>
-            <h3 className="text-base font-bold text-[#292D29]">Still have a question?</h3>
-            <p className="text-sm text-[#737A73]">Browse rooms directly or reach out through support.</p>
+            <h3 className="text-base font-bold text-[#1B263B]">Still have a question?</h3>
+            <p className="text-sm text-[#647084]">Browse rooms directly or reach out through support.</p>
           </div>
           <div className="flex gap-2.5">
             <Link to="/rooms">

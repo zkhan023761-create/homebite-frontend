@@ -15,12 +15,12 @@ interface ButtonProps extends Omit<HTMLMotionProps<"button">, "children"> {
 
 const VARIANT_CLASSES: Record<Variant, string> = {
   primary:
-    "bg-[#244C3B] text-white hover:bg-[#1B3A2D] shadow-sm hover:shadow-md disabled:bg-[#9BB0A7] disabled:text-white",
+    "bg-[#1B263B] text-white hover:bg-[#131C2E] shadow-sm hover:shadow-md disabled:bg-[#9BB0A7] disabled:text-white",
   secondary:
-    "bg-white text-[#244C3B] border border-[#244C3B] hover:bg-[#F2F6F4] disabled:bg-[#F8F7F2] disabled:text-[#9AA39E] disabled:border-[#E8EAE5]",
+    "bg-white text-[#1B263B] border border-[#1B263B] hover:bg-[#FFF8EC] disabled:bg-[#FFFDF8] disabled:text-[#9AA39E] disabled:border-[#EAE3D5]",
   accent:
-    "bg-[#D9A86C] text-[#292D29] hover:bg-[#CC9656] shadow-sm disabled:bg-[#EAD7BE] disabled:text-[#737A73]",
-  ghost: "bg-transparent text-[#244C3B] hover:bg-[#244C3B]/8 disabled:text-[#9AA39E]",
+    "bg-[#F59E0B] text-[#1B263B] hover:bg-[#CC9656] shadow-sm disabled:bg-[#EAD7BE] disabled:text-[#647084]",
+  ghost: "bg-transparent text-[#1B263B] hover:bg-[#1B263B]/8 disabled:text-[#9AA39E]",
   danger: "bg-[#D32F2F] text-white hover:bg-[#B71C1C] disabled:bg-[#E59A9A] disabled:text-white",
   good: "bg-[#287A4B] text-white hover:bg-[#1F613B] disabled:bg-[#8FC2A4] disabled:text-white",
 };
@@ -49,7 +49,7 @@ export function Button({
       whileHover={disabled || loading ? undefined : { y: -1 }}
       whileTap={disabled || loading ? undefined : { scale: 0.975 }}
       transition={{ type: "spring", stiffness: 450, damping: 28 }}
-      className={`inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244C3B] ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${fullWidth ? "w-full" : ""} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B263B] ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${fullWidth ? "w-full" : ""} ${className}`}
       {...props}
     >
       {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}

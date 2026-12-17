@@ -104,7 +104,7 @@ export function MatchPage() {
 
   return (
     <PublicLayout>
-      <section className="relative flex min-h-75 sm:min-h-90 items-end overflow-hidden bg-[#1B3A2D] px-4 py-14 sm:py-20 text-white sm:px-6 lg:px-8">
+      <section className="relative flex min-h-75 sm:min-h-90 items-end overflow-hidden bg-[#131C2E] px-4 py-14 sm:py-20 text-white sm:px-6 lg:px-8">
         <img
           src="/images/rooms-standard.jpg"
           alt=""
@@ -114,16 +114,16 @@ export function MatchPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-linear-to-r from-[#162F24]/78 via-[#1B3A2D]/45 to-transparent"
+          className="absolute inset-0 bg-linear-to-r from-[#141D2E]/78 via-[#131C2E]/45 to-transparent"
         />
         <div className="relative z-10 mx-auto w-full max-w-7xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#D9A86C]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">
             Budget Calculator &amp; Smart Match
           </span>
           <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
             Calculate your budget &amp; see matching rooms
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#F8F7F2]/80 sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-[#FFFDF8]/80 sm:text-base">
             Set your monthly PG rent and daily meal plan—rooms and home cook pairs update live to fit your budget.
           </p>
         </div>
@@ -134,13 +134,13 @@ export function MatchPage() {
           {/* Left Unified Calculator + Preferences Form */}
           <form
             onSubmit={findMatch}
-            className="space-y-5 rounded-2xl border border-[#E8EAE5] bg-white p-6 shadow-(--shadow-soft)"
+            className="space-y-5 rounded-2xl border border-[#EAE3D5] bg-white p-6 shadow-(--shadow-soft)"
           >
             {/* Monthly Budget Summary Card */}
-            <div className="rounded-2xl bg-[#244C3B] p-5 text-white">
+            <div className="rounded-2xl bg-[#1B263B] p-5 text-white">
               <div className="flex items-center justify-between text-xs text-white/75">
                 <span>Estimated Monthly Total</span>
-                <span className="rounded-full bg-white/15 px-2.5 py-0.5 font-semibold text-[#D9A86C]">
+                <span className="rounded-full bg-white/15 px-2.5 py-0.5 font-semibold text-[#F59E0B]">
                   {rentPct}% Rent · {foodPct}% Food
                 </span>
               </div>
@@ -148,7 +148,7 @@ export function MatchPage() {
                 {formatRupees(total)}
               </div>
               <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-white/15">
-                <div className="bg-[#D9A86C] transition-all" style={{ width: `${rentPct}%` }} />
+                <div className="bg-[#F59E0B] transition-all" style={{ width: `${rentPct}%` }} />
                 <div className="bg-white/80 transition-all" style={{ width: `${foodPct}%` }} />
               </div>
               <div className="mt-2.5 flex justify-between text-xs text-white/80 tabular-nums">
@@ -175,7 +175,7 @@ export function MatchPage() {
                   step={500}
                   value={Math.min(20000, Math.max(1500, rent))}
                   onChange={(e) => setRent(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#244C3B] cursor-pointer"
+                  className="mt-2 w-full accent-[#1B263B] cursor-pointer"
                 />
               </div>
 
@@ -195,20 +195,20 @@ export function MatchPage() {
                   step={10}
                   value={Math.min(250, Math.max(40, mealPrice))}
                   onChange={(e) => setMealPrice(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#244C3B] cursor-pointer"
+                  className="mt-2 w-full accent-[#1B263B] cursor-pointer"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="rounded-xl border border-[#E8EAE5] bg-[#F8F7F2]/60 px-3 py-2">
-                  <span className="block text-[11px] font-medium text-[#737A73]">
+                <div className="rounded-xl border border-[#EAE3D5] bg-[#FFFDF8]/60 px-3 py-2">
+                  <span className="block text-[11px] font-medium text-[#647084]">
                     Meals / day
                   </span>
                   <div className="mt-1 flex items-center justify-between">
                     <button
                       type="button"
                       onClick={() => setMealsPerDay((v) => Math.max(0, v - 1))}
-                      className="grid h-7 w-7 place-items-center rounded-lg border border-[#E8EAE5] bg-white cursor-pointer"
+                      className="grid h-7 w-7 place-items-center rounded-lg border border-[#EAE3D5] bg-white cursor-pointer"
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
@@ -216,7 +216,7 @@ export function MatchPage() {
                     <button
                       type="button"
                       onClick={() => setMealsPerDay((v) => Math.min(3, v + 1))}
-                      className="grid h-7 w-7 place-items-center rounded-lg border border-[#E8EAE5] bg-white cursor-pointer"
+                      className="grid h-7 w-7 place-items-center rounded-lg border border-[#EAE3D5] bg-white cursor-pointer"
                     >
                       <Plus className="h-3.5 w-3.5" />
                     </button>
@@ -235,8 +235,8 @@ export function MatchPage() {
               </div>
             </div>
 
-            <div className="border-t border-[#E8EAE5] pt-4 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#244C3B]">
+            <div className="border-t border-[#EAE3D5] pt-4 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1B263B]">
                 <SlidersHorizontal className="h-3.5 w-3.5" />
                 Room &amp; Cook Filters
               </div>
@@ -275,7 +275,7 @@ export function MatchPage() {
                   Update Matching Rooms
                 </Button>
                 {!user && (
-                  <Link to="/login?next=/match" className="block text-center text-xs font-semibold text-[#244C3B] hover:underline">
+                  <Link to="/login?next=/match" className="block text-center text-xs font-semibold text-[#1B263B] hover:underline">
                     Sign in as Tenant for AI Room + Cook pairings →
                   </Link>
                 )}
@@ -291,7 +291,7 @@ export function MatchPage() {
             {(matchLoading || results) && (
               <section className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xl font-bold text-[#292D29]">
+                  <h2 className="text-xl font-bold text-[#1B263B]">
                     Smart Room + Cook Pairings (within {formatRupees(total)}/mo)
                   </h2>
                 </div>
@@ -303,33 +303,33 @@ export function MatchPage() {
                     ))}
                   </div>
                 ) : results && results.length === 0 ? (
-                  <div className="rounded-2xl border border-[#E8EAE5] bg-white p-6 text-sm text-[#737A73]">
+                  <div className="rounded-2xl border border-[#EAE3D5] bg-white p-6 text-sm text-[#647084]">
                     No room and cook combinations matched your filters. Try increasing your budget or clearing the area.
                   </div>
                 ) : (
                   <div className="space-y-4">
                     {results?.map((combo, idx) => (
-                      <div key={`${combo.pg.id}-${combo.cook?.id || idx}`} className="rounded-2xl border border-[#E8EAE5] bg-white p-6 shadow-(--shadow-soft)">
+                      <div key={`${combo.pg.id}-${combo.cook?.id || idx}`} className="rounded-2xl border border-[#EAE3D5] bg-white p-6 shadow-(--shadow-soft)">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
-                            <h3 className="text-lg font-bold text-[#292D29]">{combo.pg.title}</h3>
-                            <p className="text-xs text-[#737A73]">
+                            <h3 className="text-lg font-bold text-[#1B263B]">{combo.pg.title}</h3>
+                            <p className="text-xs text-[#647084]">
                               {combo.pg.area}, {combo.pg.city} · {combo.cook ? `Cook: ${combo.cook.kitchenName}` : "No cook paired"}
                             </p>
                           </div>
                           <div className="text-right">
-                            <div className="text-xl font-bold text-[#244C3B] tabular-nums">{formatRupees(combo.estimatedMonthlyTotal)}</div>
-                            <div className="text-xs text-[#737A73]">estimated / month</div>
+                            <div className="text-xl font-bold text-[#1B263B] tabular-nums">{formatRupees(combo.estimatedMonthlyTotal)}</div>
+                            <div className="text-xs text-[#647084]">estimated / month</div>
                           </div>
                         </div>
 
-                        <p className="mt-3 text-xs text-[#737A73] tabular-nums">
+                        <p className="mt-3 text-xs text-[#647084] tabular-nums">
                           Rent {formatRupees(combo.pg.rent)} + ({formatRupees(combo.mealPricePerMeal)} × 2 meals × 30 days) ={" "}
-                          <strong className="text-[#292D29]">{formatRupees(combo.estimatedMonthlyTotal)}</strong>
+                          <strong className="text-[#1B263B]">{formatRupees(combo.estimatedMonthlyTotal)}</strong>
                         </p>
 
-                        <div className="mt-3 rounded-xl bg-[#F8F7F2] p-3.5 text-sm text-[#292D29]">
-                          <span className="block text-xs font-semibold text-[#737A73]">Why this fits</span>
+                        <div className="mt-3 rounded-xl bg-[#FFFDF8] p-3.5 text-sm text-[#1B263B]">
+                          <span className="block text-xs font-semibold text-[#647084]">Why this fits</span>
                           <p className="mt-1">{combo.reason}</p>
                         </div>
 
@@ -354,16 +354,16 @@ export function MatchPage() {
             <section className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-xl font-bold text-[#292D29]">
+                  <h2 className="text-xl font-bold text-[#1B263B]">
                     Rooms matching up to {formatRupees(rent)}/mo
                   </h2>
-                  <p className="text-xs text-[#737A73]">
+                  <p className="text-xs text-[#647084]">
                     Updates live as you adjust your monthly rent slider and filters.
                   </p>
                 </div>
                 <Link
                   to={`/rooms?maxRent=${rent}${area.trim() ? `&area=${encodeURIComponent(area.trim())}` : ""}`}
-                  className="text-xs font-semibold text-[#244C3B] hover:underline"
+                  className="text-xs font-semibold text-[#1B263B] hover:underline"
                 >
                   Open full search →
                 </Link>
@@ -391,7 +391,7 @@ export function MatchPage() {
               )}
             </section>
 
-            <p className="text-xs text-[#737A73]">
+            <p className="text-xs text-[#647084]">
               Matches use your budget formula and filters. We never claim a result is the cheapest or the safest. {COST_DISCLAIMER}
             </p>
           </div>

@@ -68,7 +68,7 @@ export function PGDetailPage() {
       <Toast message={toast} onDone={() => setToast("")} />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <Link to="/rooms" className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#244C3B] hover:underline">
+        <Link to="/rooms" className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B263B] hover:underline">
           <ArrowLeft className="h-4 w-4" /> Back to all rooms
         </Link>
 
@@ -87,7 +87,7 @@ export function PGDetailPage() {
               <button
                 type="button"
                 onClick={() => setLightboxIdx(0)}
-                className="relative block aspect-video max-h-107.5 w-full overflow-hidden rounded-2xl bg-[#1B3A2D]"
+                className="relative block aspect-video max-h-107.5 w-full overflow-hidden rounded-2xl bg-[#131C2E]"
               >
                 <img src={photos[0]} alt={pg.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 hover:scale-[1.02]" />
               </button>
@@ -100,7 +100,7 @@ export function PGDetailPage() {
                       whileHover={{ y: -2, scale: 1.03 }}
                       whileTap={{ scale: 0.96 }}
                       onClick={() => setLightboxIdx(i)}
-                      className="h-16 w-24 overflow-hidden rounded-xl border border-[#E8EAE5] transition hover:border-[#244C3B] cursor-pointer"
+                      className="h-16 w-24 overflow-hidden rounded-xl border border-[#EAE3D5] transition hover:border-[#1B263B] cursor-pointer"
                     >
                       <img src={src} alt={`Room ${i + 1}`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                     </motion.button>
@@ -111,12 +111,12 @@ export function PGDetailPage() {
 
             <div className="grid gap-7 lg:grid-cols-[1fr_370px] lg:items-start">
               <div className="space-y-6">
-                <section className="rounded-2xl border border-[#E8EAE5] bg-white p-6">
+                <section className="rounded-2xl border border-[#EAE3D5] bg-white p-6">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h1 className="text-2xl font-bold text-[#292D29] sm:text-3xl">{pg.title}</h1>
-                      <p className="mt-1 flex items-center gap-1.5 text-sm text-[#737A73]">
-                        <MapPin className="h-4 w-4 text-[#244C3B]" />
+                      <h1 className="text-2xl font-bold text-[#1B263B] sm:text-3xl">{pg.title}</h1>
+                      <p className="mt-1 flex items-center gap-1.5 text-sm text-[#647084]">
+                        <MapPin className="h-4 w-4 text-[#1B263B]" />
                         {pg.area}, {pg.city}
                       </p>
                     </div>
@@ -126,32 +126,32 @@ export function PGDetailPage() {
                     </div>
                   </div>
 
-                  <div className="mt-5 grid grid-cols-2 gap-4 border-t border-[#E8EAE5] pt-5 sm:grid-cols-4">
+                  <div className="mt-5 grid grid-cols-2 gap-4 border-t border-[#EAE3D5] pt-5 sm:grid-cols-4">
                     <div>
-                      <span className="text-xs text-[#737A73]">Monthly rent</span>
-                      <div className="text-base font-bold text-[#292D29] tabular-nums">{formatRupees(pg.rent)}</div>
+                      <span className="text-xs text-[#647084]">Monthly rent</span>
+                      <div className="text-base font-bold text-[#1B263B] tabular-nums">{formatRupees(pg.rent)}</div>
                     </div>
                     <div>
-                      <span className="text-xs text-[#737A73]">Deposit</span>
-                      <div className="text-base font-bold text-[#292D29] tabular-nums">{formatRupees(pg.deposit)}</div>
+                      <span className="text-xs text-[#647084]">Deposit</span>
+                      <div className="text-base font-bold text-[#1B263B] tabular-nums">{formatRupees(pg.deposit)}</div>
                     </div>
                     <div>
-                      <span className="text-xs text-[#737A73]">Room type</span>
-                      <div className="text-base font-bold capitalize text-[#292D29]">{pg.roomType}</div>
+                      <span className="text-xs text-[#647084]">Room type</span>
+                      <div className="text-base font-bold capitalize text-[#1B263B]">{pg.roomType}</div>
                     </div>
                     <div>
-                      <span className="text-xs text-[#737A73]">Gender</span>
-                      <div className="text-base font-bold capitalize text-[#292D29]">{pg.genderSpecific}</div>
+                      <span className="text-xs text-[#647084]">Gender</span>
+                      <div className="text-base font-bold capitalize text-[#1B263B]">{pg.genderSpecific}</div>
                     </div>
                   </div>
                 </section>
 
-                <section className="rounded-2xl border border-[#E8EAE5] bg-white p-6">
-                  <h2 className="mb-3 text-lg font-bold text-[#292D29]">Facilities</h2>
+                <section className="rounded-2xl border border-[#EAE3D5] bg-white p-6">
+                  <h2 className="mb-3 text-lg font-bold text-[#1B263B]">Facilities</h2>
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {Object.entries(pg.facilities || {}).map(([k, v]) => (
-                      <div key={k} className={`flex items-center gap-2 text-sm ${v ? "font-medium text-[#292D29]" : "text-[#737A73]"}`}>
-                        <Check className={`h-4 w-4 ${v ? "text-[#287A4B]" : "text-[#D6DBD3]"}`} />
+                      <div key={k} className={`flex items-center gap-2 text-sm ${v ? "font-medium text-[#1B263B]" : "text-[#647084]"}`}>
+                        <Check className={`h-4 w-4 ${v ? "text-[#287A4B]" : "text-[#DDD4C3]"}`} />
                         <span className="capitalize">{k.replace(/([A-Z])/g, " $1")}</span>
                       </div>
                     ))}
@@ -159,9 +159,9 @@ export function PGDetailPage() {
                 </section>
 
                 {pg.rules && pg.rules.length > 0 && (
-                  <section className="rounded-2xl border border-[#E8EAE5] bg-white p-6">
-                    <h2 className="mb-3 text-lg font-bold text-[#292D29]">House rules</h2>
-                    <ul className="list-disc space-y-1.5 pl-5 text-sm text-[#292D29]">
+                  <section className="rounded-2xl border border-[#EAE3D5] bg-white p-6">
+                    <h2 className="mb-3 text-lg font-bold text-[#1B263B]">House rules</h2>
+                    <ul className="list-disc space-y-1.5 pl-5 text-sm text-[#1B263B]">
                       {pg.rules.map((r) => (
                         <li key={r}>{r}</li>
                       ))}
@@ -169,9 +169,9 @@ export function PGDetailPage() {
                   </section>
                 )}
 
-                <section className="rounded-2xl border border-[#E8EAE5] bg-white p-6">
+                <section className="rounded-2xl border border-[#EAE3D5] bg-white p-6">
                   <div className="mb-4 flex items-center justify-between">
-                    <h2 className="text-lg font-bold text-[#292D29]">Verification &amp; Home Documents</h2>
+                    <h2 className="text-lg font-bold text-[#1B263B]">Verification &amp; Home Documents</h2>
                   </div>
                   <div className="space-y-2.5 text-sm">
                     {[
@@ -181,21 +181,21 @@ export function PGDetailPage() {
                       ["Ownership / rental authorisation checked", pg.verification?.authorisationChecked],
                     ].map(([label, done]) => (
                       <div key={String(label)} className="flex items-center gap-2.5">
-                        <CheckCircle2 className={`h-4 w-4 ${done ? "text-[#287A4B]" : "text-[#D6DBD3]"}`} />
+                        <CheckCircle2 className={`h-4 w-4 ${done ? "text-[#287A4B]" : "text-[#DDD4C3]"}`} />
                         <span>{label}</span>
                       </div>
                     ))}
                   </div>
                   {pg.documentDetails && pg.documentDetails.length > 0 && (
-                    <div className="mt-4 space-y-2 border-t border-[#E8EAE5] pt-4">
-                      <div className="text-xs font-semibold uppercase tracking-wider text-[#737A73]">
+                    <div className="mt-4 space-y-2 border-t border-[#EAE3D5] pt-4">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-[#647084]">
                         Submitted Home Documents ({pg.documentDetails.length})
                       </div>
                       {pg.documentDetails.map((d, idx) => (
-                        <div key={`${d.docType}-${idx}`} className="flex items-center justify-between rounded-xl border border-[#E8EAE5] bg-[#F8F7F2] px-3.5 py-2.5 text-sm">
+                        <div key={`${d.docType}-${idx}`} className="flex items-center justify-between rounded-xl border border-[#EAE3D5] bg-[#FFFDF8] px-3.5 py-2.5 text-sm">
                           <div>
-                            <div className="font-semibold text-[#292D29]">{d.title || d.docType}</div>
-                            <div className="text-xs text-[#737A73]">Issued by: {d.issuedBy || "Verified authority"}</div>
+                            <div className="font-semibold text-[#1B263B]">{d.title || d.docType}</div>
+                            <div className="text-xs text-[#647084]">Issued by: {d.issuedBy || "Verified authority"}</div>
                           </div>
                           <StatusBadge status="approved" label="Submitted" />
                         </div>
@@ -204,11 +204,11 @@ export function PGDetailPage() {
                   )}
                 </section>
 
-                <section className="rounded-2xl border border-[#E8EAE5] bg-white p-6">
-                  <h2 className="mb-1 text-lg font-bold text-[#292D29]">Reviews ({pg.reviews?.length || 0})</h2>
-                  <p className="mb-4 text-xs text-[#737A73]">Only tenants with an accepted request can review.</p>
+                <section className="rounded-2xl border border-[#EAE3D5] bg-white p-6">
+                  <h2 className="mb-1 text-lg font-bold text-[#1B263B]">Reviews ({pg.reviews?.length || 0})</h2>
+                  <p className="mb-4 text-xs text-[#647084]">Only tenants with an accepted request can review.</p>
                   {!pg.reviews?.length ? (
-                    <p className="text-sm text-[#737A73]">No reviews yet.</p>
+                    <p className="text-sm text-[#647084]">No reviews yet.</p>
                   ) : (
                     <div className="space-y-4">
                       {pg.reviews.map((rev) => (
@@ -217,11 +217,11 @@ export function PGDetailPage() {
                           <div>
                             <div className="flex items-center gap-2 text-sm font-semibold">
                               <span>{rev.author?.name || "Tenant"}</span>
-                              <span className="inline-flex items-center gap-0.5 text-[#D9A86C]">
+                              <span className="inline-flex items-center gap-0.5 text-[#F59E0B]">
                                 <Star className="h-3.5 w-3.5 fill-current" /> {rev.rating}
                               </span>
                             </div>
-                            <p className="mt-1 text-sm text-[#292D29]">{rev.comment}</p>
+                            <p className="mt-1 text-sm text-[#1B263B]">{rev.comment}</p>
                           </div>
                         </div>
                       ))}
@@ -231,20 +231,20 @@ export function PGDetailPage() {
               </div>
 
               {/* Sticky Request Card */}
-              <aside className="sticky top-24 rounded-2xl border border-[#E8EAE5] bg-white p-6 shadow-(--shadow-card)">
+              <aside className="sticky top-24 rounded-2xl border border-[#EAE3D5] bg-white p-6 shadow-(--shadow-card)">
                 <div className="flex items-baseline gap-1">
-                  <strong className="text-2xl font-bold text-[#292D29] tabular-nums">{formatRupees(pg.rent)}</strong>
-                  <span className="text-sm text-[#737A73]">/month</span>
+                  <strong className="text-2xl font-bold text-[#1B263B] tabular-nums">{formatRupees(pg.rent)}</strong>
+                  <span className="text-sm text-[#647084]">/month</span>
                 </div>
 
-                <div className="mt-4 rounded-xl bg-[#F8F7F2] p-3.5">
-                  <div className="flex items-center justify-between text-xs font-medium text-[#292D29]">
+                <div className="mt-4 rounded-xl bg-[#FFFDF8] p-3.5">
+                  <div className="flex items-center justify-between text-xs font-medium text-[#1B263B]">
                     <span>Meals per day (₹100 est.)</span>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => setMealsPerDay((m) => Math.max(0, m - 1))}
-                        className="grid h-7 w-7 place-items-center rounded-lg border border-[#E8EAE5] bg-white"
+                        className="grid h-7 w-7 place-items-center rounded-lg border border-[#EAE3D5] bg-white"
                       >
                         <Minus className="h-3.5 w-3.5" />
                       </button>
@@ -252,16 +252,16 @@ export function PGDetailPage() {
                       <button
                         type="button"
                         onClick={() => setMealsPerDay((m) => Math.min(3, m + 1))}
-                        className="grid h-7 w-7 place-items-center rounded-lg border border-[#E8EAE5] bg-white"
+                        className="grid h-7 w-7 place-items-center rounded-lg border border-[#EAE3D5] bg-white"
                       >
                         <Plus className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   </div>
-                  <div className="mt-2 text-sm font-bold text-[#244C3B] tabular-nums">
+                  <div className="mt-2 text-sm font-bold text-[#1B263B] tabular-nums">
                     Estimated total: {formatRupees(estTotal)} / month
                   </div>
-                  <p className="mt-1 text-[11px] text-[#737A73]">{COST_DISCLAIMER}</p>
+                  <p className="mt-1 text-[11px] text-[#647084]">{COST_DISCLAIMER}</p>
                 </div>
 
                 {!user ? (
@@ -274,9 +274,9 @@ export function PGDetailPage() {
                     </Link>
                   </div>
                 ) : user.role !== "tenant" ? (
-                  <p className="mt-5 text-sm text-[#737A73]">
+                  <p className="mt-5 text-sm text-[#647084]">
                     Signed in as <strong>{user.role}</strong>. Use a Tenant account to book, or manage yours in{" "}
-                    <Link to="/profile" className="font-semibold text-[#244C3B] underline">
+                    <Link to="/profile" className="font-semibold text-[#1B263B] underline">
                       My Profile
                     </Link>.
                   </p>
@@ -284,9 +284,9 @@ export function PGDetailPage() {
                   <div className="mt-5 space-y-3">
                     <StatusBadge status={pg.myEnquiry.status} label={`Request ${pg.myEnquiry.status}`} />
                     {pg.owner?.phone ? (
-                      <div className="text-sm font-bold text-[#292D29]">Owner phone: {pg.owner.phone}</div>
+                      <div className="text-sm font-bold text-[#1B263B]">Owner phone: {pg.owner.phone}</div>
                     ) : (
-                      <div className="flex items-center gap-1.5 text-xs text-[#737A73]">
+                      <div className="flex items-center gap-1.5 text-xs text-[#647084]">
                         <Lock className="h-3.5 w-3.5" /> Phone appears after the owner accepts.
                       </div>
                     )}
@@ -295,12 +295,12 @@ export function PGDetailPage() {
                     </Link>
                   </div>
                 ) : pg.category === "premium" && user.subscriptionTier !== "premium" ? (
-                  <div className="mt-5 rounded-xl border border-[#D9A86C] bg-[#FDF8F0] p-4 space-y-3">
-                    <div className="flex items-center gap-2 text-sm font-bold text-[#292D29]">
-                      <Crown className="h-4 w-4 text-[#D9A86C]" />
+                  <div className="mt-5 rounded-xl border border-[#F59E0B] bg-[#FDF8F0] p-4 space-y-3">
+                    <div className="flex items-center gap-2 text-sm font-bold text-[#1B263B]">
+                      <Crown className="h-4 w-4 text-[#F59E0B]" />
                       Premium Membership Required
                     </div>
-                    <p className="text-xs text-[#737A73]">
+                    <p className="text-xs text-[#647084]">
                       You are on the Free plan. Upgrade to Tenant Premium (₹299/mo) to book or enquire on Premium PG listings.
                     </p>
                     <Button
@@ -334,7 +334,7 @@ export function PGDetailPage() {
                     <Button type="submit" fullWidth loading={sending}>
                       Book home / Send request
                     </Button>
-                    <div className="flex items-center gap-1.5 text-xs text-[#737A73]">
+                    <div className="flex items-center gap-1.5 text-xs text-[#647084]">
                       <Lock className="h-3.5 w-3.5" /> Phone number appears only after owner accepts.
                     </div>
                   </form>
@@ -353,7 +353,7 @@ export function PGDetailPage() {
               <Button variant="secondary" size="sm" onClick={() => setLightboxIdx((i) => ((i ?? 0) - 1 + photos.length) % photos.length)}>
                 Previous
               </Button>
-              <span className="text-xs text-[#737A73]">{lightboxIdx + 1} / {photos.length}</span>
+              <span className="text-xs text-[#647084]">{lightboxIdx + 1} / {photos.length}</span>
               <Button variant="secondary" size="sm" onClick={() => setLightboxIdx((i) => ((i ?? 0) + 1) % photos.length)}>
                 Next
               </Button>

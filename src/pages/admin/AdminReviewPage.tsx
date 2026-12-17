@@ -139,7 +139,7 @@ export function AdminReviewPage() {
       <div className="space-y-6">
         <Link
           to="/admin"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#244C3B] hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1B263B] hover:underline"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Admin Console
@@ -153,16 +153,16 @@ export function AdminReviewPage() {
             onRetry={loadItem}
           />
         ) : (
-          <div className="bg-white rounded-2xl border border-[#E8EAE5] p-6 space-y-6">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E8EAE5] pb-4">
+          <div className="bg-white rounded-2xl border border-[#EAE3D5] p-6 space-y-6">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#EAE3D5] pb-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-2xl font-bold text-[#292D29]">
+                  <h1 className="text-2xl font-bold text-[#1B263B]">
                     {type === "pg" ? item.title : item.kitchenName}
                   </h1>
                   <StatusBadge status={item.status || "pending"} />
                 </div>
-                <p className="text-sm text-[#737A73] mt-1">
+                <p className="text-sm text-[#647084] mt-1">
                   {type === "pg"
                     ? `${item.area}, ${item.city} · ${formatRupees(item.rent)}/mo · Deposit ${formatRupees(item.deposit)}`
                     : `${(item.areaServed || []).join(", ")} · ${item.vegType}`}
@@ -173,7 +173,7 @@ export function AdminReviewPage() {
             {/* Photos */}
             {item.photos && item.photos.length > 0 && (
               <div className="space-y-2">
-                <h2 className="text-sm font-bold text-[#292D29]">
+                <h2 className="text-sm font-bold text-[#1B263B]">
                   Submitted Photos ({item.photos.length})
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -183,7 +183,7 @@ export function AdminReviewPage() {
                       href={url}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-xl overflow-hidden border border-[#E8EAE5] h-32 block"
+                      className="rounded-xl overflow-hidden border border-[#EAE3D5] h-32 block"
                     >
                       <img
                         src={url}
@@ -199,8 +199,8 @@ export function AdminReviewPage() {
             {/* Property Documents (for PG) */}
             {type === "pg" && (
               <div className="space-y-3">
-                <h2 className="text-sm font-bold text-[#292D29] inline-flex items-center gap-1.5">
-                  <FileText className="w-4 h-4 text-[#244C3B]" />
+                <h2 className="text-sm font-bold text-[#1B263B] inline-flex items-center gap-1.5">
+                  <FileText className="w-4 h-4 text-[#1B263B]" />
                   Ownership &amp; Property Documents ({item.documentDetails?.length || 0})
                 </h2>
                 {!item.documentDetails || item.documentDetails.length === 0 ? (
@@ -212,10 +212,10 @@ export function AdminReviewPage() {
                     {item.documentDetails.map((doc, idx) => (
                       <div
                         key={idx}
-                        className="rounded-xl border border-[#E8EAE5] bg-[#F8F7F2]/60 p-3.5 space-y-1"
+                        className="rounded-xl border border-[#EAE3D5] bg-[#FFFDF8]/60 p-3.5 space-y-1"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold uppercase text-[#244C3B]">
+                          <span className="text-xs font-bold uppercase text-[#1B263B]">
                             {doc.docType}
                           </span>
                           {doc.fileUrl && (
@@ -223,17 +223,17 @@ export function AdminReviewPage() {
                               href={doc.fileUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#244C3B] hover:underline"
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#1B263B] hover:underline"
                             >
                               View File
                               <ExternalLink className="w-3 h-3" />
                             </a>
                           )}
                         </div>
-                        <p className="text-sm font-semibold text-[#292D29]">
+                        <p className="text-sm font-semibold text-[#1B263B]">
                           {doc.title}
                         </p>
-                        <p className="text-xs text-[#737A73]">
+                        <p className="text-xs text-[#647084]">
                           Ref: {doc.referenceNumber}
                           {doc.issuedBy ? ` · ${doc.issuedBy}` : ""}
                         </p>
@@ -245,9 +245,9 @@ export function AdminReviewPage() {
             )}
 
             {/* Verification Checklist */}
-            <div className="rounded-xl border border-[#E8EAE5] p-4 bg-[#F8F7F2]/50 space-y-3">
-              <p className="text-sm font-bold text-[#292D29] inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#244C3B]" />
+            <div className="rounded-xl border border-[#EAE3D5] p-4 bg-[#FFFDF8]/50 space-y-3">
+              <p className="text-sm font-bold text-[#1B263B] inline-flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#1B263B]" />
                 Verification Checklist
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
@@ -273,16 +273,16 @@ export function AdminReviewPage() {
                           [c.key]: e.target.checked,
                         }))
                       }
-                      className="w-4 h-4 rounded accent-[#244C3B]"
+                      className="w-4 h-4 rounded accent-[#1B263B]"
                     />
-                    <span className="text-[#292D29]">{c.label}</span>
+                    <span className="text-[#1B263B]">{c.label}</span>
                   </label>
                 ))}
               </div>
             </div>
 
             {/* Decision Controls */}
-            <div className="space-y-4 pt-2 border-t border-[#E8EAE5]">
+            <div className="space-y-4 pt-2 border-t border-[#EAE3D5]">
               <FloatingTextarea
                 label="Rejection reason (required only if rejecting)"
                 value={rejectedReason}

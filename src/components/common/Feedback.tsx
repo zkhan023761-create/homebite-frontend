@@ -42,10 +42,10 @@ export function EmptyState({
   onAction?: () => void;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-[#E8EAE5] bg-white px-6 py-12 text-center">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-[#EAE3D5] bg-white px-6 py-12 text-center">
       <img src="/images/logo.png" alt="" className="mb-3 h-12 w-12 object-contain opacity-45" />
-      <h3 className="text-lg font-semibold text-[#292D29]">{title}</h3>
-      <p className="mt-1 max-w-sm text-sm text-[#737A73]">{description}</p>
+      <h3 className="text-lg font-semibold text-[#1B263B]">{title}</h3>
+      <p className="mt-1 max-w-sm text-sm text-[#647084]">{description}</p>
       {actionLabel && onAction && (
         <Button onClick={onAction} className="mt-4">
           {actionLabel}
@@ -89,7 +89,7 @@ export function Toast({ message, onDone }: { message: string; onDone: () => void
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
-          className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-[#244C3B] px-4 py-2.5 text-sm font-medium text-white shadow-lg"
+          className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-[#1B263B] px-4 py-2.5 text-sm font-medium text-white shadow-lg"
         >
           {message}
         </motion.div>
@@ -129,7 +129,7 @@ export function Modal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#292D29]/45 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#1B263B]/45 backdrop-blur-xs"
           />
           <motion.div
             role="dialog"
@@ -139,15 +139,15 @@ export function Modal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className={`relative z-10 flex max-h-[90dvh] w-full ${maxWidth} flex-col overflow-hidden rounded-2xl border border-[#E8EAE5] bg-white shadow-2xl`}
+            className={`relative z-10 flex max-h-[90dvh] w-full ${maxWidth} flex-col overflow-hidden rounded-2xl border border-[#EAE3D5] bg-white shadow-2xl`}
           >
-            <div className="flex shrink-0 items-center justify-between border-b border-[#E8EAE5] px-4 py-3.5 sm:px-6 sm:py-4">
-              <h3 className="text-base sm:text-lg font-semibold text-[#292D29]">{title}</h3>
+            <div className="flex shrink-0 items-center justify-between border-b border-[#EAE3D5] px-4 py-3.5 sm:px-6 sm:py-4">
+              <h3 className="text-base sm:text-lg font-semibold text-[#1B263B]">{title}</h3>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="rounded-lg p-1.5 text-[#737A73] transition-colors hover:bg-[#F8F7F2] hover:text-[#292D29] cursor-pointer"
+                className="rounded-lg p-1.5 text-[#647084] transition-colors hover:bg-[#FFFDF8] hover:text-[#1B263B] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -182,15 +182,15 @@ export function StatTile({ label, value, sub, icon }: { label: string; value: nu
   }, [isPureNumber, numeric, value]);
 
   return (
-    <div className="flex items-start justify-between rounded-2xl border border-[#E8EAE5] bg-white p-5 shadow-[var(--shadow-soft)] transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)]">
+    <div className="flex items-start justify-between rounded-2xl border border-[#EAE3D5] bg-white p-5 shadow-[var(--shadow-soft)] transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)]">
       <div>
-        <div className="text-xs font-medium text-[#737A73]">{label}</div>
-        <div className="mt-1 text-2xl font-bold text-[#292D29] tabular-nums">
+        <div className="text-xs font-medium text-[#647084]">{label}</div>
+        <div className="mt-1 text-2xl font-bold text-[#1B263B] tabular-nums">
           {isPureNumber ? (display as number).toLocaleString("en-IN") : display}
         </div>
-        {sub && <div className="mt-0.5 text-xs text-[#737A73]">{sub}</div>}
+        {sub && <div className="mt-0.5 text-xs text-[#647084]">{sub}</div>}
       </div>
-      {icon && <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#EAF1ED] text-[#244C3B]">{icon}</div>}
+      {icon && <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#FEF3C7] text-[#1B263B]">{icon}</div>}
     </div>
   );
 }

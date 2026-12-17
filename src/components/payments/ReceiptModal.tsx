@@ -17,10 +17,10 @@ export function ReceiptModal({
   return (
     <Modal open={Boolean(tx)} onClose={onClose} title="Payment Receipt" maxWidth="max-w-lg">
       <div className="space-y-4">
-        <div className="flex items-center justify-between rounded-xl bg-[#244C3B] p-4 text-white">
+        <div className="flex items-center justify-between rounded-xl bg-[#1B263B] p-4 text-white">
           <div className="flex items-center gap-3">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/15">
-              <Receipt className="h-5 w-5 text-[#D9A86C]" />
+              <Receipt className="h-5 w-5 text-[#F59E0B]" />
             </span>
             <div>
               <p className="text-xs text-white/75">Receipt Number</p>
@@ -33,20 +33,20 @@ export function ReceiptModal({
           </div>
         </div>
 
-        <div className="divide-y divide-[#E8EAE5] rounded-xl border border-[#E8EAE5] bg-[#F8F7F2]/50 px-4 text-xs">
+        <div className="divide-y divide-[#EAE3D5] rounded-xl border border-[#EAE3D5] bg-[#FFFDF8]/50 px-4 text-xs">
           <div className="flex justify-between py-2.5">
-            <span className="text-[#737A73]">Description</span>
-            <span className="font-semibold text-[#292D29] text-right max-w-[60%]">
+            <span className="text-[#647084]">Description</span>
+            <span className="font-semibold text-[#1B263B] text-right max-w-[60%]">
               {tx.description}
             </span>
           </div>
           <div className="flex justify-between py-2.5">
-            <span className="text-[#737A73]">Payment Status</span>
+            <span className="text-[#647084]">Payment Status</span>
             <StatusBadge status={tx.status === "paid" ? "approved" : tx.status} label={tx.status} />
           </div>
           <div className="flex justify-between py-2.5">
-            <span className="text-[#737A73]">Escrow / Payout</span>
-            <span className="font-semibold text-[#244C3B]">
+            <span className="text-[#647084]">Escrow / Payout</span>
+            <span className="font-semibold text-[#1B263B]">
               {tx.payoutStatus === "released_to_payee"
                 ? "Released to Owner / Cook"
                 : tx.payoutStatus === "held_by_admin"
@@ -55,36 +55,36 @@ export function ReceiptModal({
             </span>
           </div>
           <div className="flex justify-between py-2.5">
-            <span className="text-[#737A73]">Paid By</span>
-            <span className="font-medium text-[#292D29]">
+            <span className="text-[#647084]">Paid By</span>
+            <span className="font-medium text-[#1B263B]">
               {tx.payer?.name || "Tenant"}
             </span>
           </div>
           <div className="flex justify-between py-2.5">
-            <span className="text-[#737A73]">Recipient</span>
-            <span className="font-medium text-[#292D29]">
+            <span className="text-[#647084]">Recipient</span>
+            <span className="font-medium text-[#1B263B]">
               {tx.payee?.name ? `${tx.payee.name} (${tx.payeeRole})` : "HomeBite Platform"}
             </span>
           </div>
           <div className="flex justify-between py-2.5">
-            <span className="text-[#737A73]">Razorpay Order ID</span>
-            <span className="font-mono text-[#292D29]">{tx.razorpayOrderId}</span>
+            <span className="text-[#647084]">Razorpay Order ID</span>
+            <span className="font-mono text-[#1B263B]">{tx.razorpayOrderId}</span>
           </div>
           {tx.razorpayPaymentId && (
             <div className="flex justify-between py-2.5">
-              <span className="text-[#737A73]">Razorpay Payment ID</span>
-              <span className="font-mono text-[#292D29]">{tx.razorpayPaymentId}</span>
+              <span className="text-[#647084]">Razorpay Payment ID</span>
+              <span className="font-mono text-[#1B263B]">{tx.razorpayPaymentId}</span>
             </div>
           )}
           {tx.payoutReference && (
             <div className="flex justify-between py-2.5">
-              <span className="text-[#737A73]">Admin Payout Ref</span>
+              <span className="text-[#647084]">Admin Payout Ref</span>
               <span className="font-mono text-[#287A4B]">{tx.payoutReference}</span>
             </div>
           )}
           <div className="flex justify-between py-2.5">
-            <span className="text-[#737A73]">Date</span>
-            <span className="text-[#292D29]">
+            <span className="text-[#647084]">Date</span>
+            <span className="text-[#1B263B]">
               {new Date(tx.paidAt || tx.createdAt || Date.now()).toLocaleString("en-IN")}
             </span>
           </div>

@@ -130,7 +130,7 @@ export function CooksPage() {
     <PublicLayout>
       <Toast message={toast} onDone={() => setToast("")} />
 
-      <section className="relative flex min-h-[300px] sm:min-h-[360px] items-end overflow-hidden bg-[#1B3A2D] px-4 py-14 sm:py-20 text-white sm:px-6 lg:px-8">
+      <section className="relative flex min-h-[300px] sm:min-h-[360px] items-end overflow-hidden bg-[#131C2E] px-4 py-14 sm:py-20 text-white sm:px-6 lg:px-8">
         <img
           src="/images/meals-today.jpg"
           alt=""
@@ -140,19 +140,19 @@ export function CooksPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#162F24]/78 via-[#1B3A2D]/45 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#141D2E]/78 via-[#131C2E]/45 to-transparent"
         />
         <div className="relative z-10 mx-auto w-full max-w-7xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#D9A86C]">Dabba &amp; Home Kitchens</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">Dabba &amp; Home Kitchens</span>
           <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Meals from nearby home cooks</h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#F8F7F2]/80 sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-[#FFFDF8]/80 sm:text-base">
             Fresh daily tiffins and monthly meal plans cooked by verified local kitchens.
           </p>
         </div>
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 grid grid-cols-1 gap-3 rounded-2xl border border-[#E8EAE5] bg-white p-4 shadow-[var(--shadow-soft)] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-6 grid grid-cols-1 gap-3 rounded-2xl border border-[#EAE3D5] bg-white p-4 shadow-[var(--shadow-soft)] sm:grid-cols-2 lg:grid-cols-4">
           <FloatingInput compact label="Area" value={area} onChange={(e) => { setArea(e.target.value); setPage(1); }} />
           <FloatingSelect compact label="Food type" value={vegType} onChange={(e) => { setVegType(e.target.value); setPage(1); }}>
             <option value="">All</option>
@@ -176,7 +176,7 @@ export function CooksPage() {
             <LogoLoader label="Loading home cooks…" />
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="rounded-[20px] border border-[#E8EAE5] bg-white p-4">
+                <div key={i} className="rounded-[20px] border border-[#EAE3D5] bg-white p-4">
                   <Skeleton height={170} />
                   <Skeleton height={20} className="mt-4 w-2/3" />
                 </div>
@@ -200,9 +200,9 @@ export function CooksPage() {
                     transition={{ duration: 0.35, delay: Math.min((idx % 6) * 0.05, 0.25), ease: [0.16, 1, 0.3, 1] }}
                     whileHover={{ y: -5 }}
                     onClick={() => openCook(c)}
-                    className="group flex flex-col overflow-hidden rounded-[20px] border border-[#E8EAE5] bg-white text-left transition-colors duration-300 hover:border-[#244C3B] hover:shadow-xl cursor-pointer"
+                    className="group flex flex-col overflow-hidden rounded-[20px] border border-[#EAE3D5] bg-white text-left transition-colors duration-300 hover:border-[#1B263B] hover:shadow-xl cursor-pointer"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1B3A2D]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#131C2E]">
                       <img
                         src={c.photos?.[0] || "/images/meals-today.jpg"}
                         alt={c.kitchenName}
@@ -220,21 +220,21 @@ export function CooksPage() {
                           <span className={`grid h-3.5 w-3.5 place-items-center border ${isVeg ? "border-[#287A4B]" : "border-[#D32F2F]"}`}>
                             <span className={`h-1.5 w-1.5 rounded-full ${isVeg ? "bg-[#287A4B]" : "bg-[#D32F2F]"}`} />
                           </span>
-                          <strong className="text-base font-bold text-[#292D29]">{c.kitchenName}</strong>
+                          <strong className="text-base font-bold text-[#1B263B]">{c.kitchenName}</strong>
                         </div>
                         {c.sample && <SimTag label="Sample" />}
                       </div>
-                      <p className="text-xs text-[#737A73]">
+                      <p className="text-xs text-[#647084]">
                         {c.cuisine?.join(", ")} · {c.areaServed?.join(", ")}
                       </p>
-                      <div className="flex items-center gap-1.5 text-xs font-medium text-[#292D29]">
-                        <Star className="h-3.5 w-3.5 fill-[#D9A86C] text-[#D9A86C]" />
+                      <div className="flex items-center gap-1.5 text-xs font-medium text-[#1B263B]">
+                        <Star className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]" />
                         <span>{c.avgRating || "New"}</span>
-                        <span className="text-[#737A73]">· {c.deliveryOrPickup}</span>
+                        <span className="text-[#647084]">· {c.deliveryOrPickup}</span>
                       </div>
                       <div className="mt-auto flex items-center justify-between pt-3">
                         <StatusBadge status="approved" label="Registration checked" />
-                        <span className="inline-flex h-8 items-center rounded-full bg-[#EAF1ED] px-3.5 text-xs font-semibold text-[#244C3B] transition group-hover:bg-[#244C3B] group-hover:text-white">
+                        <span className="inline-flex h-8 items-center rounded-full bg-[#FEF3C7] px-3.5 text-xs font-semibold text-[#1B263B] transition group-hover:bg-[#1B263B] group-hover:text-white">
                           View Menu →
                         </span>
                       </div>
@@ -252,11 +252,11 @@ export function CooksPage() {
       {/* Cook Drawer */}
       {selectedCook && (
         <div className="fixed inset-0 z-50 flex justify-end">
-          <div className="fixed inset-0 bg-[#292D29]/45" onClick={() => setSelectedCook(null)} />
+          <div className="fixed inset-0 bg-[#1B263B]/45" onClick={() => setSelectedCook(null)} />
           <div className="relative z-10 flex h-full w-full max-w-md flex-col bg-white p-6 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between border-b border-[#E8EAE5] pb-3">
-              <h2 className="text-lg font-bold text-[#292D29]">{selectedCook.kitchenName}</h2>
-              <button type="button" onClick={() => setSelectedCook(null)} aria-label="Close" className="rounded-lg p-1.5 hover:bg-[#F8F7F2]">
+            <div className="mb-4 flex items-center justify-between border-b border-[#EAE3D5] pb-3">
+              <h2 className="text-lg font-bold text-[#1B263B]">{selectedCook.kitchenName}</h2>
+              <button type="button" onClick={() => setSelectedCook(null)} aria-label="Close" className="rounded-lg p-1.5 hover:bg-[#FFFDF8]">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -264,7 +264,7 @@ export function CooksPage() {
               <Skeleton height={200} />
             ) : (
               <div className="flex flex-1 flex-col gap-5 overflow-y-auto">
-                <div className="text-xs text-[#737A73]">
+                <div className="text-xs text-[#647084]">
                   Areas: {cookDetail.areaServed?.join(", ")} · Radius {cookDetail.deliveryRadius} km
                   <br />
                   Slots: {cookDetail.timeSlots?.join(", ") || "Flexible"}
@@ -272,9 +272,9 @@ export function CooksPage() {
 
                 <div>
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-sm font-bold text-[#292D29]">Today&apos;s menu</h3>
-                    <div className="inline-flex items-center gap-1 rounded-lg border border-[#E8EAE5] bg-[#F8F7F2] p-0.5 text-[11px]">
-                      <Languages className="ml-1.5 h-3.5 w-3.5 text-[#244C3B]" />
+                    <h3 className="text-sm font-bold text-[#1B263B]">Today&apos;s menu</h3>
+                    <div className="inline-flex items-center gap-1 rounded-lg border border-[#EAE3D5] bg-[#FFFDF8] p-0.5 text-[11px]">
+                      <Languages className="ml-1.5 h-3.5 w-3.5 text-[#1B263B]" />
                       {(
                         [
                           { code: "en", label: "English" },
@@ -289,8 +289,8 @@ export function CooksPage() {
                           onClick={() => handleTranslateMenu(l.code)}
                           className={`rounded-md px-2 py-1 font-semibold transition cursor-pointer ${
                             menuLang === l.code
-                              ? "bg-[#244C3B] text-white"
-                              : "text-[#292D29] hover:bg-white"
+                              ? "bg-[#1B263B] text-white"
+                              : "text-[#1B263B] hover:bg-white"
                           }`}
                         >
                           {l.label}
@@ -301,10 +301,10 @@ export function CooksPage() {
                   {cookDetail.menuItems?.length ? (
                     <div className="space-y-2">
                       {cookDetail.menuItems.map((m) => (
-                        <div key={m.id} className="flex items-center justify-between rounded-xl border border-[#E8EAE5] p-3 text-sm">
+                        <div key={m.id} className="flex items-center justify-between rounded-xl border border-[#EAE3D5] p-3 text-sm">
                           <div>
                             <strong className="capitalize">{m.mealType}</strong>
-                            <div className="text-xs text-[#737A73]" dir={menuLang === "ur" ? "rtl" : "ltr"}>
+                            <div className="text-xs text-[#647084]" dir={menuLang === "ur" ? "rtl" : "ltr"}>
                               {translating
                                 ? "Translating..."
                                 : (menuLang !== "en" && translatedMenus[m.id]
@@ -318,7 +318,7 @@ export function CooksPage() {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-sm text-[#737A73]">No menu items posted today.</p>
+                    <p className="text-sm text-[#647084]">No menu items posted today.</p>
                   )}
                 </div>
 
