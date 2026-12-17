@@ -311,7 +311,7 @@ export function CookWorkspace({
     }
   };
 
-  const handleSaveDishPrice = async (item: MenuItem) => {
+  const handleSaveDishPrice = async (item: MenuItem, dishIdx = 0) => {
     const id = item.id || item._id || "";
     const nextPrice = Number(editingPriceValue);
     if (!Number.isFinite(nextPrice) || nextPrice <= 0) {
@@ -319,12 +319,54 @@ export function CookWorkspace({
       return;
     }
     try {
-      await apiPatch(`/menu/${id}`, { price: nextPrice });
+      if (item.items.length > 1) {
+        const targetDish = item.items[dishIdx];
+        const remaining = item.items.filter((_, idx) => idx !== dishIdx);
+        await apiPost("/menu", {
+          mealType: item.mealType,
+          items: [targetDish],
+          price: nextPrice,
+          available: item.available,
+        });
+        await apiPatch(`/menu/${id}`, { items: remaining });
+      } else {
+        await apiPatch(`/menu/${id}`, { price: nextPrice });
+      }
       setEditingPriceId(null);
       setToast({ type: "success", text: "Dish price updated." });
       loadData();
     } catch (err) {
       setToast({ type: "error", text: err instanceof Error ? err.message : "Could not update price." });
+    }
+  };
+
+  const handleSetDishAvailability = async (
+    item: MenuItem,
+    dishIdx: number,
+    nextAvailable: boolean,
+  ) => {
+    if (item.available === nextAvailable) return;
+    const id = item.id || item._id || "";
+    try {
+      if (item.items.length > 1) {
+        const targetDish = item.items[dishIdx];
+        const remaining = item.items.filter((_, idx) => idx !== dishIdx);
+        await apiPost("/menu", {
+          mealType: item.mealType,
+          items: [targetDish],
+          price: item.price,
+          available: nextAvailable,
+        });
+        await apiPatch(`/menu/${id}`, { items: remaining });
+      } else {
+        await apiPatch(`/menu/${id}`, { available: nextAvailable });
+      }
+      loadData();
+    } catch (err) {
+      setToast({
+        type: "error",
+        text: err instanceof Error ? err.message : "Could not update availability.",
+      });
     }
   };
 
@@ -391,19 +433,6 @@ export function CookWorkspace({
       setToast({ type: "error", text: msg });
     } finally {
       setPlanSaving(false);
-    }
-  };
-
-  const handleToggleMenuAvailability = async (item: MenuItem) => {
-    const id = item.id || item._id || "";
-    try {
-      await apiPatch(`/menu/${id}`, { available: !item.available });
-      loadData();
-    } catch (err) {
-      setToast({
-        type: "error",
-        text: err instanceof Error ? err.message : "Could not update menu.",
-      });
     }
   };
 
@@ -621,112 +650,136 @@ export function CookWorkspace({
             />
           ) : (
             <div className="space-y-3">
-              {menuItems.map((item) => {
-                const id = item.id || item._id || "";
-                const isEditingPrice = editingPriceId === id;
+              {(["lunch", "dinner", "breakfast"] as const).map((mealKey) => {
+                const group = menuItems.filter((m) => m.mealType === mealKey);
+                if (group.length === 0) return null;
+                const rows = group.flatMap((item) =>
+                  (item.items || []).map((dish, dishIdx) => ({
+                    rowKey: `${item.id || item._id || mealKey}-${dishIdx}`,
+                    item,
+                    dish,
+                    dishIdx,
+                  })),
+                );
+                if (rows.length === 0) return null;
                 return (
                   <div
-                    key={id}
-                    className="rounded-xl border border-[#EAE3D5] bg-[#FFFDF8]/60 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    key={mealKey}
+                    className="overflow-hidden rounded-2xl border border-[#EAE3D5] bg-white shadow-2xs"
                   >
-                    <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between border-b border-[#EAE3D5] bg-[#FFFDF8] px-4 py-2">
                       <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#647084]">
-                          {item.mealType}
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#1B263B]">
+                          {mealKey}
                         </span>
-                        {item.createdBy === "voice" && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F59E0B]/25 text-[#1B263B]">
-                            Voice Drafted
-                          </span>
-                        )}
+                        <span className="rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[10px] font-bold text-[#1B263B]">
+                          {rows.length} {rows.length === 1 ? "dish" : "dishes"}
+                        </span>
                       </div>
-                      <ul className="mt-1.5 space-y-1">
-                        {item.items.map((dish, dishIdx) => (
+                    </div>
+
+                    <ul className="divide-y divide-[#EAE3D5]/75">
+                      {rows.map(({ rowKey, item, dish, dishIdx }) => {
+                        const isEditingPrice = editingPriceId === rowKey;
+                        return (
                           <li
-                            key={`${id}-dish-${dishIdx}`}
-                            className="flex items-center gap-2 text-sm font-semibold text-[#1B263B]"
+                            key={rowKey}
+                            className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 px-4 py-2.5 hover:bg-[#FFFDF8]/70 transition-colors"
                           >
-                            <span className="h-2 w-2 rounded-full bg-[#F59E0B] shrink-0" />
-                            <span className="flex-1">{dish}</span>
-                            {item.items.length > 1 && (
-                              <button
-                                type="button"
-                                onClick={() => handleRemovePublishedDish(item, dishIdx)}
-                                title={`Remove ${dish}`}
-                                aria-label={`Remove ${dish}`}
-                                className="rounded-md p-1 text-[#647084] hover:bg-[#FEF2F2] hover:text-[#D32F2F] transition-colors cursor-pointer"
-                              >
-                                <X className="h-3.5 w-3.5" />
-                              </button>
-                            )}
+                            <div className="flex min-w-36 flex-1 items-center gap-2.5">
+                              <span className="h-2 w-2 rounded-full bg-[#F59E0B] shrink-0" />
+                              <span className="text-sm font-semibold text-[#1B263B] truncate">
+                                {dish}
+                              </span>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-2 shrink-0">
+                              {isEditingPrice ? (
+                                <div className="flex items-center gap-1">
+                                  <span className="text-xs font-semibold text-[#647084]">₹</span>
+                                  <input
+                                    type="number"
+                                    min={1}
+                                    value={editingPriceValue}
+                                    onChange={(e) => setEditingPriceValue(e.target.value)}
+                                    onKeyDown={(e) => {
+                                      if (e.key === "Enter") {
+                                        e.preventDefault();
+                                        handleSaveDishPrice(item, dishIdx);
+                                      }
+                                    }}
+                                    className="h-7 w-18 rounded-lg border border-[#1B263B] bg-white px-2 text-xs font-semibold text-[#1B263B] focus:outline-none"
+                                  />
+                                  <Button
+                                    size="sm"
+                                    variant="primary"
+                                    onClick={() => handleSaveDishPrice(item, dishIdx)}
+                                  >
+                                    Save
+                                  </Button>
+                                  <Button
+                                    size="sm"
+                                    variant="ghost"
+                                    onClick={() => setEditingPriceId(null)}
+                                  >
+                                    ×
+                                  </Button>
+                                </div>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setEditingPriceId(rowKey);
+                                    setEditingPriceValue(String(item.price || ""));
+                                  }}
+                                  title="Click to edit custom price"
+                                  className="h-7 rounded-lg border border-[#EAE3D5] bg-[#FFFDF8] px-2.5 text-xs font-bold text-[#1B263B] tabular-nums hover:border-[#1B263B] transition-colors cursor-pointer"
+                                >
+                                  {formatRupees(item.price)}
+                                </button>
+                              )}
+
+                              <div className="inline-flex rounded-lg border border-[#EAE3D5] bg-[#FFFDF8] p-0.5">
+                                <button
+                                  type="button"
+                                  onClick={() => handleSetDishAvailability(item, dishIdx, true)}
+                                  className={`rounded-md px-2 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
+                                    item.available
+                                      ? "bg-[#15803D] text-white"
+                                      : "text-[#647084] hover:text-[#1B263B]"
+                                  }`}
+                                >
+                                  Available
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleSetDishAvailability(item, dishIdx, false)}
+                                  className={`rounded-md px-2 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
+                                    !item.available
+                                      ? "bg-[#D32F2F] text-white"
+                                      : "text-[#647084] hover:text-[#1B263B]"
+                                  }`}
+                                >
+                                  Unavailable
+                                </button>
+                              </div>
+
+                              {item.items.length > 1 && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemovePublishedDish(item, dishIdx)}
+                                  title={`Remove ${dish}`}
+                                  aria-label={`Remove ${dish}`}
+                                  className="rounded-md p-1 text-[#647084] hover:bg-[#FEF2F2] hover:text-[#D32F2F] transition-colors cursor-pointer"
+                                >
+                                  <X className="h-3.5 w-3.5" />
+                                </button>
+                              )}
+                            </div>
                           </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      {isEditingPrice ? (
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-semibold text-[#647084]">₹</span>
-                          <input
-                            type="number"
-                            min={1}
-                            value={editingPriceValue}
-                            onChange={(e) => setEditingPriceValue(e.target.value)}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter") {
-                                e.preventDefault();
-                                handleSaveDishPrice(item);
-                              }
-                            }}
-                            className="h-8 w-20 rounded-lg border border-[#1B263B] bg-white px-2 text-xs font-semibold text-[#1B263B] focus:outline-none"
-                          />
-                          <Button size="sm" variant="primary" onClick={() => handleSaveDishPrice(item)}>
-                            Save
-                          </Button>
-                          <Button size="sm" variant="ghost" onClick={() => setEditingPriceId(null)}>
-                            Cancel
-                          </Button>
-                        </div>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setEditingPriceId(id);
-                            setEditingPriceValue(String(item.price || ""));
-                          }}
-                          title="Edit custom price"
-                          className="h-8 rounded-lg border border-[#EAE3D5] bg-white px-3 text-xs font-bold text-[#1B263B] hover:border-[#1B263B] transition-colors cursor-pointer"
-                        >
-                          {formatRupees(item.price)} · Edit price
-                        </button>
-                      )}
-
-                      <div className="inline-flex rounded-lg border border-[#EAE3D5] bg-white p-0.5">
-                        <button
-                          type="button"
-                          onClick={() => !item.available && handleToggleMenuAvailability(item)}
-                          className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                            item.available
-                              ? "bg-[#15803D] text-white"
-                              : "text-[#647084] hover:text-[#1B263B]"
-                          }`}
-                        >
-                          Available
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => item.available && handleToggleMenuAvailability(item)}
-                          className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                            !item.available
-                              ? "bg-[#D32F2F] text-white"
-                              : "text-[#647084] hover:text-[#1B263B]"
-                          }`}
-                        >
-                          Unavailable
-                        </button>
-                      </div>
-                    </div>
+                        );
+                      })}
+                    </ul>
                   </div>
                 );
               })}
