@@ -187,7 +187,7 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
                     <Link
                       to={activeLink.to}
                       onClick={() => setRoomsOpen(false)}
-                      className="relative overflow-hidden rounded-xl bg-[#141D2E] min-h-[210px] block"
+                      className="relative overflow-hidden rounded-xl bg-[#141D2E] min-h-52.5 block"
                     >
                       <AnimatePresence mode="wait">
                         <motion.img
@@ -201,7 +201,7 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
                           className="absolute inset-0 h-full w-full object-cover"
                         />
                       </AnimatePresence>
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                      <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/15 to-transparent" />
                       <div className="relative z-10 flex h-full flex-col justify-end p-3.5 text-white">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#F59E0B]">
                           Direct Owner Stays

@@ -100,7 +100,7 @@ export function RoomsPage() {
 
   return (
     <PublicLayout>
-      <section className="relative flex min-h-[300px] sm:min-h-[360px] items-end overflow-hidden bg-[#131C2E] px-4 py-14 sm:py-20 text-white sm:px-6 lg:px-8">
+      <section className="relative flex min-h-75 sm:min-h-90 items-end overflow-hidden bg-[#131C2E] px-4 py-14 sm:py-20 text-white sm:px-6 lg:px-8">
         <img
           src="/images/rooms-premium.jpg"
           alt=""
