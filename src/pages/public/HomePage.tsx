@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { ArrowRight, BedDouble, Check, CheckCircle2, ChevronDown, Home, MapPin, Mic, Search, ShieldCheck, Star, Utensils, Wallet, X } from "lucide-react";
 import { apiGet } from "@/api/client";
 import { PublicLayout } from "@/components/layout/PublicLayout";
@@ -170,15 +170,6 @@ function TiltCard({ children, className = "" }: { children: ReactNode; className
 export function HomePage() {
   const navigate = useNavigate();
   const reduced = useReducedMotion();
-  const heroRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const heroBgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const heroBgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
-  const heroContentY = useTransform(scrollYProgress, [0, 1], [0, -36]);
-  const heroContentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
   const [area, setArea] = useState("");
   const [category, setCategory] = useState("any");
   const [roomType, setRoomType] = useState("any");
@@ -245,15 +236,15 @@ export function HomePage() {
   return (
     <PublicLayout transparentNav>
       {/* Hero Section — Fullscreen Custom Spaces editorial composition */}
-      <section ref={heroRef} className="relative flex min-h-dvh items-end overflow-x-clip bg-[#141D2E] pb-16 pt-28 sm:pb-24">
+      <section className="relative flex min-h-dvh items-end overflow-hidden bg-[#141D2E] pb-16 pt-28 sm:pb-24">
         <motion.div
           role="img"
           aria-label="Morning light in a home kitchen beside a student's room"
-          initial={reduced ? false : { scale: 1.07, opacity: 0.85 }}
+          initial={reduced ? false : { scale: 1.05, opacity: 0.9 }}
           animate={reduced ? undefined : { scale: 1, opacity: 1 }}
-          transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
-          style={reduced ? { backgroundImage: "url('/images/hero.jpg')" } : { backgroundImage: "url('/images/hero.jpg')", y: heroBgY, scale: heroBgScale }}
-          className="absolute inset-0 bg-cover bg-center will-change-transform"
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          style={{ backgroundImage: "url('/images/hero.jpg')" }}
+          className="absolute inset-0 bg-cover bg-center"
         />
         <div
           aria-hidden="true"
@@ -265,7 +256,6 @@ export function HomePage() {
             initial={reduced ? false : { opacity: 0, y: 20 }}
             animate={reduced ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            style={reduced ? undefined : { y: heroContentY, opacity: heroContentOpacity }}
             className="max-w-4xl"
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-[#FFFDF8] backdrop-blur-md">
