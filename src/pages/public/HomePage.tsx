@@ -10,30 +10,6 @@ import { Button } from "@/components/common/Button";
 import { formatRupees, monthlyTotal } from "@/utils/cost";
 import type { PaginatedResponse, PGListing, Review } from "@/types";
 
-const DEFAULT_HOME_REVIEWS = [
-  {
-    id: "def-1",
-    name: "Riya Sharma",
-    role: "Tenant · Pune",
-    rating: 5,
-    comment: "Found a verified PG in Kothrud without paying a single rupee to brokers, plus a nearby tiffin cook.",
-  },
-  {
-    id: "def-2",
-    name: "Mr. Deshmukh",
-    role: "Home Owner · Pune",
-    rating: 5,
-    comment: "Direct tenant enquiries with verified documents saved me weeks of broker follow-ups.",
-  },
-  {
-    id: "def-3",
-    name: "Sunita Tai",
-    role: "Home Cook · Kothrud",
-    rating: 5,
-    comment: "I just speak my daily lunch menu in Marathi and students subscribe to my monthly dabba plan.",
-  },
-];
-
 const STEPS = [
   { num: "01", title: "List directly", desc: "Owners list rooms with 5+ photos and home documents. Cooks publish menus by voice or form." },
   { num: "02", title: "Admin review", desc: "Admins check submitted photos, property details, and cook registrations before going live." },
@@ -167,9 +143,46 @@ function TiltCard({ children, className = "" }: { children: ReactNode; className
   );
 }
 
+const HERO_SLIDES = [
+  {
+    id: "rooms",
+    image: "/images/hero.jpg",
+    thumb: "/images/hero.jpg",
+    label: "Verified Stays",
+    caption: "Direct owner rooms & PGs with zero brokerage",
+    line1: ["Rooms", "without", "brokers."],
+    line2: ["Meals", "from", "home."],
+  },
+  {
+    id: "premium",
+    image: "/images/rooms-premium.jpg",
+    thumb: "/images/rooms-premium.jpg",
+    label: "Calm Living",
+    caption: "Private & shared spaces across Pune & Mumbai",
+    line1: ["Spaces", "crafted", "for"],
+    line2: ["peaceful", "city", "living."],
+  },
+  {
+    id: "meals",
+    image: "/images/meals-today.jpg",
+    thumb: "/images/meals-today.jpg",
+    label: "Home Kitchens",
+    caption: "Fresh daily dabbas with flexible skip-meal credits",
+    line1: ["Warm", "homemade", "dabbas"],
+    line2: ["delivered", "every", "day."],
+  },
+] as const;
+
 export function HomePage() {
   const navigate = useNavigate();
   const reduced = useReducedMotion();
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [prevSlideIdx, setPrevSlideIdx] = useState<number | null>(null);
+  const [wiping, setWiping] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 });
+  const wipeTimerRef = useRef<number | null>(null);
+
   const [area, setArea] = useState("");
   const [category, setCategory] = useState("any");
   const [roomType, setRoomType] = useState("any");
@@ -199,29 +212,60 @@ export function HomePage() {
       .catch(() => setHomes([]))
       .finally(() => setLoadingHomes(false));
 
-    apiGet<PaginatedResponse<Review>>("/reviews?limit=12")
+    apiGet<PaginatedResponse<Review>>("/reviews?limit=24")
       .then((res) => setReviews(res.items || []))
       .catch(() => setReviews([]));
+
+    // Preload hero slide images
+    HERO_SLIDES.forEach((s) => {
+      const img = new Image();
+      img.src = s.image;
+    });
   }, []);
 
-  const marqueeReviews = [
-    ...reviews
-      .filter((r) => r.comment && r.author?.name)
-      .map((r) => ({
-        id: r.id,
-        name: r.author?.name || "HomeBite Member",
-        role: `${
-          r.author?.role === "owner"
-            ? "Home Owner"
-            : r.author?.role === "cook"
-              ? "Home Cook"
-              : "Tenant"
-        }${r.author?.city ? ` · ${r.author.city}` : ""}`,
-        rating: r.rating,
-        comment: r.comment,
-      })),
-    ...DEFAULT_HOME_REVIEWS,
-  ];
+  const switchSlide = (next: number) => {
+    if (next === slideIdx) return;
+    if (wipeTimerRef.current) window.clearTimeout(wipeTimerRef.current);
+    setPrevSlideIdx(slideIdx);
+    setSlideIdx(next);
+    setWiping(true);
+    wipeTimerRef.current = window.setTimeout(() => {
+      setWiping(false);
+      setPrevSlideIdx(null);
+    }, 1250);
+  };
+
+  useEffect(() => {
+    if (reduced || paused) return;
+    const id = window.setInterval(() => {
+      if (document.hidden) return;
+      switchSlide((slideIdx + 1) % HERO_SLIDES.length);
+    }, 5200);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slideIdx, paused, reduced]);
+
+  useEffect(() => {
+    return () => {
+      if (wipeTimerRef.current) window.clearTimeout(wipeTimerRef.current);
+    };
+  }, []);
+
+  const marqueeReviews = reviews
+    .filter((r) => r.comment && r.author?.name)
+    .map((r) => ({
+      id: r.id,
+      name: r.author?.name || "HomeBite Member",
+      role: `${
+        r.author?.role === "owner"
+          ? "Home Owner"
+          : r.author?.role === "cook"
+            ? "Home Cook"
+            : "Tenant"
+      }${r.author?.city ? ` · ${r.author.city}` : ""}`,
+      rating: r.rating,
+      comment: r.comment,
+    }));
 
   function handleHeroSearch(e: FormEvent) {
     e.preventDefault();
@@ -235,45 +279,157 @@ export function HomePage() {
 
   return (
     <PublicLayout transparentNav>
-      {/* Hero Section — Fullscreen Custom Spaces editorial composition */}
-      <section className="relative flex min-h-dvh items-end overflow-hidden bg-[#141D2E] pb-16 pt-28 sm:pb-24">
+      {/* Hero Section — Cinematic 3-Slide Misty Wipe & Ken Burns */}
+      <section
+        onMouseMove={(e) => {
+          if (reduced || window.innerWidth < 1024) return;
+          const rect = e.currentTarget.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 1.2; // ±0.6%
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 1.0; // ±0.5%
+          setPointerOffset({ x: nx, y: ny });
+        }}
+        onMouseLeave={() => setPointerOffset({ x: 0, y: 0 })}
+        className="relative flex min-h-dvh items-end overflow-hidden bg-[#141D2E] pb-16 pt-28 sm:pb-24"
+      >
+        {/* Outgoing slide during 1.25s misty wipe */}
+        {prevSlideIdx !== null && wiping && (
+          <motion.div
+            key={`out-${HERO_SLIDES[prevSlideIdx].id}`}
+            initial={{ scale: 1.04, x: "0%" }}
+            animate={{ scale: 1.08, x: "-2%" }}
+            transition={{ duration: 1.25, ease: [0.65, 0, 0.35, 1] }}
+            style={{ backgroundImage: `url('${HERO_SLIDES[prevSlideIdx].image}')` }}
+            className="absolute inset-0 bg-cover bg-center"
+          />
+        )}
+
+        {/* Active slide with Right-to-Left Misty Wipe + Ken Burns + Subtle Pointer Parallax */}
         <motion.div
+          key={`in-${HERO_SLIDES[slideIdx].id}`}
           role="img"
-          aria-label="Morning light in a home kitchen beside a student's room"
-          initial={reduced ? false : { scale: 1.05, opacity: 0.9 }}
-          animate={reduced ? undefined : { scale: 1, opacity: 1 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          style={{ backgroundImage: "url('/images/hero.jpg')" }}
-          className="absolute inset-0 bg-cover bg-center"
+          aria-label={HERO_SLIDES[slideIdx].caption}
+          initial={
+            reduced
+              ? false
+              : prevSlideIdx !== null
+                ? { clipPath: "inset(0 0 0 100%)", scale: 1.12, x: "2%" }
+                : { scale: 1.12, opacity: 0.9 }
+          }
+          animate={
+            reduced
+              ? undefined
+              : {
+                  clipPath: "inset(0 0 0 0%)",
+                  scale: [1.04, 1.08],
+                  x: `${pointerOffset.x}%`,
+                  y: `${pointerOffset.y}%`,
+                  opacity: 1,
+                }
+          }
+          transition={{
+            clipPath: { duration: 1.25, ease: [0.65, 0, 0.35, 1] },
+            scale: { duration: 14, ease: "linear" },
+            x: { duration: prevSlideIdx !== null ? 1.25 : 0.4, ease: [0.16, 1, 0.3, 1] },
+            y: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
+            opacity: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
+          }}
+          style={{ backgroundImage: `url('${HERO_SLIDES[slideIdx].image}')` }}
+          className="absolute inset-0 bg-cover bg-center will-change-transform"
         />
+
+        {/* Feathered White-Gold Mist Edge moving Right-to-Left during slide wipe */}
+        <AnimatePresence>
+          {wiping && !reduced && (
+            <motion.div
+              key={`mist-${slideIdx}`}
+              aria-hidden="true"
+              initial={{ x: "100%", opacity: 0.2 }}
+              animate={{ x: "-35%", opacity: [0.25, 0.85, 0] }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.25, ease: [0.65, 0, 0.35, 1] }}
+              className="pointer-events-none absolute inset-y-0 left-0 w-[40vw] blur-2xl"
+              style={{
+                background:
+                  "radial-gradient(circle at center, rgba(255,245,237,0.75) 0%, rgba(245,158,11,0.25) 45%, rgba(255,255,255,0) 75%)",
+              }}
+            />
+          )}
+        </AnimatePresence>
+
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-linear-to-t from-[#0B1220]/92 via-[#0B1220]/48 to-[#0B1220]/35"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={reduced ? false : { opacity: 0, y: 20 }}
-            animate={reduced ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-[#FFFDF8] backdrop-blur-md">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
+          <div className="max-w-4xl flex-1">
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-[#FFFDF8] backdrop-blur-md"
+            >
               <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />
               For students and working professionals new to a city
-            </div>
+            </motion.div>
 
-            <h1 className="mt-5 font-display text-4xl font-normal leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-[68px]">
-              Rooms without brokers.
-              <span className="block text-[#FFFDF8]/95">Meals from home.</span>
+            {/* Word-by-word masked reveal synchronized with active slide */}
+            <h1
+              key={`h1-${HERO_SLIDES[slideIdx].id}`}
+              className="mt-5 font-display text-4xl font-normal leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-[68px]"
+            >
+              <span className="block">
+                {HERO_SLIDES[slideIdx].line1.map((word, wIdx) => (
+                  <span key={`${word}-${wIdx}`} className="mr-[0.26em] inline-block overflow-hidden align-bottom">
+                    <motion.span
+                      initial={reduced ? false : { y: "110%" }}
+                      animate={{ y: "0%" }}
+                      transition={{
+                        duration: 1.05,
+                        delay: wIdx * 0.09,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="inline-block"
+                    >
+                      {word}
+                    </motion.span>
+                  </span>
+                ))}
+              </span>
+              <span className="block text-[#FFFDF8]/95">
+                {HERO_SLIDES[slideIdx].line2.map((word, wIdx) => (
+                  <span key={`${word}-${wIdx}`} className="mr-[0.26em] inline-block overflow-hidden align-bottom">
+                    <motion.span
+                      initial={reduced ? false : { y: "110%" }}
+                      animate={{ y: "0%" }}
+                      transition={{
+                        duration: 1.05,
+                        delay: (wIdx + 3) * 0.09,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="inline-block"
+                    >
+                      {word}
+                    </motion.span>
+                  </span>
+                ))}
+              </span>
             </h1>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#FFFDF8]/80 sm:text-lg">
+            <motion.p
+              initial={reduced ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-4 max-w-xl text-base leading-relaxed text-[#FFFDF8]/80 sm:text-lg"
+            >
               Find a PG room listed directly by its owner, homemade dabba meals from nearby cooks, and your real monthly cost in one place.
-            </p>
+            </motion.p>
 
-            {/* Search Bar */}
-            <form
+            {/* Search Bar — smooth upward entrance */}
+            <motion.form
+              initial={reduced ? false : { opacity: 0, y: 35 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.95, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               onSubmit={handleHeroSearch}
               role="search"
               aria-label="Search rooms"
@@ -339,7 +495,7 @@ export function HomePage() {
                 <Search className="h-4 w-4" />
                 Search rooms
               </Button>
-            </form>
+            </motion.form>
 
             <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-[#FFFDF8]/80">
               <span>Popular:</span>
@@ -390,7 +546,62 @@ export function HomePage() {
                 Try the calculator
               </Link>
             </p>
-          </motion.div>
+          </div>
+
+          {/* 3 Circular Slide Thumbnails with Concentric Rings & Caption */}
+          <div
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            className="hidden md:flex flex-col items-end gap-3 shrink-0"
+          >
+            <div className="flex items-center gap-3">
+              {HERO_SLIDES.map((s, idx) => {
+                const active = idx === slideIdx;
+                return (
+                  <motion.button
+                    key={s.id}
+                    type="button"
+                    onClick={() => switchSlide(idx)}
+                    initial={reduced ? false : { scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{
+                      delay: 0.25 + idx * 0.14,
+                      duration: 0.65,
+                      ease: [0.34, 1.56, 0.64, 1],
+                    }}
+                    whileHover={{ scale: 1.07 }}
+                    aria-label={`View ${s.label}`}
+                    className={`relative rounded-full overflow-hidden border-2 transition-all duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] cursor-pointer ${
+                      active
+                        ? "h-16 w-16 border-[#F59E0B] shadow-[0_0_0_6px_rgba(255,255,255,0.14),0_0_0_12px_rgba(245,158,11,0.16)]"
+                        : "h-11 w-11 border-white/45 opacity-80 hover:opacity-100"
+                    }`}
+                  >
+                    <img src={s.thumb} alt={s.label} className="h-full w-full object-cover" />
+                  </motion.button>
+                );
+              })}
+            </div>
+            <AnimatePresence mode="wait">
+              {!wiping && (
+                <motion.div
+                  key={`cap-${HERO_SLIDES[slideIdx].id}`}
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -8 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="text-right max-w-56"
+                >
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">
+                    {HERO_SLIDES[slideIdx].label}
+                  </p>
+                  <p className="text-[11px] text-white/80 leading-snug">
+                    {HERO_SLIDES[slideIdx].caption}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </section>
 
@@ -825,49 +1036,57 @@ export function HomePage() {
           </p>
         </div>
 
-        <div className="relative mx-auto mt-10 max-w-7xl overflow-hidden mask-[linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-          <motion.div
-            animate={reduced ? undefined : { x: ["0%", "-50%"] }}
-            transition={{
-              duration: Math.max(24, marqueeReviews.length * 6),
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="flex w-max gap-5"
-          >
-            {[...marqueeReviews, ...marqueeReviews].map((rev, idx) => (
-              <div
-                key={`${rev.id}-${idx}`}
-                className="flex w-[320px] shrink-0 flex-col justify-between rounded-2xl border border-[#EAE3D5] bg-white p-6 shadow-xs"
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-center gap-0.5 text-[#F59E0B]">
-                    {Array.from({ length: rev.rating }).map((_, s) => (
-                      <Star key={s} className="h-4 w-4 fill-current" />
-                    ))}
+        {marqueeReviews.length === 0 ? (
+          <div className="mx-auto mt-8 max-w-xl px-4 text-center">
+            <div className="rounded-2xl border border-[#EAE3D5] bg-white p-6 text-sm text-[#647084] shadow-xs">
+              Verified reviews from tenants, homeowners, and home cooks will appear here as soon as they are approved by Admin.
+            </div>
+          </div>
+        ) : (
+          <div className="relative mx-auto mt-10 max-w-7xl overflow-hidden mask-[linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <motion.div
+              animate={reduced ? undefined : { x: ["0%", "-50%"] }}
+              transition={{
+                duration: Math.max(20, marqueeReviews.length * 6),
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="flex w-max gap-5"
+            >
+              {[...marqueeReviews, ...marqueeReviews].map((rev, idx) => (
+                <div
+                  key={`${rev.id}-${idx}`}
+                  className="flex w-[320px] shrink-0 flex-col justify-between rounded-2xl border border-[#EAE3D5] bg-white p-6 shadow-xs"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-0.5 text-[#F59E0B]">
+                      {Array.from({ length: rev.rating }).map((_, s) => (
+                        <Star key={s} className="h-4 w-4 fill-current" />
+                      ))}
+                    </div>
+                    <p className="text-sm leading-relaxed text-[#1B263B] line-clamp-4">
+                      “{rev.comment}”
+                    </p>
                   </div>
-                  <p className="text-sm leading-relaxed text-[#1B263B] line-clamp-4">
-                    “{rev.comment}”
-                  </p>
-                </div>
-                <div className="mt-4 flex items-center gap-3 border-t border-[#EAE3D5] pt-3">
-                  <span className="grid h-9 w-9 place-items-center rounded-full bg-[#1B263B] text-xs font-bold text-white shrink-0">
-                    {rev.name
-                      .split(/\s+/)
-                      .slice(0, 2)
-                      .map((p) => p[0])
-                      .join("")
-                      .toUpperCase()}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-[#1B263B]">{rev.name}</p>
-                    <p className="truncate text-xs text-[#647084]">{rev.role}</p>
+                  <div className="mt-4 flex items-center gap-3 border-t border-[#EAE3D5] pt-3">
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-[#1B263B] text-xs font-bold text-white shrink-0">
+                      {rev.name
+                        .split(/\s+/)
+                        .slice(0, 2)
+                        .map((p) => p[0])
+                        .join("")
+                        .toUpperCase()}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-[#1B263B]">{rev.name}</p>
+                      <p className="truncate text-xs text-[#647084]">{rev.role}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
+              ))}
+            </motion.div>
+          </div>
+        )}
       </section>
     </PublicLayout>
   );

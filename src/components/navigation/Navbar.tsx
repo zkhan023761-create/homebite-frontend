@@ -40,7 +40,7 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
       onMouseEnter={() => setHoveredNav(to)}
       onMouseLeave={() => setHoveredNav(null)}
       className={({ isActive }) =>
-        `relative px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+        `group relative px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
           isActive ? "text-white" : "text-[#FFFDF8]/85 hover:text-white"
         }`
       }
@@ -62,6 +62,10 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
             />
           )}
           <span className="relative z-10">{label}</span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-1 left-3 right-3 h-0.5 origin-left scale-x-0 rounded-full bg-[#F59E0B] transition-transform duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+          />
         </>
       )}
     </NavLink>

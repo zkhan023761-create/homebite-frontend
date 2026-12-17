@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { CustomCursor } from "@/components/common/CustomCursor";
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll();
@@ -26,6 +27,7 @@ export function PublicLayout({
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen flex-col overflow-x-clip bg-[#FFFDF8] text-[#1B263B]">
+        <CustomCursor />
         <ScrollProgress />
         <Navbar transparentOverHero={transparentNav} />
         <main className={transparentNav ? "flex-1" : "flex-1 pt-24"}>{children}</main>

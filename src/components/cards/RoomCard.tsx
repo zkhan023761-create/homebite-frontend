@@ -42,11 +42,11 @@ export function RoomCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 36 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
-      whileHover={{ y: -6, scale: 1.01 }}
-      transition={{ duration: 0.35, delay: Math.min((index % 6) * 0.05, 0.25), ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.65, delay: Math.min((index % 8) * 0.09, 0.45), ease: [0.16, 1, 0.3, 1] }}
       className="h-full"
     >
       <Link
@@ -64,7 +64,7 @@ export function RoomCard({
               e.currentTarget.src = fallback;
             }
           }}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
         />
         <span
           className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
@@ -78,7 +78,9 @@ export function RoomCard({
 
         <motion.button
           type="button"
-          whileTap={{ scale: 0.8 }}
+          whileTap={{ scale: 0.85 }}
+          animate={isRoomSaved ? { scale: [1, 1.35, 1] } : { scale: 1 }}
+          transition={{ duration: 0.32, ease: [0.34, 1.56, 0.64, 1] }}
           aria-label={isRoomSaved ? "Remove from wishlist" : "Save to wishlist"}
           onClick={(e) => {
             e.preventDefault();

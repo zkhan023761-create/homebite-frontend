@@ -48,33 +48,6 @@ declare global {
   }
 }
 
-const PERSONAS = [
-  {
-    initials: "RI",
-    name: "Riya, 24",
-    role: "New to Pune · Tenant persona",
-    quote:
-      "I want a safe PG near my office, home-cooked food, and no broker. One search should show all of it.",
-    gradient: "from-[#f6b6a0] to-[#8d6ab8]",
-  },
-  {
-    initials: "MS",
-    name: "Mr. Sharma, 52",
-    role: "Owns two flats · Owner persona",
-    quote:
-      "Brokers keep a month's rent and send unreliable tenants. I would rather speak to tenants directly.",
-    gradient: "from-[#9aa3b8] to-[#3c4256]",
-  },
-  {
-    initials: "SU",
-    name: "Sunita, 40",
-    role: "Home cook persona",
-    quote:
-      "I cook for my building. I would like regular customers without typing menus on a phone.",
-    gradient: "from-[#ffb36b] to-[#1B263B]",
-  },
-];
-
 const ROLES: { value: Exclude<UserRole, "admin">; label: string; sub: string; icon: typeof Search }[] = [
   { value: "tenant", label: "Tenant", sub: "Find room & meals", icon: Search },
   { value: "owner", label: "Owner", sub: "List PG directly", icon: Home },
@@ -153,14 +126,7 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
       .catch(() => undefined);
   }, []);
 
-  const marqueeCards: {
-    initials: string;
-    name: string;
-    role: string;
-    quote: string;
-    rating?: number;
-    gradient: string;
-  }[] = [...liveReviews, ...PERSONAS];
+  const marqueeCards = liveReviews;
 
   const googleBtnRef = useRef<HTMLDivElement | null>(null);
   const roleRef = useRef(role);
@@ -474,51 +440,62 @@ export function AuthPage({ initialMode = "login" }: AuthPageProps) {
           </div>
         </div>
 
-        {/* Centered Moving Reviews Marquee */}
-        <div className="relative z-10 my-auto py-4 overflow-hidden mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <motion.div
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{
-              duration: Math.max(22, marqueeCards.length * 6),
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="flex w-max gap-3.5 hover:[animation-play-state:paused]"
-          >
-            {[...marqueeCards, ...marqueeCards].map((p, idx) => (
-              <div
-                key={`${p.name}-${idx}`}
-                className="w-62 shrink-0 rounded-2xl bg-black/35 backdrop-blur-md border border-white/15 p-4 flex flex-col justify-between gap-3"
-              >
-                <div className="space-y-1.5">
-                  {p.rating && (
-                    <div className="flex items-center gap-0.5 text-[#F59E0B]">
-                      {Array.from({ length: p.rating }).map((_, s) => (
-                        <Star key={s} className="w-3 h-3 fill-current" />
-                      ))}
-                    </div>
-                  )}
-                  <p className="text-xs sm:text-[13px] text-white/90 leading-relaxed line-clamp-4">
-                    “{p.quote}”
-                  </p>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className={`w-8 h-8 rounded-full bg-linear-to-br ${p.gradient} flex items-center justify-center text-[11px] font-bold text-white shrink-0`}
-                  >
-                    {p.initials}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-white truncate">
-                      {p.name}
+        {/* Centered Moving Reviews Marquee (only real approved reviews) */}
+        {marqueeCards.length > 0 ? (
+          <div className="relative z-10 my-auto py-4 overflow-hidden mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            <motion.div
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{
+                duration: Math.max(20, marqueeCards.length * 6),
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="flex w-max gap-3.5 hover:[animation-play-state:paused]"
+            >
+              {[...marqueeCards, ...marqueeCards].map((p, idx) => (
+                <div
+                  key={`${p.name}-${idx}`}
+                  className="w-62 shrink-0 rounded-2xl bg-black/35 backdrop-blur-md border border-white/15 p-4 flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-1.5">
+                    {p.rating && (
+                      <div className="flex items-center gap-0.5 text-[#F59E0B]">
+                        {Array.from({ length: p.rating }).map((_, s) => (
+                          <Star key={s} className="w-3 h-3 fill-current" />
+                        ))}
+                      </div>
+                    )}
+                    <p className="text-xs sm:text-[13px] text-white/90 leading-relaxed line-clamp-4">
+                      “{p.quote}”
                     </p>
-                    <p className="text-[11px] text-white/60 truncate">{p.role}</p>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`w-8 h-8 rounded-full bg-linear-to-br ${p.gradient} flex items-center justify-center text-[11px] font-bold text-white shrink-0`}
+                    >
+                      {p.initials}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-white truncate">
+                        {p.name}
+                      </p>
+                      <p className="text-[11px] text-white/60 truncate">{p.role}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
+              ))}
+            </motion.div>
+          </div>
+        ) : (
+          <div className="relative z-10 my-auto rounded-2xl bg-black/30 backdrop-blur-md border border-white/15 p-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
+              Community Verified
+            </p>
+            <p className="mt-1.5 text-sm text-white/85 leading-relaxed">
+              Verified PG listings, direct owner connections, and homemade daily dabbas — with real reviews added by our community.
+            </p>
+          </div>
+        )}
 
         {/* Bottom Trust Footer */}
         <div className="relative z-10 space-y-2 pt-2 border-t border-white/15">
