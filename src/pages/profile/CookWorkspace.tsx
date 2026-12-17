@@ -126,10 +126,13 @@ export function CookWorkspace({
   const [planSaving, setPlanSaving] = useState(false);
   const [planError, setPlanError] = useState<string | null>(null);
   const [menuError, setMenuError] = useState<string | null>(null);
+  const [detailOrder, setDetailOrder] = useState<MealRequest | null>(null);
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  const loadData = useCallback(async (opts?: { silent?: boolean }) => {
+    if (!opts?.silent) {
+      setLoading(true);
+      setError(null);
+    }
     try {
       const [meRes, menuRes, ordRes, earnRes, skipRes] = await Promise.all([
         apiGet<{ profile?: CookProfile } | CookProfile>("/cooks/me").catch(() => null),
@@ -157,14 +160,35 @@ export function CookWorkspace({
       setOrders(ordRes);
       setEarnings(earnRes);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not load cook workspace.");
+      if (!opts?.silent) {
+        setError(err instanceof Error ? err.message : "Could not load cook workspace.");
+      }
     } finally {
-      setLoading(false);
+      if (!opts?.silent) {
+        setLoading(false);
+      }
     }
   }, [orderPage]);
 
   useEffect(() => {
     loadData();
+  }, [loadData]);
+
+  // Real-time polling for incoming meal requests & updates
+  useEffect(() => {
+    const sync = () => {
+      if (document.visibilityState === "visible") {
+        void loadData({ silent: true });
+      }
+    };
+    const interval = window.setInterval(sync, 8000);
+    window.addEventListener("focus", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("focus", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
   }, [loadData]);
 
   const handleSaveProfile = async (e: React.FormEvent) => {
@@ -821,10 +845,23 @@ export function CookWorkspace({
         </>
       )}
 
-      {/* Incoming Meal Orders */}
-      {section === "orders" && (
+      {/* Incoming Meal Orders (shown on both Cook Overview & Orders tab) */}
+      {(section === "orders" || section === "overview") && (
       <section className="bg-white rounded-2xl border border-[#EAE3D5] p-5 sm:p-6 space-y-4">
-        <h2 className="text-lg font-bold text-[#1B263B]">Meal Requests &amp; Orders</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <h2 className="text-lg font-bold text-[#1B263B]">Meal Requests &amp; Orders</h2>
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-bold text-[#15803D]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#15803D] animate-pulse" />
+              Live
+            </span>
+          </div>
+          {orderItems.length > 0 && (
+            <span className="text-xs font-medium text-[#647084]">
+              {orders?.pagination?.total ?? orderItems.length} request(s)
+            </span>
+          )}
+        </div>
         {orderItems.length === 0 ? (
           <EmptyState
             title="No meal requests yet"
@@ -837,23 +874,36 @@ export function CookWorkspace({
                 key={ord.id}
                 className="rounded-xl border border-[#EAE3D5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
+                <div className="space-y-1 min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold text-[#1B263B]">
                       {ord.tenant?.name || "Tenant"}
                     </span>
+                    {ord.tenant?.city && (
+                      <span className="text-xs text-[#647084]">· {ord.tenant.city}</span>
+                    )}
                     <StatusBadge status={ord.status} />
                   </div>
-                  <p className="text-xs text-[#647084]">
+                  <p className="text-xs font-medium text-[#1B263B]">
                     {ord.mealPlan
                       ? `${ord.mealPlan.type} plan · ${ord.mealPlan.mealsPerDay} meals/day · ${formatRupees(ord.mealPlan.price)}`
                       : ord.menuItem
                         ? `${ord.menuItem.mealType}: ${ord.menuItem.items.join(", ")} · ${formatRupees(ord.menuItem.price)}`
                         : "Meal order"}
                   </p>
+                  {ord.notes && (
+                    <p className="text-xs text-[#647084] truncate">{ord.notes}</p>
+                  )}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => setDetailOrder(ord)}
+                  >
+                    Show Details
+                  </Button>
                   {ord.status === "pending" && (
                     <>
                       <Button
@@ -1312,6 +1362,95 @@ export function CookWorkspace({
           onDone={() => setToast(null)}
         />
       )}
+      {/* Customer & Order Details Modal */}
+      <Modal
+        open={Boolean(detailOrder)}
+        onClose={() => setDetailOrder(null)}
+        title="Customer & Order Details"
+      >
+        {detailOrder && (
+          <div className="space-y-4 text-sm">
+            <div className="rounded-xl border border-[#EAE3D5] bg-[#FFFDF8] p-4 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#647084]">
+                  Customer Info
+                </span>
+                <StatusBadge status={detailOrder.status} />
+              </div>
+              <p className="font-bold text-base text-[#1B263B]">
+                {detailOrder.tenant?.name || "Tenant"}
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#647084]">
+                <div>
+                  <span className="font-semibold text-[#1B263B]">City: </span>
+                  {detailOrder.tenant?.city || "—"}
+                </div>
+                <div>
+                  <span className="font-semibold text-[#1B263B]">Account Phone: </span>
+                  {detailOrder.tenant?.phone || "—"}
+                </div>
+                <div className="sm:col-span-2">
+                  <span className="font-semibold text-[#1B263B]">Email: </span>
+                  {detailOrder.tenant?.email || "—"}
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-[#EAE3D5] bg-white p-4 space-y-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#647084]">
+                Ordered Item / Plan
+              </span>
+              <p className="font-semibold text-[#1B263B]">
+                {detailOrder.mealPlan
+                  ? `${detailOrder.mealPlan.type} plan · ${detailOrder.mealPlan.mealsPerDay} meals/day · ${formatRupees(detailOrder.mealPlan.price)}`
+                  : detailOrder.menuItem
+                    ? `${detailOrder.menuItem.mealType}: ${detailOrder.menuItem.items.join(", ")} · ${formatRupees(detailOrder.menuItem.price)}`
+                    : "Meal order"}
+              </p>
+              {detailOrder.notes && (
+                <div className="mt-2 rounded-lg bg-[#FFFDF8] border border-[#EAE3D5] p-3 text-xs text-[#1B263B] whitespace-pre-wrap">
+                  {detailOrder.notes}
+                </div>
+              )}
+              {detailOrder.createdAt && (
+                <p className="text-[11px] text-[#647084]">
+                  Requested on {new Date(detailOrder.createdAt).toLocaleString("en-IN")}
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-wrap justify-end gap-2">
+              {detailOrder.status === "pending" && (
+                <>
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    onClick={() => {
+                      void handleOrderStatus(detailOrder.id, "rejected");
+                      setDetailOrder(null);
+                    }}
+                  >
+                    Reject
+                  </Button>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => {
+                      void handleOrderStatus(detailOrder.id, "accepted");
+                      setDetailOrder(null);
+                    }}
+                  >
+                    Accept Order
+                  </Button>
+                </>
+              )}
+              <Button variant="secondary" size="sm" onClick={() => setDetailOrder(null)}>
+                Close
+              </Button>
+            </div>
+          </div>
+        )}
+      </Modal>
     </div>
   );
 }

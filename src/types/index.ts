@@ -129,6 +129,7 @@ export interface MealRequest {
   tenant?: User;
   mealPlan?: MealPlan;
   menuItem?: MenuItem;
+  notes?: string;
   status: "pending" | "accepted" | "preparing" | "completed" | "rejected";
   createdAt?: string;
 }
