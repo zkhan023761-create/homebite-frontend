@@ -45,6 +45,12 @@ export function validateFieldByName({
 
   if (skipFormatValidation || key.includes("search")) return "";
 
+  if (key.includes("or phone")) {
+    const digits = val.replace(/^\+91/, "").replace(/[\s()-]/g, "");
+    if (EMAIL_RX.test(val) || IN_MOBILE_RX.test(digits)) return "";
+    return "Enter a valid email address or 10-digit mobile number.";
+  }
+
   if (type === "email" || key.includes("email")) {
     return EMAIL_RX.test(val) ? "" : "Enter a valid email address (e.g. name@example.com).";
   }
@@ -55,13 +61,13 @@ export function validateFieldByName({
 
   if (key.includes("phone") || key.includes("mobile")) {
     const digits = val.replace(/^\+91/, "").replace(/[\s()-]/g, "");
-    return IN_MOBILE_RX.test(digits) || /^\d{10,15}$/.test(digits)
+    return IN_MOBILE_RX.test(digits)
       ? ""
-      : "Enter a valid 10-digit mobile number.";
+      : "Enter a valid 10-digit Indian mobile number (starts with 6–9).";
   }
 
   if (key.includes("pin code") || key.includes("pincode") || key.includes("postal")) {
-    return PIN_CODE_RX.test(val) ? "" : "Enter a valid 6-digit PIN code.";
+    return PIN_CODE_RX.test(val) ? "" : "Enter a valid 6-digit Indian PIN code.";
   }
 
   if (key.includes("otp")) {
@@ -69,7 +75,7 @@ export function validateFieldByName({
   }
 
   if (type === "password" || key.includes("password")) {
-    const minLen = minLength ?? 6;
+    const minLen = minLength ?? 8;
     return val.length >= minLen ? "" : `Password must be at least ${minLen} characters.`;
   }
 
@@ -90,17 +96,56 @@ export function validateFieldByName({
   }
 
   if (key.includes("reference") || key.includes("registration")) {
-    return val.length >= 2 ? "" : "Enter a valid reference/registration number.";
+    return /^[a-zA-Z0-9\/-]{4,30}$/.test(val)
+      ? ""
+      : "Enter a valid reference/registration number (4–30 letters/digits).";
   }
 
-  if (/\b(name|city|area|title|kitchen|address|dishes)\b/.test(key)) {
+  if (key.includes("address")) {
+    return val.length >= 5 ? "" : "Enter a complete address (at least 5 characters).";
+  }
+
+  if (/\b(name|city|area|title|kitchen|dishes|cuisines)\b/.test(key)) {
     if (val.length < 2) return `${cleanLabel} must be at least 2 characters.`;
-    if (/\b(name|city)\b/.test(key) && /^\d+$/.test(val)) {
-      return `Enter a valid ${cleanLabel.toLowerCase()} (letters required).`;
+    if ((key.includes("full name") || key.includes("city")) && /\d/.test(val)) {
+      return `Enter a valid ${cleanLabel.toLowerCase()} (letters only, no numbers).`;
     }
   }
 
   return "";
+}
+
+function getInputConstraints(label: string, name?: string, type?: string) {
+  const key = `${label} ${name || ""}`.toLowerCase();
+  if (key.includes("or phone") || key.includes("search")) {
+    return { kind: "text" as const, maxLength: undefined, inputMode: undefined };
+  }
+  if (key.includes("phone") || key.includes("mobile")) {
+    return { kind: "digits" as const, maxLength: 10, inputMode: "numeric" as const };
+  }
+  if (key.includes("pin code") || key.includes("pincode") || key.includes("postal") || key.includes("otp")) {
+    return { kind: "digits" as const, maxLength: 6, inputMode: "numeric" as const };
+  }
+  if (key.includes("upi")) {
+    return { kind: "nospace" as const, maxLength: 96, inputMode: "email" as const };
+  }
+  if (key.includes("reference") || key.includes("registration")) {
+    return { kind: "alnumdash" as const, maxLength: 30, inputMode: undefined };
+  }
+  if ((key.includes("full name") || key.includes("city")) && type !== "email") {
+    return { kind: "letters" as const, maxLength: 80, inputMode: undefined };
+  }
+  return { kind: "text" as const, maxLength: undefined, inputMode: undefined };
+}
+
+function sanitizeValue(raw: string, kind: ReturnType<typeof getInputConstraints>["kind"], maxLength?: number): string {
+  let out = raw;
+  if (kind === "digits") out = out.replace(/\D/g, "");
+  else if (kind === "nospace") out = out.replace(/\s+/g, "");
+  else if (kind === "alnumdash") out = out.replace(/[^a-zA-Z0-9\/-]/g, "");
+  else if (kind === "letters") out = out.replace(/\d+/g, "");
+  if (maxLength && out.length > maxLength) out = out.slice(0, maxLength);
+  return out;
 }
 
 interface FloatingInputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -163,6 +208,9 @@ export function FloatingInput({
   }, [props.value, props.required, props.type, label]);
 
   const error = externalError || (touched ? localError : "");
+  const constraints = getInputConstraints(label, props.name, props.type);
+  const resolvedMaxLength = props.maxLength ?? constraints.maxLength;
+  const resolvedInputMode = props.inputMode ?? constraints.inputMode;
 
   const heightCls = compact ? "h-[42px]" : "h-[48px]";
   const leftPad = icon ? "pl-10" : "pl-3.5";
@@ -185,10 +233,26 @@ export function FloatingInput({
           ref={inputRef}
           id={id}
           placeholder=" "
+          maxLength={resolvedMaxLength}
+          inputMode={resolvedInputMode}
           aria-invalid={Boolean(error) || undefined}
+          onKeyDown={(e) => {
+            if (
+              props.type === "number" &&
+              (props.min === undefined || Number(props.min) >= 0) &&
+              ["e", "E", "+", "-"].includes(e.key)
+            ) {
+              e.preventDefault();
+            }
+            props.onKeyDown?.(e);
+          }}
           onChange={(e) => {
+            const clean = sanitizeValue(e.target.value, constraints.kind, resolvedMaxLength);
+            if (clean !== e.target.value) {
+              e.target.value = clean;
+            }
             onChange?.(e);
-            const msg = runValidation(e.target.value);
+            const msg = runValidation(clean);
             if (touched) setLocalError(msg);
             else if (!msg) setLocalError("");
           }}
