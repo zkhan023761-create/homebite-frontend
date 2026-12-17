@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { AlertCircle, X } from "lucide-react";
 import { Button } from "./Button";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const reduced = useReducedMotion();
@@ -111,14 +112,7 @@ export function Modal({
   maxWidth?: string;
   children: ReactNode;
 }) {
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [open]);
+  useScrollLock(open);
 
   return (
     <AnimatePresence>

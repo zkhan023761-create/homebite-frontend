@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { SlidersHorizontal, X } from "lucide-react";
 import { apiGet } from "@/api/client";
+import { useScrollLock } from "@/hooks/useScrollLock";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { RoomCard } from "@/components/cards/RoomCard";
 import { Button } from "@/components/common/Button";
@@ -44,6 +45,8 @@ export function RoomsPage() {
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  useScrollLock(drawerOpen);
 
   const fetchRooms = useCallback(async () => {
     setLoading(true);
@@ -281,7 +284,7 @@ export function RoomsPage() {
       {drawerOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">
           <div className="fixed inset-0 bg-[#1B263B]/45" onClick={() => setDrawerOpen(false)} />
-          <div className="relative z-10 flex h-full w-full max-w-md flex-col bg-white p-6 shadow-2xl">
+          <div className="relative z-10 flex h-full w-full max-w-md flex-col bg-white p-6 shadow-2xl overscroll-contain">
             <div className="mb-5 flex items-center justify-between border-b border-[#EAE3D5] pb-3">
               <h2 className="text-lg font-bold text-[#1B263B]">More filters</h2>
               <button type="button" onClick={() => setDrawerOpen(false)} aria-label="Close" className="rounded-lg p-1.5 hover:bg-[#FFFDF8]">

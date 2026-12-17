@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Avatar } from "@/components/common/StatusBadge";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 interface SidebarItem {
   id: string;
@@ -55,6 +56,8 @@ export function DashboardShell({
   const { user, signOut } = useAuth();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useScrollLock(mobileOpen);
 
   const isAdminRoute = location.pathname.startsWith("/admin");
 
@@ -409,7 +412,7 @@ export function DashboardShell({
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 340, damping: 32 }}
-              className="relative z-10 h-full w-72 shadow-2xl"
+              className="relative z-10 h-full w-72 shadow-2xl overscroll-contain"
             >
               {renderSidebarBody("mobile-sidebar")}
             </motion.aside>

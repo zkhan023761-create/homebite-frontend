@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Languages, Star, X } from "lucide-react";
 import { apiGet, apiPost } from "@/api/client";
 import { useAuth } from "@/contexts/AuthContext";
+import { useScrollLock } from "@/hooks/useScrollLock";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { Button } from "@/components/common/Button";
 import { EmptyState, ErrorState, Skeleton, Toast } from "@/components/common/Feedback";
@@ -37,6 +38,8 @@ export function CooksPage() {
   const [menuLang, setMenuLang] = useState<"en" | "hi" | "ur">("en");
   const [translatedMenus, setTranslatedMenus] = useState<Record<string, string[]>>({});
   const [translating, setTranslating] = useState(false);
+
+  useScrollLock(Boolean(selectedCook));
 
   const fetchCooks = useCallback(async () => {
     setLoading(true);

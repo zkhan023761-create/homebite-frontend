@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Heart, LogOut, Menu, User as UserIcon, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useWishlist } from "@/contexts/WishlistContext";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 const ROOM_LINKS = [
   { title: "All Rooms", desc: "Browse verified PGs, shared rooms & flats", to: "/rooms", image: "/images/rooms-campus.jpg" },
@@ -21,6 +22,8 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
   const [hoveredRoom, setHoveredRoom] = useState<string | null>(null);
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useScrollLock(mobileOpen);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -65,7 +68,20 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
   );
 
   return (
-    <motion.header
+    <>
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+            className="fixed inset-0 z-30 bg-[#0B1220]/45 backdrop-blur-xs lg:hidden"
+          />
+        )}
+      </AnimatePresence>
+      <motion.header
       initial={{ y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
@@ -277,7 +293,7 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-t border-white/10 bg-[#131C2E] px-4 pb-5 pt-3 lg:hidden"
+            className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain border-t border-white/10 bg-[#131C2E] px-4 pb-5 pt-3 lg:hidden"
           >
             <div className="flex flex-col gap-1">
               {[
@@ -354,5 +370,6 @@ export function Navbar({ transparentOverHero = false }: { transparentOverHero?: 
         )}
       </AnimatePresence>
     </motion.header>
+    </>
   );
 }
